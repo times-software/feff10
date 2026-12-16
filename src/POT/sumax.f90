@@ -62,10 +62,10 @@
          if (blx .ge. topx)  goto 119
          jbl = 2.0+20.0*(blx+8.8)
          if (jbl .lt. 1)  jbl=1
+         xjbl = jbl
+         xbl = 0.05 * (xjbl-1.0) - 8.8
          if (jbl .ge. 2)  then
 !           use linear interp to make end cap near center of neighbor
-            xjbl = jbl
-            xbl = 0.05 * (xjbl-1.0) - 8.8
             g = xbl-blx
             xint = xint+0.5*g*(aa2(jbl)*(2.0-20.0*g)*exp(2.0*xbl)       &
      &             +20.0*g*aa2(jbl-1)*exp(2.0*(xbl-0.05)))
