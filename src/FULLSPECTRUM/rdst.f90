@@ -62,6 +62,22 @@
       !iinitialize error flag
       ierr=0
 
+      !The real part is not read any more (see below), but the code that
+      !combines it is still there. Leave it without points, so that the
+      !calling routine takes the real part from the FPRIME background.
+      renex(:)=0
+      emreal(:,:)=0.0
+      rfcalc(:,:)=0.0
+      rf0(:,:)=0.0
+      rtrint(:)=0.0
+      fprime(:)=0.0
+      fdblp(:)=0.0
+      fp0(:)=0.0
+      fpp0(:)=0.0
+      col1(:)=0.0
+      col4(:)=0.0
+      col5(:)=0.0
+
       !construct filenames
       str='/fms_re/xmu.dat'
       call concat (path,str,slog,k)
@@ -166,6 +182,7 @@
 !     open(unit=12,file='re_fms.dat')
       do j=1,npts !loop to read f'
         !if we need f' from fms calculation at this omega ...
+        if (renex(1).eq.0) exit
         if (omega(j).ge.emreal(1,1).and.omega(j).le.rtrint(2)) then
           x=omega(j)
           call lint(col1, col4,nex,flag,indexi,indexj,                  &
@@ -191,6 +208,7 @@
 !     open(unit=12,file='re_path.dat')
       do j=1,npts !loop to read f'
         !if we need f' from path exp. calculation at this omega ...
+        if (renex(2).eq.0) exit
         if                                                              &
      &    (omega(j).le.emreal(renex(2),2).and.omega(j).ge.rtrint(1))    &
      &    then
@@ -292,7 +310,8 @@
       close(unit=12)
 
       !record frequency interval over which calculations were performed
-      ehi(1)=emreal(renex(2),2)
+      ehi(1)=0.0
+      if (renex(2).gt.0) ehi(1)=emreal(renex(2),2)
       ehi(2)=emim(imnex(2),2)
       elo(1)=emreal(1,1)
       elo(2)=emim(1,1)

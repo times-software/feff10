@@ -9,7 +9,8 @@
       parameter ( fullpts = 200001)
       parameter(mxedgs = 26)
 !     parameter(maxpts = 602)
-      parameter(maxpts = 6002)
+!     At least nex of m_dimsmod.f90, because lint is given arrays of this size with nex.
+      parameter(maxpts = 10002)
       parameter(nexts = 2)
       parameter ( nlog = 1000)
       parameter ( econv = 1.83746545) !50/hart, max. edge onset for conv.

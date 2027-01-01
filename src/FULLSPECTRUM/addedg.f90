@@ -145,9 +145,10 @@
       !decide how many points should be in the smooth transitions
       !between the various calculations
       ovrlap=5 !use 5 points if loop below does not set ovrlap
-      do i=ilo(2),ihi(2)
+!     ilo is 0 when the calculation starts below the output grid.
+      do i=max(ilo(2),1),ihi(2)
         if (omega(i).le.elo(2)+trsize) then
-          ovrlap=i-ilo(2)+1
+          ovrlap=max(i-ilo(2)+1,5)
         end if
       enddo
 !     ovrlap=5

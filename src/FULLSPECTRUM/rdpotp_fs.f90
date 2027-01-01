@@ -70,7 +70,8 @@
       dimension eorb(41)
       dimension iorb(-5:4,0:nphx), iz(0:nphx), xion(0:nphx)
       dimension xnatph(0:nphx)
-      double precision kappa(41) !KJ bugfix previously implicitly declared as integer
+      integer kappa(41) ! read with an integer format below
+!     double precision kappa(41) !KJ bugfix previously implicitly declared as integer
 
       character*80 title(nheadx)
       character*512 path, slog
@@ -84,7 +85,7 @@
       !initialize values that may not be saved in pot.bin
       do i=1,41
         eorb(i)=0.0
-        kappa(i)=0.0
+        kappa(i)=0
       enddo
 
 !     open (unit=3, file='pot.bin', status='old')
