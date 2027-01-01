@@ -20,7 +20,7 @@
       INTEGER NSol
 !cccccccccccccccccccccccccccccccccccccccccccccccc
 !     Local Variables
-      COMPLEX*16 q, Sqrt
+      COMPLEX*16 q, Sqrt, Root
       DOUBLE PRECISION Sgn
 
       IF(Coef(1).eq.0.d0) THEN
@@ -34,7 +34,9 @@
       ELSE
          NSol = 2
          Root = Sqrt(Coef(2)**2-4.d0*Coef(1)*Coef(3))
-         Sgn  = SIGN(DBLE(CONJG(Coef(2))*Root),1.d0)
+!        Sgn is +1 or -1. Root was not declared, so it was a single
+!        precision real, and the arguments of SIGN were the other way round.
+         Sgn  = SIGN(1.d0,DBLE(CONJG(Coef(2))*Root))
          q    = -0.5d0*(Coef(2) + Sgn*Root)
          
          Sol(1) = q/Coef(1)
