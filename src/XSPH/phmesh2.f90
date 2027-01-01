@@ -153,6 +153,11 @@
 			ik0=1
          ELSEIF(ispec.eq.5) THEN
            call mk_rhorrp_grid(em, ne, ne1, ne3, nex, ecv, edge)
+!          The contour grid of a COMPTON or RHOZZP calculation has no
+!          k=0 point, and ik0 stayed 0. PATH, GENFMT and FF2X use ik0
+!          as an array index, and PATH stopped with a segmentation
+!          fault. Use the first point, as for FPRIME above.
+           ik0 = 1
          END IF
          
 !     If ispec is negative, we are not running FMS. Make EXAFS grid
