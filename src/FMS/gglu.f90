@@ -38,11 +38,13 @@ subroutine gglu( nsp, i0, ipi, ipf, lipotx, g0, tmatrx, g0t,gg,ck,ie)
   integer :: isp1,jj1,jj2,iatom1,iatom2,ipart,info,nstates
   integer :: l1,m1,m2
 
-  integer, allocatable :: ipiv(:)
+  ! Saved, so that the "if not allocated" tests below really do keep
+  ! these from one energy point to the next.
+  integer, allocatable, save :: ipiv(:)
 
   ! Big work matrices
-  complex, allocatable :: g0s(:,:)
-  complex, allocatable :: q(:,:) !KJ debug
+  complex, allocatable, save :: g0s(:,:)
+  complex, allocatable, save :: q(:,:) !KJ debug
 
   character*3  cerr
   character*13 trans
