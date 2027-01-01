@@ -48,6 +48,26 @@ subroutine yprep(iph0, nat, inclus, npot, iphat, rmax, rat)
   
   real :: rr,rmax2,xbeta
 
+  ! A prepared cluster is kept for each central potential. The SCF loop
+  ! asks for the same clusters again at every energy point, and sorting
+  ! the atoms and building the rotation matrices each time took about a
+  ! fifth of its time.
+  type kept_cluster
+     integer :: nat = -1
+     integer :: inclus
+     real    :: rmax
+     real*8  :: bytes
+     real,    allocatable :: rat(:,:), xrat(:,:), xphi(:,:)
+     integer, allocatable :: iphat(:), iphx(:)
+     complex, allocatable :: drix(:,:,:,:,:,:)
+  end type kept_cluster
+  type(kept_cluster), allocatable, save :: kept(:)
+  real*8, save :: keptbytes = 0.d0
+  ! Clusters are kept while their rotation matrices fit in this many bytes.
+  real*8, parameter :: keptlimit = 512.d6
+  real*8 :: need
+  logical :: same
+
   !  initialize geometrical arrays
   do i=1,nclusx
      do j=1,nclusx
@@ -58,6 +78,33 @@ subroutine yprep(iph0, nat, inclus, npot, iphat, rmax, rat)
      enddo
      iphx(i) = 0
   enddo
+
+  ! --- use the kept cluster if this one has the same atoms, central
+  !     potential and radius
+  if (.not.allocated(kept)) allocate(kept(0:nphx))
+  same = .false.
+  if (iph0.ge.0 .and. iph0.le.nphx) then
+     if (kept(iph0)%nat.eq.nat .and. nat.ge.1) then
+        if (kept(iph0)%rmax.eq.rmax) then
+           same = all(kept(iph0)%iphat(1:nat).eq.iphat(1:nat)) .and.    &
+                & all(kept(iph0)%rat(:,1:nat).eq.rat(:,1:nat))
+        endif
+     endif
+  endif
+  if (same) then
+     inclus = kept(iph0)%inclus
+     iphx(1:inclus) = kept(iph0)%iphx
+     xrat(:,1:inclus) = kept(iph0)%xrat
+     xphi(1:inclus,1:inclus) = kept(iph0)%xphi
+     drix(:,:,:,:,1:inclus,1:inclus) = kept(iph0)%drix
+     call xanlm(lx+1,lx+1)
+     do iat2=1,nclusx
+        do iat1=1,nclusx
+           sigsqr(iat1,iat2) = zero
+        enddo
+     enddo
+     return
+  endif
 
   inclus = 0
   if(.not.WarnWhenClusterReducedInRadius) iwarn=1
@@ -164,6 +211,34 @@ subroutine yprep(iph0, nat, inclus, npot, iphat, rmax, rat)
      enddo
   enddo
 
+  ! --- keep this cluster for the next call with the same atoms
+  if (iph0.ge.0 .and. iph0.le.nphx .and. nat.ge.1) then
+     if (kept(iph0)%nat.ge.1) then
+        keptbytes = keptbytes - kept(iph0)%bytes
+        deallocate(kept(iph0)%rat, kept(iph0)%iphat, kept(iph0)%iphx)
+        deallocate(kept(iph0)%xrat, kept(iph0)%xphi, kept(iph0)%drix)
+        kept(iph0)%nat = -1
+     endif
+     need = 8.d0 * dble(size(drix,1)) * dble(size(drix,2)) *            &
+          & dble(size(drix,3)) * dble(size(drix,4)) * dble(inclus)**2
+     if (keptbytes + need .le. keptlimit) then
+        allocate(kept(iph0)%rat(3,nat), kept(iph0)%iphat(nat))
+        allocate(kept(iph0)%iphx(inclus), kept(iph0)%xrat(3,inclus))
+        allocate(kept(iph0)%xphi(inclus,inclus))
+        allocate(kept(iph0)%drix(-lx:lx,-lx:lx,0:lx,0:1,inclus,inclus))
+        kept(iph0)%rat = rat(:,1:nat)
+        kept(iph0)%iphat = iphat(1:nat)
+        kept(iph0)%iphx = iphx(1:inclus)
+        kept(iph0)%xrat = xrat(:,1:inclus)
+        kept(iph0)%xphi = xphi(1:inclus,1:inclus)
+        kept(iph0)%drix = drix(:,:,:,:,1:inclus,1:inclus)
+        kept(iph0)%inclus = inclus
+        kept(iph0)%rmax = rmax
+        kept(iph0)%bytes = need
+        kept(iph0)%nat = nat
+        keptbytes = keptbytes + need
+     endif
+  endif
 
   return
 end subroutine yprep

@@ -27,6 +27,32 @@ subroutine fixdsx (iph, dxorg, dxnew, dgc, dpc, dgcn, dpcn)
   integer :: iorb,i,imax,j,jmax,jnew,iph
   real*8  :: dxorg,dxnew,rmax
 
+  ! The result is kept for each potential. The SCF and LDOS loops ask
+  ! for the same interpolation again at every energy point.
+  type kept_orbitals
+     logical :: filled = .false.
+     real*8  :: dxorg, dxnew
+     real*8, allocatable :: dgc(:,:), dpc(:,:), dgcn(:,:), dpcn(:,:)
+  end type kept_orbitals
+  type(kept_orbitals), allocatable, save :: kept(:)
+  logical :: same
+
+  if (.not.allocated(kept)) allocate(kept(0:nphx))
+  same = .false.
+  if (iph.ge.0 .and. iph.le.nphx) then
+     if (kept(iph)%filled) then
+        if (kept(iph)%dxorg.eq.dxorg .and. kept(iph)%dxnew.eq.dxnew) then
+           same = all(kept(iph)%dgc.eq.dgc(:,:,iph)) .and.              &
+                & all(kept(iph)%dpc.eq.dpc(:,:,iph))
+        endif
+     endif
+  endif
+  if (same) then
+     dgcn = kept(iph)%dgcn
+     dpcn = kept(iph)%dpcn
+     return
+  endif
+
   !     Use linear interpolation in x whether necessary or not.  If
   !     new grid is same as old, it shouldn't make any difference.
 
@@ -84,6 +110,20 @@ subroutine fixdsx (iph, dxorg, dxnew, dgc, dpc, dgcn, dpcn)
      enddo
 
   enddo IORB_LOOP
+
+  if (iph.ge.0 .and. iph.le.nphx) then
+     if (.not.kept(iph)%filled) then
+        allocate(kept(iph)%dgc(251,41), kept(iph)%dpc(251,41))
+        allocate(kept(iph)%dgcn(nrptx,41), kept(iph)%dpcn(nrptx,41))
+     endif
+     kept(iph)%dgc = dgc(:,:,iph)
+     kept(iph)%dpc = dpc(:,:,iph)
+     kept(iph)%dgcn = dgcn
+     kept(iph)%dpcn = dpcn
+     kept(iph)%dxorg = dxorg
+     kept(iph)%dxnew = dxnew
+     kept(iph)%filled = .true.
+  endif
 
   return
 end subroutine fixdsx
