@@ -6,7 +6,52 @@
 !
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !     sub-program exchange point
+module rdinp_words
+!     Reads one number from a word of an input card.
+!     The numbers were read with a fixed format until upstream commit a1b3110 and
+!     with list-directed input since. A value that is left out of a card is a blank
+!     word. The fixed format read it as zero. A list-directed read of it ends in
+!     "End of file", which stopped rdinp on cards such as EXCHANGE 0, XANES and
+!     EXAFS without their optional values. rdword keeps the list-directed read and
+!     gives zero for a blank word. The alternate return is taken on a bad number.
+  implicit none
+  interface rdword
+     module procedure rdword_r4, rdword_r8, rdword_i4
+  end interface
+contains
+  subroutine rdword_r8(word, value, *)
+    character*(*), intent(in) :: word
+    real*8, intent(out) :: value
+    value = 0.d0
+    if (len_trim(word).eq.0) return
+    read(word,*,err=10,end=10) value
+    return
+10  return 1
+  end subroutine rdword_r8
+
+  subroutine rdword_r4(word, value, *)
+    character*(*), intent(in) :: word
+    real, intent(out) :: value
+    value = 0.0
+    if (len_trim(word).eq.0) return
+    read(word,*,err=10,end=10) value
+    return
+10  return 1
+  end subroutine rdword_r4
+
+  subroutine rdword_i4(word, value, *)
+    character*(*), intent(in) :: word
+    integer, intent(out) :: value
+    value = 0
+    if (len_trim(word).eq.0) return
+    read(word,*,err=10,end=10) value
+    return
+10  return 1
+  end subroutine rdword_i4
+end module rdinp_words
+
       program rdinp
+      use rdinp_words
 !     subroutine rdinp (nabs,nss,ceels)
 
 !    reads 'feff.inp' file and writes several files in special format
@@ -286,7 +331,7 @@
 !              HOLE     1  1.0
 !                   holecode s02
                read(words(2),20,err=900)  ihole
-               if (nwords.gt.2) read(words(3),*,err=900)  s02h
+               if (nwords.gt.2) call rdword(words(3), s02h, *900)
                mode = 0
             elseif (itok .eq. 3)  then
 !              OVERLAP iph
@@ -334,10 +379,10 @@
                vi0=0.0
                read(words(2),20,err=900)  ixc
          if (ixc.lt.0) ixc=0  !default
-!              if (nwords.ge.3) (read(words(3),*,err=900)  vr0
-                read(words(3),*,err=900)  vr0
-!              if (nwords.ge.4) read(words(4),*,err=900)  vi0
-                read(words(4),*,err=900)  vi0
+!              if (nwords.ge.3) (call rdword(words(3), vr0, *900)
+                call rdword(words(3), vr0, *900)
+!              if (nwords.ge.4) call rdword(words(4), vi0, *900)
+                call rdword(words(4), vi0, *900)
                if (nwords .gt. 4) read(words(5),20,err=900)  ixc0
                !if (ixc0.lt.0) ixc0=2  !default
                mode = 0
@@ -345,7 +390,7 @@
 !              ION  iph xion(iph)
                read(words(2),20,err=900)  iph
                call phstop(iph,line)
-               read(words(3),*,err=900)  xion(iph)
+               call rdword(words(3), xion(iph), *900)
                mode = 0
             elseif (itok .eq. 7)  then
 !              TITLE title...
@@ -363,11 +408,11 @@
                ifolp = 1
                read(words(2),20,err=900)  iph
                call phstop(iph,line)
-               read(words(3),*,err=900)  folp(iph)
+               call rdword(words(3), folp(iph), *900)
                mode = 0
             elseif (itok .eq. 9)  then
 !              RPATH rmax (max r for ss and pathfinder)
-               read(words(2),*,err=900)  rmax
+               call rdword(words(2), rmax, *900)
                !KJ apparently (at least on mac+ifort) this does not crash for an empty "RPATH" card, but just reads rmax=0 and continues on.
                !   rmax is then set to a default (I think 2x nn distance?) somewhere below.
             elseif (itok .eq. 10)  then
@@ -385,8 +430,8 @@
 !                   idwopt = 5 use Dynamical Matrix method !FDV
 !                   idwopt = -1,-2,... don't calculate DW factors
 !                   These add to any sig2 from SIG2 card or files.dat
-               read(words(2),*,err=900)  tk
-               read(words(3),*,err=900)  thetad
+               call rdword(words(2), tk, *900)
+               call rdword(words(3), thetad, *900)
                idwopt=0
                if (nwords.gt.3) then
                  read(words(4),20,err=900)  idwopt
@@ -433,7 +478,7 @@
 !              RMULTIPLIER  rmult
 !              Multiples atom coord, rss, overlap and rmax distances by
 !              rmult (default 1).  DOES NOT modify sig2g
-               read(words(2),*,err=900)  rmult
+               call rdword(words(2), rmult, *900)
                mode = 0
             elseif (itok .eq. 12)  then
 !              SS index ipot deg rss
@@ -446,8 +491,8 @@
                endif
                read(words(2),20,err=900)  indss(nss)
                read(words(3),20,err=900)  iphss(nss)
-               read(words(4),*,err=900)  degss(nss)
-               read(words(5),*,err=900)  rss(nss)
+               call rdword(words(4), degss(nss), *900)
+               call rdword(words(5), rss(nss), *900)
                mode = 0
             elseif (itok .eq. 13)  then
 !              PRINT  ipr1  ipr2  ipr3  ipr4 ipr5 ipr6
@@ -506,8 +551,8 @@
                mode = 0
             elseif (itok .eq. 16)  then
 !              CRIT critcw critpw
-               read(words(2),*,err=900)  critcw
-               read(words(3),*,err=900)  critpw
+               call rdword(words(2), critcw, *900)
+               call rdword(words(3), critpw, *900)
                mode = 0
             elseif (itok .eq. 17)  then
 !              NOGEOM (do not write geom.dat) (disabled)
@@ -520,15 +565,15 @@
             elseif (itok .eq. 19)  then
 !              PCRIT  pcritk pcrith
 !                     (keep and heap criteria for pathfinder)
-               read(words(2),*,err=900)  pcritk
-               read(words(3),*,err=900)  pcrith
+               call rdword(words(2), pcritk, *900)
+               call rdword(words(3), pcrith, *900)
                mode = 0
             elseif (itok .eq. 20)  then
 !              SIG2  sig2g   global sig2 used by ff2chi, summed with
 !              correlated debye model if DEBYE card used, and with
 !              sig2 from files.dat if non-zero.
 !              Units are Ang**2
-               read(words(2),*,err=900)  sig2g
+               call rdword(words(2), sig2g, *900)
                mode = 0
             elseif (itok .eq. 21)  then
 !              XANES ( xkmax  xkstep vixan)
@@ -541,9 +586,9 @@
 !              energies up to kmax. Near the Fermi level the energy
 !              grid is regular in energy with step=vixan
 !              the default value is vixan=gamma_ch/2+vi
-               if (nwords.gt.1) read(words(2),*,err=900)  xkmax
-               if (nwords.gt.2) read(words(3),*,err=900)  xkstep
-               if (nwords.gt.3) read(words(4),*,err=900)  vixan
+               if (nwords.gt.1) call rdword(words(2), xkmax, *900)
+               if (nwords.gt.2) call rdword(words(3), xkstep, *900)
+               if (nwords.gt.3) call rdword(words(4), vixan, *900)
 
 !              sanity checks
                if (xkstep.lt.0.01) xkstep = 0.01d0
@@ -556,37 +601,37 @@
 !              e0 shift is in eV, edge will be edge-e0
 !              lambda corr is a const imag energy in eV
 !              e0 and lambda corr same as vr0 and vi0 in EXCH card
-               read(words(2),*,err=900)  vrcorr
-               read(words(3),*,err=900)  vicorr
+               call rdword(words(2), vrcorr, *900)
+               call rdword(words(3), vicorr, *900)
                mode = 0
             elseif (itok .eq. 23)  then
 !              AFOLP use generalized automatic folp
                folpx = 1.15
-               if (nwords.ge.2) read(words(2),*,err=900)  folpx
+               if (nwords.ge.2) call rdword(words(2), folpx, *900)
                mode =0
             elseif (itok .eq. 24)  then
 !              EXAFS  xkmax for energy grid
-               read(words(2),*,err=900)  xkmax
+               call rdword(words(2), xkmax, *900)
                mode = 0
             elseif (itok .eq. 25)  then
 !              POLARIZATION  X Y Z
                ipol = 1
 !              run linear polarization code
-               read(words(2),*,err=900)  evec(1)
-               read(words(3),*,err=900)  evec(2)
-               read(words(4),*,err=900)  evec(3)
+               call rdword(words(2), evec(1), *900)
+               call rdword(words(3), evec(2), *900)
+               call rdword(words(4), evec(3), *900)
                mode = 0
             elseif (itok .eq. 26)  then
 !              ELLIPTICITY  E incident direction
-               read(words(2),*,err=900)  elpty
-               read(words(3),*,err=900)  xivec(1)
-               read(words(4),*,err=900)  xivec(2)
-               read(words(5),*,err=900)  xivec(3)
+               call rdword(words(2), elpty, *900)
+               call rdword(words(3), xivec(1), *900)
+               call rdword(words(4), xivec(2), *900)
+               call rdword(words(5), xivec(3), *900)
                mode = 0
             elseif (itok .eq. 27)  then
 !              RGRID  rgrd
 !              rgrd will be dpas, default is 0.03 in feff7
-               read(words(2),*,err=900)  rgrd
+               call rdword(words(2), rgrd, *900)
                write(slog,'(a,1pe13.5)') ' RGRID, rgrd; ', rgrd
                call wlog(slog)
                i = 1 + int (12.5d0 / rgrd)
@@ -616,7 +661,7 @@
                end if
             elseif (itok .eq. 31)  then
 !              SIG3 alphat  thetae   first and third cumulants for ss paths
-               read(words(2),*,err=900)  alphat
+               call rdword(words(2), alphat, *900)
                if (nwords.ge.3) read(words(3),20,err=900)  thetae
                write(slog,'(a,1pe13.5)') ' SIG3, alphat ; ', alphat
                call wlog(slog)
@@ -632,9 +677,9 @@
                read(words(2),20,err=900)  ispin
 !              set default spin along z axis
                if (ispin.ne.0) spvec(3) = 1.d0
-               if (nwords.gt.2) read(words(3),*,err=900)  spvec(1)
-               if (nwords.gt.3) read(words(4),*,err=900)  spvec(2)
-               if (nwords.gt.4) read(words(5),*,err=900)  spvec(3)
+               if (nwords.gt.2) call rdword(words(3), spvec(1), *900)
+               if (nwords.gt.3) call rdword(words(4), spvec(2), *900)
+               if (nwords.gt.4) call rdword(words(5), spvec(3), *900)
             elseif (itok .eq. 35)  then
 !              EDGE     L3
 !                   holecode
@@ -672,12 +717,12 @@
                nscmt = nbr
                ca1 = 0.2d0
 
-               read(words(2),*,err=900)  rfms1
+               call rdword(words(2), rfms1, *900)
                if (nwords.gt.2) read(words(3),20,err=900)  lfms1
                if (nwords.gt.3) read(words(4),20,err=900)  nscmt
-               if (nwords.gt.4) read(words(5),*,err=900)  ca1
+               if (nwords.gt.4) call rdword(words(5), ca1, *900)
                if (nwords.gt.5) read(words(6),20,err=900)  nmix
-               if (nwords.gt.6) read(words(7),*,err=900)  ecv
+               if (nwords.gt.6) call rdword(words(7), ecv, *900)
                if (nwords.gt.7) read(words(8),20,err=900)  icoul
                if (nscmt.le.0 .or. nscmt.gt.nbr) then  !KJ 12-2011 I added the diagnostic message - the user may want to know, y'know?
             call wlog('Invalid number of SCF iterations specified.  Reset to hardwired limit.')
@@ -685,7 +730,7 @@
 
 !            elseif (itok .eq. 107) then
 !              SCXC
-!               read(words(2),*,err=900) iscfxc !-LC- 11=vBh 12=PZ 21=PDW 22=KSDFT
+!               call rdword(words(2), iscfxc, *900) !-LC- 11=vBh 12=PZ 21=PDW 22=KSDFT
 !write(*,*) "RDINP1", iscfxc
 !               !-LC- check if the value of iscfxc is valid
 !               if ( (iscfxc .eq. 11) .or. (iscfxc .eq.12) .or. (iscfxc .eq. 21) .or. (iscfxc .eq. 22) ) then
@@ -712,21 +757,21 @@
             elseif (itok .eq. 37)  then
 !              FMS   rfms2  (lfms2 minv toler1 toler2 rdirec)
 !              radius of the cluster to do FMS
-               read(words(2),*,err=900)  rfms2
+               call rdword(words(2), rfms2, *900)
                if (nwords.gt.2) read(words(3),20,err=900)  lfms2
                if (nwords.gt.3) read(words(4),20,err=900)  minv
-               if (nwords.gt.4) read(words(5),*,err=900)  toler1
-               if (nwords.gt.5) read(words(6),*,err=900)  toler2
-               if (nwords.gt.6) read(words(7),*,err=900)  rdirec
+               if (nwords.gt.4) call rdword(words(5), toler1, *900)
+               if (nwords.gt.5) call rdword(words(6), toler2, *900)
+               if (nwords.gt.6) call rdword(words(7), rdirec, *900)
                if (rdirec .gt. 2*rfms2 .or. rdirec.lt.0) rdirec=2*rfms2
                if (lfms2.gt.0) lfms2 = 1
          do_fms = 1  !flag that FMS algorithm should run
             elseif (itok .eq. 38)  then
 !              LDOS  emin  emax  eimag  neldos ldostype
                mldos = 1
-               read(words(2),*,err=900)  emin
-               read(words(3),*,err=900)  emax
-               read(words(4),*,err=900)  eimag
+               call rdword(words(2), emin, *900)
+               call rdword(words(3), emax, *900)
+               call rdword(words(4), eimag, *900)
                if (nwords.gt.4) read(words(5),20,err=900)  neldos
                if (nwords.gt.5) read(words(6),20,err=900)  ldostype
                if (neldos.gt.nex) then
@@ -744,18 +789,18 @@
 !              inters = 0 extended V_int (average over all atoms)
 !              more obscure options described in manual
                read(words(2),20,err=900)  inters
-               if (nwords.ge.3) read(words(3),*,err=900)  totvol
-               if (nwords.ge.4) read(words(4),*,err=900) vint_scl
+               if (nwords.ge.3) call rdword(words(3), totvol, *900)
+               if (nwords.ge.4) call rdword(words(4), vint_scl, *900)
             elseif (itok .eq. 40) then
 !              CFAV  iphabs nabs rclabs
                read(words(2),20,err=900)  iphabs
                read(words(3),20,err=900)  nabs
-               read(words(4),*,err=900)  rclabs
+               call rdword(words(4), rclabs, *900)
                if (rclabs.lt.0.5) rclabs=big
                mode = 0
             elseif (itok .eq. 41) then
 !              S02  s02
-               read(words(2),*,err=900)  s02
+               call rdword(words(2), s02, *900)
                mode = 0
             elseif (itok .eq. 42)  then
 !              XES ( emin  emax estep)
@@ -769,9 +814,9 @@
 !              with new meaning for ispec=2: xkmax=emin, xkstep=emax
 !              and vixan=estep
                xkstep=0.01d0
-               if (nwords.gt.1) read(words(2),*,err=900)  xkmax
-               if (nwords.gt.2) read(words(3),*,err=900)  xkstep
-               if (nwords.gt.3) read(words(4),*,err=900)  vixan
+               if (nwords.gt.1) call rdword(words(2), xkmax, *900)
+               if (nwords.gt.2) call rdword(words(3), xkstep, *900)
+               if (nwords.gt.3) call rdword(words(4), vixan, *900)
 !              sanity checks
                !xkstep = 0.01d0 : JK changed xkstep to max energy.
                if (xkstep.le.xkmax) xkstep=0.01d0
@@ -789,9 +834,9 @@
 !              energies up to kmax. Near the Fermi level the energy
 !              grid is regular in energy with step=vixan
 !              the default value is vixan=gamma_ch/2+vi
-               if (nwords.gt.1) read(words(2),*,err=900)  xkmax
-               if (nwords.gt.2) read(words(3),*,err=900)  xkstep
-               if (nwords.gt.3) read(words(4),*,err=900)  vixan
+               if (nwords.gt.1) call rdword(words(2), xkmax, *900)
+               if (nwords.gt.2) call rdword(words(3), xkstep, *900)
+               if (nwords.gt.3) call rdword(words(4), vixan, *900)
 !              sanity checks
                if (xkstep.lt.0.01) xkstep = 0.01d0
 !              if (xkstep.gt.1.0) xkstep = 1.0d0
@@ -805,9 +850,9 @@
                ispec = 4
                call wlog(' FPRIME:')
 !              set the energy grid.
-               read(words(2),*,err=900)  xkmax
-               read(words(3),*,err=900)  xkstep
-               if (nwords.gt.3) read(words(4),*,err=900)  vixan
+               call rdword(words(2), xkmax, *900)
+               call rdword(words(3), xkstep, *900)
+               if (nwords.gt.3) call rdword(words(4), vixan, *900)
 !              sanity checks
                if (xkstep.lt.xkmax) xkstep = xkmax
                mode = 0
@@ -866,11 +911,11 @@
             elseif (itok .eq. 54)  then ! Added by Josh Kas
 !              SFSE k0 (print out self energy Sig(k0,E) )
                ipsk = 1
-               read(words(2),*,err=900)  wsigk
+               call rdword(words(2), wsigk, *900)
             elseif (itok .eq. 55) then ! Added by Josh Kas
 !              RCONV (print running convolution with file cfname at energy cen)
 !              RCONV cen cname
-               read(words(2),*,err=900) cen
+               call rdword(words(2), cen, *900)
                cfname = words(3)(1:12)
             elseif (itok.eq.56) then  !KJ added this card 1-06
 !              ELNES
@@ -884,9 +929,9 @@
 !              energies up to kmax. Near the Fermi level the energy
 !              grid is regular in energy with step=vixan
 !              the default value is vixan=gamma_ch/2+vi
-               if (nwords.gt.1) read(words(2),*,err=900)  xkmax
-               if (nwords.gt.2) read(words(3),*,err=900)  xkstep
-               if (nwords.gt.3) read(words(4),*,err=900)  vixan
+               if (nwords.gt.1) call rdword(words(2), xkmax, *900)
+               if (nwords.gt.2) call rdword(words(3), xkstep, *900)
+               if (nwords.gt.3) call rdword(words(4), vixan, *900)
 !              sanity checks
                if (xkstep.lt.0.01) xkstep = dble(0.01)
                if (xkstep.gt.2.0) xkstep = dble(0.5)
@@ -905,7 +950,7 @@
                eels=1   ! switch on EXELFS
                absolu=1 !no renormalization in ff2x
 !              EXAFS  xkmax for energy grid
-               if (nwords.gt.1) read(words(2),*,err=900)  xkmax
+               if (nwords.gt.1) call rdword(words(2), xkmax, *900)
                  ipol=1   ! override previous entries on POLARIZATION and ELLIPTICITY cards
                  elpty=0
            do i=1,3
@@ -916,7 +961,7 @@
             elseif (itok .eq. 58) then !KJ added this card 1-06
 !               MAGIC card
                  magic=1
-                 read(words(2),*,err=900) emagic
+                 call rdword(words(2), emagic, *900)
                  icnt=5  ! number of lines to read
             elseif (itok .eq. 59) then !KJ added this card 3-06
 !               ABSOLUTE card
@@ -946,7 +991,7 @@
                   read(words(2),10,err=900) latticename
           lattice(1:1)=latticename(1:1)
             if(nwords.gt.2) then
-                read(words(3),*,err=900) scalelattice
+                call rdword(words(3), scalelattice, *900)
             else
                 scalelattice=dble(1)
             endif
@@ -969,9 +1014,9 @@
           if(nwords.gt.5) read(words(6),20,err=900) usesym
             elseif (itok .eq. 66) then  !KJ 8/06
 !               STRFAC card
-                  read(words(2),*,err=900) streta
-                  read(words(3),*,err=900) strgmax
-                  read(words(4),*,err=900) strrmax
+                  call rdword(words(2), streta, *900)
+                  call rdword(words(3), strgmax, *900)
+                  call rdword(words(4), strrmax, *900)
             elseif (itok .eq. 67) then  !KJ 8/06
 !               BANDSTRUCTURE card
                   call wlog ('BANDSTRUCTURE card is experimental.')
@@ -980,9 +1025,9 @@
              call wlog('BANDSTRUCTURE requires at least: emin  emax  estep  ikpath')
              call par_stop(' ')
           endif
-          read(words(2),*,err=900) emin_band
-          read(words(3),*,err=900) emax_band
-          read(words(4),*,err=900) estep_band
+          call rdword(words(2), emin_band, *900)
+          call rdword(words(3), emax_band, *900)
+          call rdword(words(4), estep_band, *900)
           read(words(5),20,err=900) ikpath
           if(nwords.ge.6) read(words(6),20,err=900) nkp_band
           if(nwords.ge.7) read(words(7),*,err=900) freeprop
@@ -1020,8 +1065,8 @@
                          call wlog('Energy grid to be read from file.')
                       elseif(iegrid.eq.3) then
                          read(words(3),20,err=900) egrid3a
-                         read(words(4),*,err=900) egrid3b
-                         read(words(5),*,err=900) egrid3c
+                         call rdword(words(4), egrid3b, *900)
+                         call rdword(words(5), egrid3c, *900)
                          call wlog('Energy grid on exponential mesh.')
                       else
                          iegrid=0
@@ -1071,7 +1116,7 @@
                read(words(2),20,err=900) iGammaCH
             elseif (itok .eq. 76) then
 !              Added by Fer
-               read(words(2),*,err=900) ChSh_Type
+               call rdword(words(2), ChSh_Type, *900)
             elseif (itok .eq. 77) then
                ! DIMS card
                ! First is nclusx, second is lx
@@ -1091,10 +1136,10 @@
          !read the first vector from the current line:
          if (qaverage) then
 !                    just read one component, assume spherical averaging
-                     read(words(3),*,err=900)  qvec(3)
+                     call rdword(words(3), qvec(3), *900)
              if(nq.gt.1) then
-              read(words(4),*,err=900) dummy
-            dummy2=0.d0; if(nwords.ge.5) read(words(5),*,err=900) dummy2
+              call rdword(words(4), dummy, *900)
+            dummy2=0.d0; if(nwords.ge.5) call rdword(words(5), dummy2, *900)
             qw(1)=dcmplx(dummy,dummy2) !weight
            endif
                      qvec(2)=0.0d0
@@ -1105,12 +1150,12 @@
                         call par_stop(' ')
                      end if
          else
-                     read(words(3),*,err=900)  qvec(1)
-                     read(words(4),*,err=900)  qvec(2)
-                     read(words(5),*,err=900)  qvec(3)
+                     call rdword(words(3), qvec(1), *900)
+                     call rdword(words(4), qvec(2), *900)
+                     call rdword(words(5), qvec(3), *900)
              if(nq.gt.1) then
-                read(words(6),*,err=900) dummy
-                dummy2=0.d0; if(nwords.ge.7) read(words(7),*,err=900) dummy2
+                call rdword(words(6), dummy, *900)
+                dummy2=0.d0; if(nwords.ge.7) call rdword(words(7), dummy2, *900)
                 qw(1)=dcmplx(dummy,dummy2)
            endif
              qn(1)=dsqrt(qvec(1)**2+qvec(2)**2+qvec(3)**2)
@@ -1127,9 +1172,9 @@
                   if (qaverage) then
              if(nwords.lt.2) stop 'expecting "q qweight" in feff.inp'
 !                    just read one component, assume spherical averaging
-                     read(words(1),*,err=900) qvec(3)
-           read(words(2),*,err=900) dummy
-           dummy2=0.d0; if(nwords.ge.3) read(words(3),*,err=900) dummy2
+                     call rdword(words(1), qvec(3), *900)
+           call rdword(words(2), dummy, *900)
+           dummy2=0.d0; if(nwords.ge.3) call rdword(words(3), dummy2, *900)
            qw(i)=dcmplx(dummy,dummy2)
                      qvec(2)=0.0d0
                      qvec(1)=0.0d0
@@ -1140,11 +1185,11 @@
                      end if
                   else
              if(nwords.lt.4) stop 'expecting "qx qy qz qweight" in feff.inp'
-                     read(words(1),*,err=900)  qvec(1)
-                     read(words(2),*,err=900)  qvec(2)
-                     read(words(3),*,err=900)  qvec(3)
-           read(words(4),*,err=900) dummy
-           dummy2=0.d0; if(nwords.ge.5) read(words(5),*,err=900) dummy2
+                     call rdword(words(1), qvec(1), *900)
+                     call rdword(words(2), qvec(2), *900)
+                     call rdword(words(3), qvec(3), *900)
+           call rdword(words(4), dummy, *900)
+           dummy2=0.d0; if(nwords.ge.5) call rdword(words(5), dummy2, *900)
            qw(i)=dcmplx(dummy,dummy2)
              qn(i)=dsqrt(qvec(1)**2+qvec(2)**2+qvec(3)**2)
                   end if
@@ -1167,7 +1212,7 @@
                lopt=.true.
             elseif (itok .eq. 82) then
 !           EPS0 - set dielectric constant for MPSE calculation.
-               read(words(2),*,err=900) Eps0
+               call rdword(words(2), Eps0, *900)
             elseif (itok .eq. 83) then
 !           OPCONS - create loss.dat file for MPSE from internal database.
                run_opcons = .TRUE.
@@ -1199,8 +1244,8 @@
              qqmdff=-1.d0
              cosmdff_dum=0.d0
           elseif(nwords.eq.4) then  ! use only q from the NRIXS list; generate q' using:
-               read(words(3),*,err=900) qqmdff
-               read(words(4),*,err=900) cosmdff_dum
+               call rdword(words(3), qqmdff, *900)
+               call rdword(words(4), cosmdff_dum, *900)
           else  !invalid syntax
              stop "fatal error in feff.inp - expecting:   MDFF 2  q'  angle              or     MDFF 2"
           endif
@@ -1268,7 +1313,7 @@
                nohole = 0
                save_gg_slice = .true.
          ltmp=0  !KJ 10-2012 bugfix for Win "ltmp used without being defined"
-               if (nwords.gt.1) read(words(2),*,err=900) pqmax
+               if (nwords.gt.1) call rdword(words(2), pqmax, *900)
                if (nwords.gt.2) read(words(3),20,err=900) npq
                if (nwords.gt.3) read(words(4),20,err=900) ltmp
                if (ltmp.gt.0) force_jzzp = .true.
@@ -1277,7 +1322,7 @@
                do_rhozzp = .true.
       elseif (itok .eq. 96) then
 !           CGRID - grid parameters for COMPTON,RHOZZP
-              if (nwords.gt.1) read(words(2),*,err=900) zpmax
+              if (nwords.gt.1) call rdword(words(2), zpmax, *900)
               if (nwords.gt.2) read(words(3),20,err=900) ns
               if (nwords.gt.3) read(words(4),20,err=900) nphi
               if (nwords.gt.4) read(words(5),20,err=900) nz
@@ -1286,7 +1331,7 @@
 !      CORVAL - set minimum energy for core-valence separation energy search
 !             This card is a temporary fix until we fix the core-valence problem properly (FEFF9.7?)
         if (nwords.gt.1) then
-           read(words(2),*,err=900) corval_emin ! eV
+           call rdword(words(2), corval_emin, *900) ! eV
         else
            call wlog('Ignoring CORVAL card without parameter corval_emin')
         endif
@@ -1294,14 +1339,14 @@
 !           SIGGK - multiply fine structure chi(k) by energy-dependent but otherwise global Debye-Waller factor
 !                 i.e. chi(k) * exp{-(sig_gk k)^2}
        if (nwords.gt.1) then
-          read(words(2),*,err=900) sig_gk  ! in Angstrom (not Angstrom^2)
+          call rdword(words(2), sig_gk, *900) ! in Angstrom (not Angstrom^2)
         else
            call wlog('Ignoring SIGGK card without parameter sig_gk')
         endif
 
       elseif (itok .eq. 99) then
 !           TEMPERATURE - valence electron temperature for SCF loop
-              if (nwords.gt.1) read(words(2),*,err=900) scf_temperature
+              if (nwords.gt.1) call rdword(words(2), scf_temperature, *900)
               ! if (nwords.gt.2) read(words(3),20,err=900) scf_thermal_vxc
               if (nwords.gt.2) read(words(3),20,err=900) iscfxc
               electronic_temperature = scf_temperature
@@ -1323,31 +1368,31 @@
 !           RIXS - set options for RIXS calculations.
                RixsI%m_run = 1
                ! experimental broadening in excitation energy
-               IF(nwords.GT.1) read(words(2), *, err=900) RixsI%gam_exp(1)
+               IF(nwords.GT.1) call rdword(words(2), RixsI%gam_exp(1), *900)
                ! experimental broadening in energy loss
-               IF(nwords.GT.2) read(words(3), *, err=900) RixsI%gam_exp(2)
+               IF(nwords.GT.2) call rdword(words(3), RixsI%gam_exp(2), *900)
                ! set Fermi level
-               IF(nwords.GT.3) read(words(4), *, err=900) RixsI%xmu
+               IF(nwords.GT.3) call rdword(words(4), RixsI%xmu, *900)
       elseif (itok .eq. 102) then
                ! RLPRINT - Make XSPH print wavefunctions.
                 PrintRl = .TRUE.
       elseif(itok .eq. 103) then
 !           ICORE - set core state to use for matrix elements
-               read(words(2), *, err=900) iCoreState
+               call rdword(words(2), iCoreState, *900)
       elseif(itok .eq. 104) then
 !            HUBBARD
                i_hubbard = 2
                mldos_hubb = 2
          !     l_hubbard=3
-               read(words(2),*,err=900)  U_hubbard
-               read(words(3),*,err=900)  J_hubbard
-               read(words(4),*,err=900)  fermi_shift
+               call rdword(words(2), U_hubbard, *900)
+               call rdword(words(3), J_hubbard, *900)
+               call rdword(words(4), fermi_shift, *900)
                read(words(5),20,err=900)  l_hubbard
       elseif (itok .eq. 105) then
 !            CRPA
                CRPAI%do_CRPA=1
                read(words(2),20,err=900) CRPAI%l_crpa
-               read(words(3),*,err=900)  CRPAI%rcut
+               call rdword(words(3), CRPAI%rcut, *900)
       elseif (itok .eq. 106) then
             ! FULLSPECTRUM
                mFullSpectrum = 1
@@ -1355,7 +1400,7 @@
       elseif (itok .eq. 107) then
 !              SCXC
                read(words(2),20,err=900) iscfxc
-!               read(words(2),*,err=900) iscfxc !-LC- 11=vBh 12=PZ 21=PDW 22=KSDFT
+!               call rdword(words(2), iscfxc, *900) !-LC- 11=vBh 12=PZ 21=PDW 22=KSDFT
 !               !-LC- check if the value of iscfxc is valid
                if ( (iscfxc .ne. 11) .and. (iscfxc .ne.12) .and. (iscfxc .ne. 21) .and. (iscfxc .ne. 22) ) then
                   call wlog('Error: iscfxc should take one of the values &
@@ -1374,10 +1419,10 @@
               xntol = 1e-4
               nmu = 100
               read(words(2),20,err=900) iscfth
-              if (nwords.gt.2) read(words(3),*,err=900) emaxscf
+              if (nwords.gt.2) call rdword(words(3), emaxscf, *900)
               if (nwords.gt.3) read(words(4),20,err=900) negrid
               if (nwords.gt.4) read(words(5),20,err=900) nmu
-              if (nwords.gt.5) read(words(6),*,err=900) xntol
+              if (nwords.gt.5) call rdword(words(6), xntol, *900)
       elseif (itok .eq. 110) then
 !              WARNION
                WarnIon = .TRUE. 
@@ -1425,10 +1470,10 @@
                call wlog(slog)
                call par_stop('RDINP-3')
             endif
-            read(words(1),*,err=900)  ratx(1,natt)
-            read(words(2),*,err=900)  ratx(2,natt)
-            read(words(3),*,err=900)  ratx(3,natt)
-            read(words(4),*,err=900)  iphatx(natt)
+            call rdword(words(1), ratx(1,natt), *900)
+            call rdword(words(2), ratx(2,natt), *900)
+            call rdword(words(3), ratx(3,natt), *900)
+            call rdword(words(4), iphatx(natt), *900)
             if (iatph(iphatx(natt)) .le. 0) iatph(iphatx(natt)) = natt
       !KJ I wonder if the above choice for iatph can be problematic if the atoms list is very long,
       ! and the first entries don't make it into the final cluster (FMS),
@@ -1451,7 +1496,7 @@
             endif
             read(words(1),20,err=900) iphovr(iovr,iph)
             read(words(2),20,err=900) nnovr(iovr,iph)
-            read(words(3),*,err=900) rovr(iovr,iph)
+            call rdword(words(3), rovr(iovr,iph), *900)
          elseif (mode .eq. 3)  then
             if (itok .ne. 0)  then
 !              We're done reading unique potential definitions
@@ -1501,17 +1546,17 @@
                 'as it may be unstable or give very poor results otherwise.')
             endif
             if (nwords .ge. 6) then
-              read(words(6),*,err=900) xnatph(iph)
+              call rdword(words(6), xnatph(iph), *900)
               lxnat = 1
             endif
             if (nwords .ge. 7) then
-              read(words(7),*,err=900) spinph(iph)
+              call rdword(words(7), spinph(iph), *900)
             endif
       nph_read=iph
            elseif (mode.eq.4) then  !KJ 1-06 this mode added to read ELNES card
              if(icnt.eq.5) then
                  call fixlinenow(words,nwords)
-                 read(words(1),*,err=900) ebeam   ! read beam energy in keV
+                 call rdword(words(1), ebeam, *900) ! read beam energy in keV
                  ebeam=ebeam * dble(1000)  ! convert to eV
                  if (nwords.ge.2) read(words(2),20,err=900) aver ! average over sample to beam orientation?
                if (aver.eq.1) icnt=icnt-1 !skip the line for beam orientation
@@ -1520,9 +1565,9 @@
                if (nwords.ge.5) read(words(5),20,err=900) iinput ! read xmu.dat or opconsKK.dat or ... ?   !KJ 5/6
                  if (nwords.ge.6) read(words(6),20,err=900) spcol !column that has spectrum
               elseif(icnt.eq.4) then
-                 read(words(1),*,err=900) xivec(1)  ! read direction of incoming beam
-                 read(words(2),*,err=900) xivec(2)  ! in arbitrary units
-                 read(words(3),*,err=900) xivec(3)
+                 call rdword(words(1), xivec(1), *900) ! read direction of incoming beam
+                 call rdword(words(2), xivec(2), *900) ! in arbitrary units
+                 call rdword(words(3), xivec(3), *900)
                  xinorm=dsqrt(xivec(1)**2+xivec(2)**2+xivec(3)**2)
                if (xinorm.gt.0.0) then
                   do i=1,3
@@ -1533,19 +1578,19 @@
      &                  Please correct before running EELS module.')
                endif
              elseif(icnt.eq.3) then
-                 read(words(1),*,err=900) acoll  ! collection semiangle in mrad
-                 read(words(2),*,err=900) aconv  ! convergence semiangle in mrad
+                 call rdword(words(1), acoll, *900) ! collection semiangle in mrad
+                 call rdword(words(2), aconv, *900) ! convergence semiangle in mrad
                  acoll=acoll/dble(1000);aconv=aconv/dble(1000) ! convert from mrad to rad
              elseif(icnt.eq.2) then
-                 read(words(1),*,err=900) nqr    ! specify q-mesh, radial parameter
-                 read(words(2),*,err=900) nqf    ! specify q-mesh, angular parameter
+                 call rdword(words(1), nqr, *900) ! specify q-mesh, radial parameter
+                 call rdword(words(2), nqf, *900) ! specify q-mesh, angular parameter
                if(nqr*nqf.eq.0) then
                   call wlog('WARNING : zero q-mesh points specified for EELS calculation.  Please correct before       &
      &               running EELS module.')
                  endif
              elseif(icnt.eq.1) then
-                 read(words(1),*,err=900) thetax ! detector position in plane perpendicular to beam ; angle in mrad
-                 read(words(2),*,err=900) thetay ! detector position in plane perpendicular to beam ; angle in mrad
+                 call rdword(words(1), thetax, *900) ! detector position in plane perpendicular to beam ; angle in mrad
+                 call rdword(words(2), thetay, *900) ! detector position in plane perpendicular to beam ; angle in mrad
                  thetax=thetax/dble(1000);thetay=thetay/dble(1000) !mrad to rad
                  mode=0  ! finished reading ELNES card
              endif
@@ -1553,19 +1598,19 @@
          !KJ end my changes
          elseif (mode.eq.5) then  !KJ 04/2007 read lattice vectors
               if(icnt.eq.3) then
-                  read(words(1),*,err=900) a1(1)
-                  read(words(2),*,err=900) a1(2)
-                  read(words(3),*,err=900) a1(3)
+                  call rdword(words(1), a1(1), *900)
+                  call rdword(words(2), a1(2), *900)
+                  call rdword(words(3), a1(3), *900)
             a1=a1*scalelattice
               elseif(icnt.eq.2) then
-                  read(words(1),*,err=900) a2(1)
-                  read(words(2),*,err=900) a2(2)
-                  read(words(3),*,err=900) a2(3)
+                  call rdword(words(1), a2(1), *900)
+                  call rdword(words(2), a2(2), *900)
+                  call rdword(words(3), a2(3), *900)
             a2=a2*scalelattice
               elseif(icnt.eq.1) then
-                  read(words(1),*,err=900) a3(1)
-                  read(words(2),*,err=900) a3(2)
-                  read(words(3),*,err=900) a3(3)
+                  call rdword(words(1), a3(1), *900)
+                  call rdword(words(2), a3(2), *900)
+                  call rdword(words(3), a3(3), *900)
             a3=a3*scalelattice
               endif
               icnt=icnt-1
