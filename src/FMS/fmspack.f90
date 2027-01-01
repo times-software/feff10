@@ -119,13 +119,15 @@ subroutine fms(lfms, nsp, ispin, inclus, npot, ck, lipotx, xphase,&
 
   ! Local Variables:
   complex   term, prefac, gllmz
-  complex, allocatable :: clm(:,:), xclm(:,:,:,:,:)
-  complex, allocatable :: xrho(:,:,:)
+  ! The work arrays are kept between calls. Allocating and releasing
+  ! them at every energy point costs more than filling them.
+  complex, allocatable, save :: clm(:,:), xclm(:,:,:,:,:)
+  complex, allocatable, save :: xrho(:,:,:)
 
   complex,allocatable ::   tmatrx(:,:) !KJ made allocatable 5-07 (nspx, istatx)
 
   !     big work matrices
-  complex, allocatable :: g0(:,:), g0t(:,:)
+  complex, allocatable, save :: g0(:,:), g0t(:,:)
 
   integer minv
   integer i0(0:nphx)
@@ -162,10 +164,32 @@ subroutine fms(lfms, nsp, ispin, inclus, npot, ck, lipotx, xphase,&
    integer :: iph,is,jj1,jj2,inlat,msord,lplus1,mplus1,ipi,ipf
    real    :: r,rr,rdir2
 
-   allocate(g0(istatx,istatx), g0t(istatx,istatx))
-   allocate(clm(lx+2, 2*lx+3), xclm(0:lx, 0:lx, nclusx, nclusx,nspx))
-   allocate(xrho(nclusx, nclusx, nspx))
-   g0t = 0.d0 ! JK - added initialization of g0t to get rid of valgrind errors.
+   ! The G0 matrix is filled one pair of atoms at a time. For a pair,
+   ! the prefactor is calculated once for each spin, and the z-axis
+   ! propagators once for each l1, l2 and spin. Neither depends on m1
+   ! or m2.
+   integer :: ib1,ib2,nblock,lmax1,lmax2
+   ! Index of the first state of each atom:
+   integer, allocatable, save :: first(:)
+   ! Number of rows and columns of g0 and g0t used by the last call:
+   integer, save :: nused = 0
+   complex :: glz(0:lx), half(-lx:lx), accm(-lx:lx)
+
+   if (.not.allocated(g0)) then
+      allocate(g0(istatx,istatx), g0t(istatx,istatx))
+      allocate(clm(lx+2, 2*lx+3), xclm(0:lx, 0:lx, nclusx, nclusx,nspx))
+      allocate(xrho(nclusx, nclusx, nspx))
+      allocate(first(nclusx+1))
+      g0 = 0.d0
+      g0t = 0.d0 ! JK - added initialization of g0t to get rid of valgrind errors.
+      nused = 0
+   endif
+   ! Every call starts from zeroed work matrices, as newly allocated ones
+   ! were. Only the part used by the last call can hold anything else.
+   do j=1,nused
+      g0(1:nused,j) = 0.d0
+      g0t(1:nused,j) = 0.d0
+   enddo
 
    minv = minvin
    if (allocated(gg_full) .and. minv .ne. 0) then
@@ -217,6 +241,10 @@ subroutine fms(lfms, nsp, ispin, inclus, npot, ck, lipotx, xphase,&
 
   ! --- get basis kets; output array 'lrstat' passed through module
   call getkts(nsp, inclus, npot, iphx, lipotx, i0)
+  ! The LU solver works in the first istate rows and columns. The
+  ! iterative solvers are given the whole matrices.
+  nused = istate
+  if (minv.ne.0) nused = istatx
 
   ! --- sanity check for i0(ip)
   do ip = ipi, ipf
@@ -311,24 +339,102 @@ subroutine fms(lfms, nsp, ispin, inclus, npot, ck, lipotx, xphase,&
   ! --- fill the G0 and T matrices for this energy
   rdir2 = rdirec**2
   !	call wlog('KJ modified big loop in fms!!!')
-  STATE1_LOOP: do ist1=1,istate
-     iat1 = lrstat(1, ist1)
+
+  ! The states of one atom are consecutive (see getkts). Find where
+  ! each atom's states start.
+  nblock = 0
+  do ist1=1,istate
+     if (ist1.eq.1) then
+        nblock = 1
+        first(nblock) = ist1
+     elseif (lrstat(1,ist1).ne.lrstat(1,ist1-1)) then
+        nblock = nblock + 1
+        first(nblock) = ist1
+     endif
+  enddo
+  first(nblock+1) = istate + 1
+
+  ! The G loops below find the state (l,m,spin) of an atom from the order
+  ! in which getkts numbers the states: l, then m, then spin.
+  do ib1=1,nblock
+     do ist1=first(ib1),first(ib1+1)-1
+        l1   = lrstat(2, ist1)
+        m1   = lrstat(3, ist1)
+        isp1 = lrstat(4, ist1)
+        if (ist1 .ne. first(ib1) + nsp*(l1*l1+l1+m1) + isp1 - 1)        &
+             & call par_stop('FMS: unexpected order of the state kets')
+     enddo
+  enddo
+
+  BLOCK1_LOOP: do ib1=1,nblock
+  BLOCK2_LOOP: do ib2=1,nblock
+  iat1 = lrstat(1, first(ib1))
+  iat2 = lrstat(1, first(ib2))
+
+  if (iat1.ne.iat2) then
+     ! Different atoms: T=0, calculate G for states of the same spin.
+     ! G stays zero between different spins and beyond rdirec.
+     ! Equation 9 in Rehr, Albers
+     ! <LR| G |L'R'>
+     rr =   (xrat(1,iat1)-xrat(1,iat2))**2 +        &
+          & (xrat(2,iat1)-xrat(2,iat2))**2 +     &
+          & (xrat(3,iat1)-xrat(3,iat2))**2
+     if (rr.le.rdir2) then
+        lmax1 = lrstat(2, first(ib1+1)-1)
+        lmax2 = lrstat(2, first(ib2+1)-1)
+        do isp1=1,nsp
+           prefac = exp(coni*xrho(iat1,iat2,isp1)) /                   &
+                &   xrho(iat1,iat2,isp1)
+           ! Use correlated debye model, sigsqr is in AA^2
+           prefac = prefac * exp(-1 * sigsqr(iat1,iat2) *              &
+                &   ck(isp1)**2 / bohr**2)
+           do l1=0,lmax1
+              do l2=0,lmax2
+                 ! The z-axis propagators depend on l1, l2 and spin,
+                 ! not on m1 and m2.
+                 ist1 = first(ib1) + nsp*l1*l1 + isp1 - 1
+                 ist2 = first(ib2) + nsp*l2*l2 + isp1 - 1
+                 do mu=0,l1
+                    call xgllm(mu, ist1, ist2, lrstat,                  &
+                         &             xclm(0,0,1,1,isp1), glz(mu) )
+                 enddo
+                 do m1=-l1,l1
+                    ist1 = first(ib1) + nsp*(l1*l1+l1+m1) + isp1 - 1
+                    ! The first half of each term is the same for every m2.
+                    ! --- third arg in drix: 0==>beta, 1==>-beta
+                    do mu=-l1,l1
+                       half(mu) = drix(mu,m1,l1,1,iat2,iat1) *         &
+                            &     glz(abs(mu))
+                    enddo
+                    do m2=-l2,l2
+                       accm(m2) = cmplx(zero,zero)
+                    enddo
+                    do mu=-l1,l1
+                       do m2=-l2,l2
+                          accm(m2) = accm(m2) +                        &
+                               & half(mu) * drix(m2,mu,l2,0,iat2,iat1)
+                       enddo
+                    enddo
+                    do m2=-l2,l2
+                       g0(ist1,ist2+nsp*(l2+m2)) = prefac * accm(m2)
+                    enddo
+                 enddo
+              enddo
+           enddo
+        enddo
+     endif
+     cycle BLOCK2_LOOP
+  endif
+
+  STATE1_LOOP: do ist1=first(ib1),first(ib1+1)-1
      l1   = lrstat(2, ist1)
      m1   = lrstat(3, ist1)
      isp1 = lrstat(4, ist1)
 
-     STATE2_LOOP: do ist2=1,istate
-        iat2 = lrstat(1, ist2)
+     STATE2_LOOP: do ist2=first(ib2),first(ib2+1)-1
         l2   = lrstat(2, ist2)
         m2   = lrstat(3, ist2)
         isp2 = lrstat(4, ist2)
-
-        rr =   (xrat(1,iat1)-xrat(1,iat2))**2 +        &
-             & (xrat(2,iat1)-xrat(2,iat2))**2 +     &
-             & (xrat(3,iat1)-xrat(3,iat2))**2
-
-        ! Equation 9 in Rehr, Albers
-        ! <LR| G |L'R'>
 
         if (iat1.eq.iat2) then
            ! Same atom: G=0, calculate T-matrix 
@@ -381,31 +487,12 @@ subroutine fms(lfms, nsp, ispin, inclus, npot, ck, lipotx, xphase,&
            !endif  ! FEFF or SPRKKR t-matrix
 
 
-        elseif (isp1.eq.isp2 .and. rr.le.rdir2) then
-           ! Different atoms, same spin: T=0, calculate G
-           g0(ist1,ist2) = cmplx(zero,zero)
-           do mu=-l1,l1
-              ! --- third arg in drix: 0==>beta, 1==>-beta
-              muabs = abs(mu)
-              call xgllm(muabs, ist1, ist2, lrstat,                     &
-                   &                   xclm(0,0,1,1,isp1), gllmz )
-              g0(ist1,ist2) = g0(ist1,ist2) +                           &
-                   & drix(mu,m1,l1,1,iat2,iat1) *  gllmz *                &
-                   & drix(m2,mu,l2,0,iat2,iat1)
-           enddo
-           prefac = exp(coni*xrho(iat1,iat2,isp1)) /                   &
-                &   xrho(iat1,iat2,isp1)
-           ! Use correlated debye model, sigsqr is in AA^2
-           prefac = prefac * exp(-1 * sigsqr(iat1,iat2) *              &
-                &   ck(isp1)**2 / bohr**2)
-           g0(ist1,ist2) = prefac * g0(ist1,ist2)
-        else
-           ! Different atoms, different spins:T=G=0
-           g0(ist1,ist2) = cmplx(zero,zero)
         endif
 
      enddo STATE2_LOOP
   enddo STATE1_LOOP
+  enddo BLOCK2_LOOP
+  enddo BLOCK1_LOOP
 
 
 
@@ -555,8 +642,6 @@ subroutine fms(lfms, nsp, ispin, inclus, npot, ck, lipotx, xphase,&
 
 
   deallocate(tmatrx)
-  deallocate(g0, g0t)
-  deallocate(clm, xclm,xrho)
 
   return
 end subroutine fms
