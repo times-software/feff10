@@ -87,7 +87,8 @@ contains
     real*8, dimension(3) :: v, vp
 
     real*8 ds, dphi
-    real*8 :: rho, prev, J, Jprev
+    real*8 :: rho
+    real*8, dimension(gr%nz) :: prev, J, Jprev
 
     integer row_proc
     character*512 slog
@@ -106,60 +107,46 @@ contains
         call wlog(slog)
 
         ! Integration  loop over z
-        do iz=1,gr%nz
-          jzzp(iz,izp) = 0
-          prev = 0
+        ! z is the innermost loop, because rhorrp keeps its sums while r' stays the same.
+        jzzp(:,izp) = 0
 
-          ! Integration loop over s
-          do is=1,gr%ns
-            s = gr%s(is)
+        do is=1,gr%ns
+          s = gr%s(is)
 
-            J = 0 ! J holds integral over phi at the current z,z',s point
-            ! Integration loop over phi
-            do iphi=1,gr%nphi
-              phi = gr%phi(iphi)
+          J(:) = 0 ! J holds integral over phi at the current z,z',s point
+          prev(:) = 0
+          do iphi=1,gr%nphi
+            phi = gr%phi(iphi)
+            if (iphi > 1) dphi = phi - gr%phi(iphi-1)
 
-              ! fill in values for current r-vector and r'-vectors
+            vp(1) = s * cos(phi)
+            vp(2) = s * sin(phi)
+            vp(3) = gr%zp(izp)
+            if (gr%rotate) call rotate_in_place(gr%rotation_matrix, vp)
+
+            do iz=1,gr%nz
               v(1) = s * cos(phi)
-              vp(1) = v(1)
               v(2) = s * sin(phi)
-              vp(2) = v(2)
               v(3) = gr%z(iz)
-              vp(3) = gr%zp(izp)
+              if (gr%rotate) call rotate_in_place(gr%rotation_matrix, v)
 
-              ! at this point, v and vp are in a coordinate system with qhat in the z direction
-              ! here, we rotate them to the cluster's axes (if necessary)
-              if (gr%rotate) then
-                call rotate_in_place(gr%rotation_matrix, v)
-                call rotate_in_place(gr%rotation_matrix, vp)
-              end if
-
-              ! Calculate the density matrix at this r, r' point
               call rhorrp(v, vp, rho)
 
-              ! multiply by cylindrical coordinate measure 
+              ! multiply by s (for cylindrical coordinate integral)
               rho = rho * s
 
-              ! trapezoid rule for phi integration
-              if (iphi > 1) then
-                dphi = phi - gr%phi(iphi-1)
-                J = J + (prev + rho)/2.0 * dphi / (2*pi) ! (this last factor depends on symmetry
-              endif
-
-              prev = rho
+              if (iphi > 1) J(iz) = J(iz) + (prev(iz) + rho)/2.0 * dphi / (2*pi) ! (this last factor depends on symmetry
+              prev(iz) = rho
             end do
-
-            ! trapezoid rule for s
-            ! (jzzp(iz,izp) is integral over s and phi at current z,z' point)
-            if (is > 1) then
-              ds = s - gr%s(is-1)
-              jzzp(iz,izp) = jzzp(iz,izp) + (J + Jprev) / 2.0 * ds
-            endif
-            Jprev = J
           end do
+
+          if (is > 1) then
+            ds = s - gr%s(is-1)
+            jzzp(:,izp) = jzzp(:,izp) + (J(:) + Jprev(:)) / 2.0 * ds
+          endif
+          Jprev(:) = J(:)
         end do
 
-        ! send calculation at current point back to master
         if (worker) then
           call par_send_double(jzzp(1,izp), gr%nz, 0, izp)
         end if

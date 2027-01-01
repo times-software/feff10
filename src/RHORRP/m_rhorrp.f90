@@ -113,6 +113,19 @@ module rhorrp_mod
 
   ! number of atoms within rfms2 of each representative atom
   integer, allocatable :: inclus(:)
+
+  ! COMPTON evaluates rho(r,r') for millions of pairs of points, so everything that does
+  ! not depend on the points is calculated once. The integral over energy is linear in
+  ! the Green's function, and eweight holds its weights. ephase holds exp(i*phase shift).
+  logical :: have_weights = .false.
+  complex*16, allocatable :: eweight(:), eprefactor(:), ephase(:,:,:)
+
+  ! The sums over the partial waves at r' are kept and used again while r' and the site
+  ! of r stay the same.
+  logical :: have_kept = .false.
+  integer :: kept_iat = 0
+  real*8  :: kept_vp(3) = 0
+  complex*16, allocatable :: kept_sum(:,:,:)
 contains
 
 subroutine rhorrp_init
@@ -513,11 +526,15 @@ subroutine rhoerrp(v, vp, rhoe)
   real*8 de, epsilon
 
   complex*16 pref, ck, pu, p2
-  complex, dimension(ne, ldim,ldim) :: gg
+  complex, dimension((lx+1)**2,(lx+1)**2) :: gg
+  complex*16, dimension((lx+1)**2,ne,2) :: right
+  complex*16, dimension((lx+1)**2) :: total
 
   logical CentralOnly, NoScatter
 
   ! These flags are for debugging only
+  if (.not.have_weights) call init_weights
+
   CentralOnly = .false.
   NoScatter = .false.
 
@@ -557,18 +574,11 @@ subroutine rhoerrp(v, vp, rhoe)
   ! If rho(r,r') is needed for r away from the central atom and in a site different from r',
   ! gg_full in FMS/fmstot.f90 needs to be sent back to the master process, saved out
   ! and reloaded in this module.
-  if (iat.eq.iatp) then
-    do ie=1,ne
-      gg(ie,:,:) = gg_diag(:,:,iat,ie)
-    end do
-  else
+  if (iat.ne.iatp) then
     if (iat.ne.1) then ! we don't have this piece
       rhoe(:) = 0.0
       return
     endif
-    do ie=1,ne
-      gg(ie,:,:) = gg_slice((iat-1)*ldim+1:iat*ldim, (iatp-1)*ldim+1:iatp*ldim, ie)
-    end do
   end if
 
   ! If either v or vp put us right on top of an atom, offset slightly in the z direction
@@ -653,27 +663,48 @@ subroutine rhoerrp(v, vp, rhoe)
 
   if (.not. NoScatter) then
     call ylm(dv,lx,y)
-    call ylm(dvp,lx,yp) ! note that this is relative to iatp'th site
 
     ! radial parts of wave functions (upper and lower components)
     Rl(:,:,1) = interpwf(prel(:,:,:,iph), i, f)
     Rl(:,:,2) = interpwf(qrel(:,:,:,iph), i, f)
 
-    Rlp(:,:,1) = interpwf(prel(:,:,:,iphp), ip, fp)
-    Rlp(:,:,2) = interpwf(qrel(:,:,:,iphp), ip, fp)
+    ! Sum over the partial waves at r', unless the last call had the same r'.
+    if (.not.(have_kept .and. iat.eq.kept_iat .and. all(vp.eq.kept_vp))) then
+      call ylm(dvp,lx,yp) ! note that this is relative to iatp'th site
+      Rlp(:,:,1) = interpwf(prel(:,:,:,iphp), ip, fp)
+      Rlp(:,:,2) = interpwf(qrel(:,:,:,iphp), ip, fp)
+      do iLp = 1,(lx+1)**2
+        lp = ceiling(sqrt(1.0*iLp)-1)
+        do i1 = 1,2
+          right(iLp,:,i1) = Rlp(:,lp,i1) * ephase(:,lp,iphp) * conjg(yp(iLp)) * (-coni)**lp
+        end do
+      end do
+      do ie = 1,ne
+        if (iat.eq.iatp) then
+          gg(:,:) = gg_diag(1:(lx+1)**2,1:(lx+1)**2,iat,ie)
+        else
+          gg(:,:) = gg_slice((iat-1)*ldim+1:(iat-1)*ldim+(lx+1)**2, &
+                             (iatp-1)*ldim+1:(iatp-1)*ldim+(lx+1)**2, ie)
+        end if
+        do i1 = 1,2
+          total(:) = 0
+          do iLp = 1,(lx+1)**2
+            total(:) = total(:) + gg(:,iLp) * right(iLp,ie,i1)
+          end do
+          do iL = 1,(lx+1)**2
+            l = ceiling(sqrt(1.0*iL)-1)
+            kept_sum(ie,iL,i1) = total(iL) * ephase(ie,l,iph) * coni**l
+          end do
+        end do
+      end do
+      kept_iat = iat
+      kept_vp = vp
+      have_kept = .true.
+    end if
 
     do iL = 1,(lx+1)**2
       l = ceiling(sqrt(1.0*iL)-1)
-      do iLp = 1,(lx+1)**2
-        lp = ceiling(sqrt(1.0*iLp)-1)
-        Ge(:) = Ge(:) + ( &
-                 (Rl(:,l,1) * Rlp(:,lp,1) + Rl(:,l,2) * Rlp(:,lp,2)) * &
-                 y(iL) * conjg(yp(iLp))  * &
-                 coni**l * (-coni)**lp * &
-                 !exp(coni * ph(:,l,1,iph)) * exp(coni * ph(:,lp,1,iphp)) * &
-                 exp(coni * (ph2(:,l,iph) + ph2(:,lp,iphp))) * &
-                 gg(:,iL,iLp))
-      end do
+      Ge(:) = Ge(:) + y(iL) * (Rl(:,l,1) * kept_sum(:,iL,1) + Rl(:,l,2) * kept_sum(:,iL,2))
     end do
   end if
 
@@ -683,19 +714,47 @@ subroutine rhoerrp(v, vp, rhoe)
   !
   !-------------------------------------
 
+  rhoe(:) = Ge(:) * eprefactor(:) / r / rp
+end subroutine
+
+subroutine rhorrp(v, vp,  rho)
+  ! Density matrix at r = v, r' = vp
+  real*8, intent(in), dimension(3) :: v, vp
+  real*8, intent(out) :: rho
+  complex*16, dimension(ne) :: rhoe
+
+  call rhoerrp(v, vp, rhoe)
+  rho = dimag(sum(eweight(:) * rhoe(:)))
+end subroutine
+
+subroutine init_weights
+  ! Prepare the factors that do not depend on r and r'
+  integer ie, l, iph
+  complex*16 :: p2, ck, pu
+  complex*16, dimension(ne) :: unit
+
+  allocate(eweight(ne), eprefactor(ne), ephase(ne,0:lx,0:nph), kept_sum(ne,(lx+1)**2,2))
   do ie = 1,ne
+    unit(:) = 0
+    unit(ie) = 1
+    call energy_integral(unit, eweight(ie))
+
     p2 = em(ie) - eref0
     ck = sqrt(2*p2+ (p2*alphfs)**2)
     pu = ck*alphfs
     pu = - pu/(1+sqrt(1+pu**2))
-
-    pref = 1/(1+pu**2) /pi *ck*4
-
-    rhoe(ie) = Ge(ie) * pref / r / rp
+    eprefactor(ie) = 1/(1+pu**2) /pi *ck*4
   end do
+  do iph = 0,nph
+    do l = 0,lx
+      ephase(:,l,iph) = exp(coni * ph2(1:ne,l,iph))
+    end do
+  end do
+  have_weights = .true.
 end subroutine
 
-subroutine rhorrp(v, vp,  rho)
+subroutine energy_integral(rhoe, xrho)
+  ! Integrate the Green's function over the occupied states.
   !------------------------------------------------
   !
   ! Calculate 1-electron density at point `v`, `vp`
@@ -704,11 +763,10 @@ subroutine rhorrp(v, vp,  rho)
   !use DimsMod, only:
   use constants
 
-  real*8, intent(in), dimension(3) :: v, vp
-  real*8, intent(out) :: rho
 
-  complex*16, dimension(ne) :: rhoe
-  complex*16 :: xrho, rho0, rho0p
+  complex*16, intent(in), dimension(ne) :: rhoe
+  complex*16, intent(out) :: xrho
+  complex*16 :: rho0, rho0p
   integer ie, ihstart, nsub, isub
   real*8 :: temperature
 
@@ -717,7 +775,6 @@ subroutine rhorrp(v, vp,  rho)
   real*8 :: emreal(ne)
 
   ! Calculate Green's function
-  call rhoerrp(v, vp, rhoe)
 
   ! XXX phmesh should save the temperature it used somewhere so we can load it back in
   temperature = max(scf_temperature/hart, 0.001)
@@ -779,7 +836,6 @@ subroutine rhorrp(v, vp,  rho)
   end do
 
   ! Finally, take the imaginary part to get the density
-  rho = dimag(xrho)
 end subroutine
 
 subroutine nearest_atom(v, iat, iph, dv, fmsF)
