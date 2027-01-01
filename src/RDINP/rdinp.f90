@@ -1974,10 +1974,14 @@
        call wlog("Current version of this type of MDFF calculation requires that you set nq=2 in the NRIXS card.")
      call par_stop(" ")
       endif
-    if((imdff.eq.2).and.((dabs(cosmdff_dum)-dble(1)).lt.0.01d0)) then
+    ! cosmdff_dum is set only when the MDFF card is read, and .and. does not
+    ! stop at a false first operand, so test imdff first.
+    if(imdff.eq.2) then
+      if((dabs(cosmdff_dum)-dble(1)).lt.0.01d0) then
        call wlog("Just letting you know - you're calculating a DFF using' // &
          ' MDFF technology.  Should work fine, but quite unnecessary.")
       endif
+    endif
     if((imdff.eq.3) .and. .not.(cards_set(56).or.cards_set(57))) then
        call wlog("The selected MDFF option requires the ELNES or EXELFS card.  Aborting now.")
     endif
