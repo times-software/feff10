@@ -53,20 +53,10 @@
 
 
 !     prepare matrix for rotation from laboratory frame to crystal frame :
-      if(dabs(xivec(1)).lt.0.0001) then
-	     if(xivec(2).gt.0.0001) then  !not that this matters too much, but it seems to make more sense to me
-            alfa1=pi/dble(2)
-		 else
-		    alfa1=0
-		 endif
-      else
-         alfa1=datan(xivec(2)/xivec(1))
-      endif
-      if(dabs(xivec(3)).lt.0.0001) then
-         alfa2=pi/dble(2)
-      else
-         alfa2=datan(dsqrt(xivec(1)**2+xivec(2)**2)/xivec(3))
-      endif
+!     The beam direction is (cos(alfa1)sin(alfa2), sin(alfa1)sin(alfa2), cos(alfa2)).
+!     datan of a ratio lost the quadrant, so -1 0 1 was treated as 1 0 1.
+      alfa1=datan2(xivec(2),xivec(1))
+      alfa2=datan2(dsqrt(xivec(1)**2+xivec(2)**2),xivec(3))
       alfa3=dble(0)             ! We don't care about an orientation of our mesh in the plane
                                 ! perpendicular to the beam.  We only care that the beam direction is correct.
                                 ! This may have to change later.
