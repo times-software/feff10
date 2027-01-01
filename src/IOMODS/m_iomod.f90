@@ -20,6 +20,24 @@ MODULE IOMod
   PARAMETER(DefaultFileStatus = 'UNKNOWN', DefaultFilePosition = 'REWIND')
   PARAMETER(DefaultFileAction = 'READWRITE', DefaultCommentCharacters = '#!cC')
 
+  ! ReadNextWord takes the rest of a record from the file in one READ and hands
+  ! out its words from WordBuffer. Reading one character per READ statement, as
+  ! it used to, took seconds for a file of a few megabytes.
+  !   WordBufferUnit  - unit whose record is buffered, or -1 for none.
+  !   WordBufferPos   - number of buffered characters already handed out.
+  !   WordBufferEnd   - number of characters in the buffer.
+  !   WordBufferAtEOR - the file has been read to the end of this record, so
+  !                     it is positioned at the start of the next one.
+  ! Every other statement that moves in the file goes through DropWordBuffer,
+  ! SkipRestOfRecord or RestOfBufferedRecord, so that the position it sees is
+  ! the one it would have seen with character by character reading.
+  INTEGER,PRIVATE :: WordBufferLength
+  PARAMETER(WordBufferLength = 8192)
+  CHARACTER(WordBufferLength),PRIVATE,SAVE :: WordBuffer
+  INTEGER,PRIVATE,SAVE :: WordBufferUnit = -1, WordBufferPos = 0, WordBufferEnd = 0
+  LOGICAL,PRIVATE,SAVE :: WordBufferAtEOR = .FALSE.
+  PRIVATE :: NextRecordChar, DropWordBuffer, SkipRestOfRecord, RestOfBufferedRecord
+
   INTERFACE Write2D
      MODULE PROCEDURE WriteInt2D
      MODULE PROCEDURE WriteReal2D
@@ -114,6 +132,7 @@ CONTAINS
 
     TmpStr = TRIM(ADJUSTL(FileName))
     CALL Upper(TmpStr)
+    WordBufferUnit = -1
 
     IF(TmpStr.ne.'ALL') THEN
        CALL GetIOFileInfo(FileName,UnitNumber = iUnit)
@@ -2806,6 +2825,7 @@ CONTAINS
     END IF
 
     ! Backspace since ReadHeaders reads one line passed the last header.
+    CALL DropWordBuffer(iUnit)
     BACKSPACE(iUnit)
 
     ! Loop over dimensions of the array.
@@ -2823,6 +2843,7 @@ CONTAINS
 
           ! If this is a header line backspace and read headers.
           IF(IsHeader) THEN
+             CALL DropWordBuffer(iUnit)
              BACKSPACE(iUnit)
              CALL ReadHeaders(FileName, DataStr, CommentCharacters = CmtChars)
              
@@ -2850,7 +2871,9 @@ CONTAINS
        END DO
 
        ! Advance to the next line.
-       IF(.not.EOR) READ(iUnit,*,END=20)              
+       IF(.not.EOR) THEN
+          IF(SkipRestOfRecord(iUnit)) GOTO 20
+       END IF
 
        ! Set dimension 1
        N1 = i1
@@ -2969,6 +2992,7 @@ CONTAINS
     END IF
 
     ! Backspace since ReadHeaders reads one line passed the last header.
+    CALL DropWordBuffer(iUnit)
     BACKSPACE(iUnit)
 
     ! Loop over dimensions of the array.
@@ -2986,6 +3010,7 @@ CONTAINS
 
           ! If this is a header line backspace and read headers.
           IF(IsHeader) THEN
+             CALL DropWordBuffer(iUnit)
              BACKSPACE(iUnit)
              CALL ReadHeaders(FileName, DataStr, CommentCharacters = CmtChars)
              
@@ -3013,7 +3038,9 @@ CONTAINS
        END DO
 
        ! Advance to the next line.
-       IF(.not.EOR) READ(iUnit,*,END=20)              
+       IF(.not.EOR) THEN
+          IF(SkipRestOfRecord(iUnit)) GOTO 20
+       END IF
 
        ! Set dimension 1
        N1 = i1
@@ -3133,6 +3160,7 @@ CONTAINS
     END IF
 
     ! Backspace since ReadHeaders reads one line passed the last header.
+    CALL DropWordBuffer(iUnit)
     BACKSPACE(iUnit)
 
     ! Loop over dimensions of the array.
@@ -3151,6 +3179,7 @@ CONTAINS
           
           ! If this is a header line backspace and read headers.
           IF(IsHeader) THEN
+             CALL DropWordBuffer(iUnit)
              BACKSPACE(iUnit)
              CALL ReadHeaders(FileName, line, CommentCharacters = CmtChars)
              
@@ -3184,7 +3213,9 @@ CONTAINS
        END DO
 
        ! Advance to the next line if needed.
-       IF(.not.EOR) READ(iUnit,*,END=20)              
+       IF(.not.EOR) THEN
+          IF(SkipRestOfRecord(iUnit)) GOTO 20
+       END IF
 
        ! Set dimension 1
        N1 = i1
@@ -3305,6 +3336,7 @@ CONTAINS
     END IF
 
     ! Backspace since ReadHeaders reads one line passed the last header.
+    CALL DropWordBuffer(iUnit)
     BACKSPACE(iUnit)
 
     ! Loop over dimensions of the array.
@@ -3324,6 +3356,7 @@ CONTAINS
 
           ! If this is a header line backspace and read headers.
           IF(IsHeader) THEN
+             CALL DropWordBuffer(iUnit)
              BACKSPACE(iUnit)
              CALL ReadHeaders(FileName, ReDataStr, CommentCharacters = CmtChars)
              
@@ -3360,7 +3393,9 @@ CONTAINS
        END DO
 
        ! Advance to the next line.
-       IF(.not.EOR) READ(iUnit,*,END=20)              
+       IF(.not.EOR) THEN
+          IF(SkipRestOfRecord(iUnit)) GOTO 20
+       END IF
 
        ! Set dimension 1
        N1 = i1
@@ -3441,6 +3476,7 @@ CONTAINS
     ELSE
        CALL ReadHeaders(FileName, ReDataStr, CommentCharacters = CmtChars)
     END IF
+    CALL DropWordBuffer(iUnit)
     BACKSPACE(iUnit)
 
     ! Read data from file.
@@ -3451,6 +3487,7 @@ CONTAINS
           IF(EOF) EXIT
           ! If this is a header line backspace and read headers.
           IF(ReDataStr(1:1).eq.'#') THEN
+             CALL DropWordBuffer(iUnit)
              BACKSPACE(iUnit)
              CALL ReadHeaders(FileName, ReDataStr, CommentCharacters = CmtChars)
              IF(ReadingNewSection(FileName, NSections)) RETURN
@@ -3544,6 +3581,7 @@ CONTAINS
     ELSE
        CALL ReadHeaders(FileName, DataStr, CommentCharacters = CmtChars)
     END IF
+    CALL DropWordBuffer(iUnit)
     BACKSPACE(iUnit)
 
     ! Read data to file.
@@ -3553,6 +3591,7 @@ CONTAINS
           IF(EOF) EXIT
           ! If this is a header line backspace and read headers.
           IF(DataStr(1:1).eq.'#') THEN
+             CALL DropWordBuffer(iUnit)
              BACKSPACE(iUnit)
              CALL ReadHeaders(FileName, DataStr, CommentCharacters = CmtChars)
              IF(ReadingNewSection(FileName, NSections)) RETURN
@@ -3587,6 +3626,7 @@ CONTAINS
     CALL GetIOFileInfo(FileName,UnitNumber = iUnit, NSections = NSections)
 
     ! Rewind to start of file
+    CALL DropWordBuffer(iUnit)
     REWIND(iUnit)
 
     ! Read until section.
@@ -3656,9 +3696,13 @@ CONTAINS
     ! Read until next non-header line, saving header lines if Headers variable
     ! is provided.
     DO
-       READ(iUnit,'(A)',IOSTAT = iError, END = 5) Line
+       IF(WordBufferUnit.eq.iUnit) THEN
+          CALL RestOfBufferedRecord(iUnit, Line, iError)
+       ELSE
+          READ(iUnit,'(A)',IOSTAT = iError, END = 5) Line
+       END IF
 
-       ! If error stop.          
+       ! If error stop.
        IF(iError.ne.0) THEN
           WRITE(ErrorNum,'(I5)') iError
           CALL Error('Error ocurred in ReadHeaders', StopProgram = .FALSE.)
@@ -3755,7 +3799,11 @@ CONTAINS
     END IF
 
     ! Read the next line.
-    READ(iUnit,'(A)',IOSTAT = iError, END = 5) Line
+    IF(WordBufferUnit.eq.iUnit) THEN
+       CALL RestOfBufferedRecord(iUnit, Line, iError)
+    ELSE
+       READ(iUnit,'(A)',IOSTAT = iError, END = 5) Line
+    END IF
 
     ! If error stop.          
     IF(iError.ne.0) THEN
@@ -3795,6 +3843,7 @@ CONTAINS
        END IF
     END IF
 5   CONTINUE
+    CALL DropWordBuffer(iUnit)
     BACKSPACE(iUnit)
     
   END FUNCTION NextLineIsData
@@ -3806,31 +3855,31 @@ CONTAINS
     CHARACTER*(*),INTENT(OUT) :: Word
     LOGICAL,INTENT(OUT) :: EOR, EOF, IsHeader
     CHARACTER c
-    CHARACTER(200) line
-    INTEGER i1, clen
+    INTEGER i1
+    LOGICAL AtEnd
 
     EOR = .FALSE.
     EOF = .FALSE.
     IsHeader = .FALSE.
     Length = 0
     Word = ' '
-    ! Read until we hit the first character. If we hit the end of the line, keep reading.
+    ! Read until we hit the first character. At the end of the record or of the file, return.
     DO
-       READ(iUnit,'(A1)',ADVANCE = 'NO', EOR = 5, END = 10) c
-       
+       CALL NextRecordChar(iUnit, c, EOR, EOF)
+       IF(EOR.or.EOF) RETURN
+
        ! If c is not blank. Set Word(1:1) and exit
-       clen = LEN_TRIM(c)
-       IF(clen.gt.0) THEN
+       IF(LEN_TRIM(c).gt.0) THEN
           Word(1:1) = c
           EXIT
-       ENDIF          
+       ENDIF
     END DO
 
     ! Now check if this is a comment line.
     DO i1 = 1, LEN(CommentCharacters)
        IF(c.eq.CommentCharacters(i1:i1)) THEN
           IsHeader = .TRUE.
-          READ(iUnit,*)
+          AtEnd = SkipRestOfRecord(iUnit)
           RETURN
        END IF
     END DO
@@ -3838,25 +3887,120 @@ CONTAINS
     Length = 1
     ! Now read until we hit a blank character.
     DO
-       READ(iUnit,'(A)',ADVANCE = 'NO', EOR = 5, END = 10) c
+       CALL NextRecordChar(iUnit, c, EOR, EOF)
+       IF(EOR.or.EOF) RETURN
        IF(LEN_TRIM(c).gt.0) THEN
-          Word = TRIM(Word) // c
+          ! A word longer than Word loses its last characters, as it always did.
+          IF(Length.lt.LEN(Word)) Word(Length+1:Length+1) = c
           Length = Length + 1
        ELSE
           EXIT
        END IF
     END DO
-    RETURN
-    
-    ! End of record has been reached.
-5   CONTINUE
-    EOR = .TRUE.
-    RETURN
-
-    ! End of file has been reached.
-10  CONTINUE
-    EOF = .TRUE.
   END SUBROUTINE ReadNextWord
+
+  ! Hands out the next character of the current record of iUnit. EOR is set at
+  ! the end of the record, and the file is then at the start of the next record.
+  ! EOF is set at the end of the file.
+  SUBROUTINE NextRecordChar(iUnit, c, EOR, EOF)
+    INTEGER,INTENT(IN) :: iUnit
+    CHARACTER,INTENT(OUT) :: c
+    LOGICAL,INTENT(OUT) :: EOR, EOF
+    INTEGER iError, NRead
+
+    EOR = .FALSE.
+    EOF = .FALSE.
+    c = ' '
+    IF(WordBufferUnit.ne.iUnit) THEN
+       WordBufferUnit = iUnit
+       WordBufferPos = 0
+       WordBufferEnd = 0
+       WordBufferAtEOR = .FALSE.
+    END IF
+    DO
+       IF(WordBufferPos.lt.WordBufferEnd) THEN
+          WordBufferPos = WordBufferPos + 1
+          c = WordBuffer(WordBufferPos:WordBufferPos)
+          RETURN
+       END IF
+       IF(WordBufferAtEOR) THEN
+          WordBufferUnit = -1
+          EOR = .TRUE.
+          RETURN
+       END IF
+       ! Take the rest of the record, or as much of it as the buffer holds.
+       NRead = 0
+       READ(iUnit,'(A)',ADVANCE = 'NO',SIZE = NRead,IOSTAT = iError) WordBuffer
+       WordBufferPos = 0
+       WordBufferEnd = NRead
+       IF(iError.eq.0) THEN
+          WordBufferAtEOR = .FALSE.
+       ELSEIF(IS_IOSTAT_EOR(iError)) THEN
+          WordBufferAtEOR = .TRUE.
+       ELSEIF(IS_IOSTAT_END(iError)) THEN
+          IF(NRead.gt.0) THEN
+             ! A last record without a line end.
+             WordBufferAtEOR = .TRUE.
+          ELSE
+             WordBufferUnit = -1
+             EOF = .TRUE.
+             RETURN
+          END IF
+       ELSE
+          WordBufferUnit = -1
+          CALL ReadError(iUnit = iUnit, Routine = 'NextRecordChar', iError = iError)
+          EOF = .TRUE.
+          RETURN
+       END IF
+    END DO
+  END SUBROUTINE NextRecordChar
+
+  ! Ends the buffered record of iUnit, if there is one. To be called before
+  ! BACKSPACE and REWIND, which then work from where the file really is.
+  SUBROUTINE DropWordBuffer(iUnit)
+    INTEGER,INTENT(IN) :: iUnit
+    IF(WordBufferUnit.eq.iUnit) WordBufferUnit = -1
+  END SUBROUTINE DropWordBuffer
+
+  ! Moves to the start of the next record, like READ(iUnit,*) with an empty
+  ! list. Returns .TRUE. if the end of the file was reached instead.
+  LOGICAL FUNCTION SkipRestOfRecord(iUnit)
+    INTEGER,INTENT(IN) :: iUnit
+    INTEGER iError
+
+    SkipRestOfRecord = .FALSE.
+    IF(WordBufferUnit.eq.iUnit) THEN
+       WordBufferUnit = -1
+       ! The file is already at the next record.
+       IF(WordBufferAtEOR) RETURN
+    END IF
+    READ(iUnit,*,IOSTAT = iError)
+    IF(IS_IOSTAT_END(iError)) THEN
+       SkipRestOfRecord = .TRUE.
+    ELSEIF(iError.ne.0) THEN
+       CALL ReadError(iUnit = iUnit, Routine = 'SkipRestOfRecord', iError = iError)
+    END IF
+  END FUNCTION SkipRestOfRecord
+
+  ! Reads what is left of the buffered record of iUnit into Line, like
+  ! READ(iUnit,'(A)') Line does in the middle of a record.
+  SUBROUTINE RestOfBufferedRecord(iUnit, Line, iError)
+    INTEGER,INTENT(IN) :: iUnit
+    CHARACTER*(*),INTENT(OUT) :: Line
+    INTEGER,INTENT(OUT) :: iError
+    INTEGER NLeft
+    CHARACTER(WordBufferLength) Tail
+
+    iError = 0
+    Line = ' '
+    NLeft = WordBufferEnd - WordBufferPos
+    IF(NLeft.gt.0) Line = WordBuffer(WordBufferPos+1:WordBufferEnd)
+    WordBufferUnit = -1
+    IF(.not.WordBufferAtEOR) THEN
+       READ(iUnit,'(A)',IOSTAT = iError) Tail
+       IF(iError.eq.0 .and. NLeft.lt.LEN(Line)) Line(NLeft+1:) = Tail
+    END IF
+  END SUBROUTINE RestOfBufferedRecord
   
   ! Strips #HD# from the beginning of header data lines.
   SUBROUTINE StripHDLine(iUnit, IsHeader, EOR, EOF)
@@ -3931,6 +4075,7 @@ CONTAINS
     ! Find the number of lines that contain data
     CALL ReadHeaders(FileName,Line)
     CALL GetIOFileInfo(FileName,UnitNumber=iUnit)    
+    CALL DropWordBuffer(iUnit)
     BACKSPACE(iUnit)
     NumberOfLines = 0
     DO
@@ -3938,6 +4083,7 @@ CONTAINS
        NumberOfLines = NumberOfLines + 1
     END DO
 10  CONTINUE
+    CALL DropWordBuffer(iUnit)
     REWIND(iUnit)
   END Function NumberOfLines
 
