@@ -256,7 +256,12 @@
          
       IF(ABS(ispec).eq.3) THEN
 !     DANES: add more points to horizontal grid.
-         ne3  = MIN(nex,150) - ne
+!        The tail took what was left of 150 points. That was 45 points while the
+!        XANES grid stopped at 90. The grid is no longer limited, ne can exceed
+!        150, and a negative ne3 cut the grid short and gave NaN. Keep at least
+!        the 45 points.
+         ne3  = MAX(MIN(nex,150) - ne, 45)
+         ne3  = MIN(ne3, nex - ne - 1)
          emin = DBLE(2*em(ne1)-em(ne1-1))
          emax = 7.d4
          del  = LOG(emax/emin)/(ne3-1)
