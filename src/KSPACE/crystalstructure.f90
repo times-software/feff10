@@ -169,7 +169,13 @@
 
 !  input the crystal info
 !  First, figure out how many atoms there are in the unit cell :
-      allocate(coorat(nph,nats,3))
+!  spacegroup takes the second dimension as the largest number of atoms
+!  of one type, so allocate it with that size.
+      maxnat=0
+      do it=1,nph
+         maxnat=max(maxnat,count(ppot(1:nats).eq.it))
+      enddo
+      allocate(coorat(nph,maxnat,3))
       coorat=dble(0)
       natom=0
       j=0 !test variable

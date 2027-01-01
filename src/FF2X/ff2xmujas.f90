@@ -89,6 +89,10 @@
 	  allocate( lgachi(nex,0:ldecs,0:ldecs,npx), lgphchi(nex,0:ldecs,0:ldecs,npx), achi(nex,npx), phchi(nex,npx) )
 	  allocate( rat(3,legtot,npx), beta(legtot,npx), eta(legtot,npx), ri(legtot,npx) )
       allocate( gtrl(0:ldecs,0:ldecs,nex), xsecl(kfinmax,nex),lgxsec(nex,0:ldecs), xseczero(nex) )
+!     xseczero is the zero atomic cross section of the l /= l' channels.
+!     It was first set after its first use in xscorr below, which left
+!     whatever the memory held in those columns of xmul.dat.
+      xseczero(:) = 0
 !	  write(*,*) 'dimensions'
 !	  write(*,*) 'nex= ',nex
 !	  write(*,*) 'npx= ',npx

@@ -130,7 +130,7 @@
             itoken = 53
          elseif (w .eq. 'SFSE')  then
             itoken = 54
-         elseif (w .eq. 'RCONV') then
+         elseif (w .eq. 'RCON') then
             itoken = 55
          elseif (w .eq. 'ELNE') then !KJ new card for EELS 1-06
             itoken = 56

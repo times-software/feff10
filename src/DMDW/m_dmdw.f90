@@ -2537,6 +2537,23 @@ End If
       end do
     end do
 
+! Write the dipole derivatives of a type 3 file, in the order and layout in
+! which Read_dym_Info reads them. They were read and not written, so the file
+! was cut short and could not be read back (issue #15).
+    if ( dym_In%Type == 3 ) then
+
+! Empty separator line
+      write(IO_dym,fmt='(a)') ''
+
+      do iAt=1,dym_In%nAt
+        do ip=1,3
+          write(IO_dym,fmt='(1p,3e14.6)') &
+                (dym_In%Dip_Der(jq,Swap(iAt),ip),jq=1,3)
+        end do
+      end do
+
+    end if
+
 ! Added by FDV to write the cell vectors, if we have the right dym type
     if ( dym_In%Type == 4 ) then
 

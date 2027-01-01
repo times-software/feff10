@@ -2,6 +2,11 @@
 # Define suffixes to look for
 .SUFFIXES: .f .f90 .o .mod
 
+# The dependency lists do not say which module file each source file needs, so a
+# parallel build can compile a file before the module it uses (issue #36).
+# Build one file at a time, also under make -j.
+.NOTPARALLEL:
+
 SRCDIRS  =ATOM BAND COMMON COMPTON CRPA DEBYE DMDW EELS EELSMDFF ERRORMODS EXCH FF2X FMS FOVRG FULLSPECTRUM GENFMT IOMODS KSPACE LDOS MATH MKGTR MODS PAR PATH POT RDINP RHORRP RIXS SCREEN SELF SFCONV TDLDA XSPH INPGEN 
 INCLUDEFLAGS=$(SRCDIRS:%=-I../%)
 

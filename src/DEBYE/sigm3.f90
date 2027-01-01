@@ -18,10 +18,12 @@
       parameter(fourthird= four/three)
       parameter(threequater= three/four)
               
-      alphat= alphat * bohr  
+!     Work on a copy. alphat is the caller's variable, and changing it
+!     made it 0.529 times smaller again for every path.
+      alphab = alphat * bohr
       z=exp(- thetae/tk)
       sig02= (1-z)/ (1+z) * sig2
-      sig01 = alphat * sig02 * threequater
+      sig01 = alphab * sig02 * threequater
       sig1 = sig01 * sig2 / sig02
       sig3 = (2- fourthird * (sig02/sig2) **2)* sig1 * sig2
 

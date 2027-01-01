@@ -121,7 +121,8 @@
          rr=dble(0)
          do k=1,3
             do l=1,3
-               rr(k)=rr(k)+avs(k,l)*r_red(l)
+!              The rows of avs are the lattice vectors.
+               rr(k)=rr(k)+avs(l,k)*r_red(l)
             end do
          end do
          co(:,j,it)=rr

@@ -14,7 +14,8 @@
      &        cntrl(1:6),ios,                                           &
      &        ncomps,iunit,ierr, nedges, ii, ihole
       real*8 emin, emax, emaxi, myemin, myemax, myestp, numden(nphx), tau
-      real*8 val, emu,lowedg,hiedg,ndrude
+      real val !str2re returns single precision
+      real*8 emu,lowedg,hiedg,ndrude
       double precision emudp
       logical, external :: isedge
       logical drude,  rdflag, conv(2*mxedgs,nphx),convt(2*mxedgs)

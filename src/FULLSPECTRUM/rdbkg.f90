@@ -47,6 +47,11 @@
       !avoid div. by 0 when we add 1/omega**2 factors
       eps_e=0.01/hart
 
+      !not every energy is covered by a file
+      fprime(:)=0.0
+      fdblp(:)=0.0
+      fulfdp(:)=0.0
+
       !initialize fp0, efp0, ierr
       fp0=0.0
       efp0=1e20
@@ -194,7 +199,11 @@
 
       !add 1/omega**2 factor to fulfdp so we can use our sumrule routine which expects eps_2 as input
       do i=1,fullpts
-        fulfdp(i)=fulfdp(i)/efdp(i)**2
+        if (efdp(i).gt.0.0) then
+          fulfdp(i)=fulfdp(i)/efdp(i)**2
+        else
+          fulfdp(i)=0.0
+        end if
       enddo
       !set number density argument so sumrule routine gives correct output
       x=1/(4*pi)

@@ -87,6 +87,9 @@
    50    continue
       endif
 
+!     Columns 2 to 4 are set only when there is a vertical grid. Without one,
+!     as in an FPRIME run, they and column 7 were written to danes.dat unset.
+      dout = 0
       do 200 ie = 1, ne1
 !        cycle over energy points on horizontal grid
 

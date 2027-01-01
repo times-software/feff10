@@ -26,50 +26,31 @@
       if(x.le.xa(1)) then 
           y = 0.
       else
-         
-
-!     if we can not save work by locating array points on either side
-!     of the x-value we want the function interpolated at, find such
-!     points. Otherwise we expect klo and khi sent as arguments.
-          if(flag) then 
-              klo = 1
-              khi = n
-!     if klo and khi do not yet index adjacent array entries, move them 
-!     closer together.
-    1         if(khi-klo.gt.1) then
-                  k = (khi+klo)/2
-                  if(xa(k).gt.x) then
-                      khi = k
-                  else
-                      klo = k
-                  end if
-!      loop until khi and klo differ by one.
-              goto 1
-              end if
-              flag = .false.
-          else
-!       if the value we want to interpolate the function at is not in the range
-!       between x(khi) and x(klo), change klo and khi to make this the case.
-    6         if(xa(khi).lt.x) then
-                  klo = khi
-                  khi = khi + 1
-              goto 6
+!     The callers give arrays with room for n points that hold fewer. The rest
+!     is padding, so the data end where xa stops increasing. Start from the
+!     last interval if x has not moved back, else from the first one.
+          if(klo.lt.1 .or. klo.ge.n) klo = 1
+          if(xa(klo).gt.x) klo = 1
+    1     if(klo.lt.n-1) then
+              if(xa(klo+1).lt.x .and. xa(klo+1).gt.xa(klo) .and.        &
+     &           xa(klo+2).gt.xa(klo+1)) then
+                  klo = klo + 1
+                  goto 1
               end if
           end if
+          khi = klo + 1
+          flag = .false.
           h = xa(khi) - xa(klo)
-! Modified by FDVL
-! Avoid warnings in gfortran.
-! We should not be using pause, all problems should cause stops
-!         if(h.eq.0.) pause 'bad xa input in lint'
-          if (h .eq. 0.) then
-            call wlog('bad xa input in lint')
-            stop
-          end if
-
+          if (h .le. 0. .or. x .gt. xa(khi)) then
+!         x lies beyond the data
+              y = ya(klo)
+              if (h .gt. 0.) y = ya(khi)
+          else
 !         find the interpolated value.
-          a = (xa(khi) - x)/h
-          b = (x - xa(klo))/h
-          y = a*ya(klo) + b*ya(khi)
+              a = (xa(khi) - x)/h
+              b = (x - xa(klo))/h
+              y = a*ya(klo) + b*ya(khi)
+          end if
       end if
       return
       end

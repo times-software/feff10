@@ -134,6 +134,9 @@ subroutine fmstot
   allocate(ggremember(ldim, ldim, 0:nphx, ne))
   allocate(     ggloc(ldim, ldim, 0:nphx, ne))
   allocate(        gg(ldim, ldim, 0:nphx, ne))
+  ! gg is written to gg.bin below whether or not the FMS loop fills it.
+  ! Without a cluster, as in an EXAFS run, it held whatever the memory did.
+  gg = cmplx(0.0, 0.0)
   allocate(gg_m(nspx*(lx+1)**2,nspx*(lx+1)**2, 0:nphx))
   call setkap (ihole, kinit, linit)
   npot = nph
