@@ -93,6 +93,8 @@
 ! Needed for DMDW
       logical            :: Use_DMDW = .FALSE.
       integer            :: DMDW_Order, DMDW_Type, DMDW_Route
+! Projection of the dynamical matrix in DMDW (0 none, 1 T+R, 2 T)
+      integer            :: DMDW_Proj
       integer            :: iiAtom, jjAtom
       real               :: mxDij2, Dij2
       character(len=256) :: dym_File
@@ -374,8 +376,12 @@
 !              DEBYE  temp debye-temp ( idwopt )
 !                1     2        3          4
 !                          + other if idwopt = 4:
-!                            dym_File  DMDW_Order DMDW_Type DMDW_Route
-!                                5          6         7         8
+!                            dym_File  DMDW_Order DMDW_Type DMDW_Route DMDW_Proj
+!                                5          6         7         8          9
+!                   DMDW_Order <= 0: exact diagonalization
+!                   DMDW_Proj: 0 no projection of the dynamical
+!                           matrix (default), 1 project translations and
+!                           rotations (molecules), 2 translations (solids)
 !                   temps in kelvin
 !                   idwopt = 0 use CD model
 !                   idwopt = 1 use EM method
@@ -415,6 +421,15 @@
                    DMDW_Route = 0
                    if (nwords .gt. 7) then
                      read(words(8),20,err=900) DMDW_Route
+                   end if
+!   Projection of the dynamical matrix
+                   DMDW_Proj = 0
+                   if (nwords .gt. 8) then
+                     read(words(9),20,err=900) DMDW_Proj
+                   end if
+                   if (DMDW_Proj .lt. 0 .or. DMDW_Proj .gt. 2) then
+                     call wlog(' DEBYE: DMDW_Proj must be 0, 1 or 2')
+                     goto 900
                    end if
 
                  end if
@@ -2392,7 +2407,9 @@
       open(unit=65,file='dmdw.inp',status='unknown',iostat=ios)
       if ( Use_DMDW ) then
         write(65,fmt='(i4)') 1
-        write(65,fmt='(i4)') DMDW_Order
+! Projection option after the order (an older dmdw reads only the first
+! number of the line)
+        write(65,fmt='(2i4)') DMDW_Order, DMDW_Proj
 ! Modifying this to match the new more flexible format
 !       write(65,fmt='(i4,2f11.3)') 1, tk, tk
         write(65,fmt='(i4,f11.3)') 1, tk
