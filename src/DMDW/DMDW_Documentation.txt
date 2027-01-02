@@ -123,7 +123,7 @@ cluster. For EXAFS calculations, the DW factors are calculated only for the
 selected paths (for instance, selected with the RPATH card). For both cases the
 DEBYE card input is only slightly different than in previous versions:
 
-DEBYE  Temp  Debye_Temp [DW_Opt [dym_File DMDW_Order DMDW_Type DMDW_Route]]
+DEBYE  Temp  Debye_Temp [DW_Opt [dym_File DMDW_Order DMDW_Type DMDW_Route DMDW_Proj]]
 
 where:
 	Temp		Temperature at which the DW factors are calculated
@@ -145,12 +145,17 @@ parameters can be included:
 	DMDW_Order	Lanczos recursion order to be used in the calculation.
 			The default value is 2. Well converged results are
 			usually obtained for DMDW_Order=6-10. For small size
-			systems, these values might be too large. As a rule
-			of thumb, DMDW_Order should be less than
-			3*(Number of atoms)-6. Some paths, within systems with
-			high symmetry, might require a lower DMDW_Order. The
-			user should always check for convergence with this
-			parameter.
+			systems, or paths within systems with high symmetry,
+			the recursion stops earlier, when the modes that the
+			path couples to are exhausted; the result is then
+			exact for that path. The user should always check for
+			convergence with this parameter.
+			A value of 0, or one equal to or larger than
+			3*(Number of atoms), selects the exact diagonalization
+			of the dynamical matrix instead of the recursion. There
+			is then nothing to converge, and the diagonalization is
+			done only once per run; its cost grows as the cube of
+			the number of atoms.
 	DMDW_Type	Type of DW calculation.
 			The possible values are:
 				0	Parallel s^2
@@ -170,6 +175,13 @@ parameters can be included:
 				12	Same as 1 + all DS paths
 				13	Same as 2 + all TS paths
 			The default value is 0.
+	DMDW_Proj	Projection of the dynamical matrix before it is used.
+			The possible values are:
+				 0	Use the matrix as it is
+				 1	Project out translations and rotations
+					(isolated molecules and clusters)
+				 2	Project out translations only (solids)
+			The default value is 0.
 
   ** Calculating DW factors using the standalone version
 
@@ -187,7 +199,7 @@ parameters of the calculation. The rest of the input depends on the content of
 these first lines.
 
 Output_Level
-Lanczos_Order
+Lanczos_Order [Projection]
 nT T_Min T_Max
 DW_Type
 
@@ -205,10 +217,17 @@ Lanczos_Order: Number of Lanczos iterations (integer).
   This parameter is equivalent to the DMDW_Order parameter described above for
   the DEBYE card. It corresponds to the number of Lanczos iterations to be used
   in the calculation. Well converged results are usually obtained for
-  DMDW_Order=6-10. For small size systems, these values might be too large. As a
-  rule of thumb, this value should be less than 3*(Number of atoms)-6. Some
-  paths, within systems with high symmetry, might require a lower recursion
-  order. The user should always check for convergence with this parameter.
+  DMDW_Order=6-10. For small size systems, or paths within systems with high
+  symmetry, the recursion stops earlier, when the modes that the path couples
+  to are exhausted. The user should always check for convergence with this
+  parameter. A value of 0, or one equal to or larger than 3*(Number of atoms),
+  selects the exact diagonalization of the dynamical matrix.
+
+Projection: Projection of the dynamical matrix (integer, optional).
+
+  This parameter is equivalent to the DMDW_Proj parameter described above for
+  the DEBYE card: 0 (the default) uses the matrix as it is, 1 projects out
+  translations and rotations, and 2 projects out translations only.
 
 nT: Number of temperature values in grid (integer)
           T_Min, T_Max: Minimum and maximum temperature values (real, in K)
@@ -623,9 +642,14 @@ feff.dym
 
   ** Lanczos problems
 
-* If the code warns that there are less poles than Lanczos iterations, it
-  usually means that the iteration order is to high. Try with a smaller
-  number.
+* A path can have fewer poles than Lanczos iterations: the recursion stops
+  when the modes that the path couples to are exhausted, which happens soon in
+  small or highly symmetric systems. The result is then exact for that path.
+
+* Poles below 1 cm^-1 are ignored, like those associated with imaginary
+  frequencies. If the code warns that a path has weight on a zero-frequency
+  mode and the system is an isolated molecule, project translations and
+  rotations out of the dynamical matrix (DMDW_Proj = 1).
 
 * When the structure associated with a dynamical matrix is not sufficiently
   optimized, the program is likely to report that certain paths result in
@@ -634,7 +658,8 @@ feff.dym
   results significantly, but they should be considered very carefully anyway.
 
 * The code checks the symmetry of the dynamical matrix. If isn't sufficiently
-  symmetric, the results should be examined carefully.
+  symmetric, the results should be examined carefully. Only the symmetric
+  part of the matrix, (D + D^T)/2, is used.
 
 -------------------------------------------------------------------------------
 * Future developments
