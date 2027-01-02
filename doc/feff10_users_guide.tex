@@ -2140,7 +2140,7 @@ The --f and --d change the default output filenames from "feff.inp" and
 \subsubsection{Feff.inp syntax}
 To calculate Debye-Waller factors from a dynamical matrix (or matrix of force constants or Hessian matrix) using the Lanczos recursive algorithm, the following syntax is required in \file{feff.inp} :
 \begin{verbatim}
-DEBYE Temp Debye_Temp  [DW_Opt [dymFile DMDW_Order DMDW_Type DMDW_Route]]
+DEBYE Temp Debye_Temp  [DW_Opt [dymFile DMDW_Order DMDW_Type DMDW_Route DMDW_Proj]]
 \end{verbatim}
 where:
 \begin{itemize}
@@ -2153,11 +2153,14 @@ where:
 	\item DMDW\_Order	Lanczos recursion order to be used in the calculation.
 			The default value is 2. Well converged results are
 			usually obtained for $DMDW\_Order=6-10$. For small size
-			systems, these values might be too large. As a rule
-			of thumb, DMDWOrder should be less than
-			$3*(Number of atoms)-6$. Some paths, within systems with
-			high symmetry, might require a lower DMDW\_Order. The
-			user should always check convergence.
+			systems, or paths within systems with high symmetry,
+			the recursion stops earlier, when the modes that the
+			path couples to are exhausted; the result is then
+			exact for that path. The user should always check
+			convergence. A value of 0, or one equal to or larger
+			than $3*(Number of atoms)$, selects the exact
+			diagonalization of the dynamical matrix instead of the
+			recursion.
 	\item DMDW\_Type	Type of DW calculation.
 			The possible values are:
 				0	Parallel $s^2$  (default)
@@ -2175,6 +2178,14 @@ where:
 			\item	11	All SS paths
 			\item	12	Same as 1 + all DS paths
 			\item	13	Same as 2 + all TS paths
+				\end{itemize}
+	\item DMDW\_Proj	Projection of the dynamical matrix before it is used.
+			The possible values are:
+			\begin{itemize}
+			\tightlist
+			\item	 0	Use the matrix as it is  (default)
+			\item	 1	Project out translations and rotations (isolated molecules and clusters)
+			\item	 2	Project out translations only (solids)
 				\end{itemize}
 \end{itemize}
 

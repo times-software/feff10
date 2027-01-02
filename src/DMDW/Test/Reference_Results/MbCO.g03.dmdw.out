@@ -6,7 +6,7 @@
  Path Indices:    1   2
  PDOS Poles:
      Freq. (THz)    Weight
-        8.130       0.600832548
+        8.130       0.600832547
        37.459       0.397520061
        67.983       0.001647392
 
@@ -29,7 +29,7 @@ Error: Found imaginary frequency with large weight.
        Will ignore this pole for all properties.
        Results are likely wrong.
        Please check guide for possible solutions.
-       Pole, Frq, Wgt:     0    -17.40622569      0.54046631
+       Pole, Frq, Wgt:     0    -17.40622570      0.54046631
  Path Indices:    1   3
  PDOS Poles:
      Freq. (THz)    Weight
@@ -47,7 +47,7 @@ Error: Found imaginary frequency with large weight.
  -1       0.02722      36.73209      1762.80     990.5882
   0       1.00000     ---------     --------
   1      36.82119      36.82119      1767.08     995.3999
-  2    1361.77710      36.90226      1770.97     999.7883
+  2    1361.77711      36.90226      1770.97     999.7883
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  2.0152   0.5646
@@ -55,9 +55,9 @@ Error: Found imaginary frequency with large weight.
  Path Indices:    1   4
  PDOS Poles:
      Freq. (THz)    Weight
-        8.048       0.598850765
-       37.438       0.399505498
-       67.828       0.001643737
+        8.048       0.598850763
+       37.438       0.399505499
+       67.828       0.001643738
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -78,13 +78,13 @@ Error: Found imaginary frequency with large weight.
        Will ignore this pole for all properties.
        Results are likely wrong.
        Please check guide for possible solutions.
-       Pole, Frq, Wgt:     0    -17.46306600      0.54056125
+       Pole, Frq, Wgt:     0    -17.46306611      0.54056125
  Path Indices:    1   5
  PDOS Poles:
      Freq. (THz)    Weight
-      -17.463       0.540561249
+      -17.463       0.540561248
        36.622       0.456444255
-       67.148       0.002994496
+       67.148       0.002994497
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -96,7 +96,7 @@ Error: Found imaginary frequency with large weight.
  -1       0.02722      36.73107      1762.76     990.5334
   0       1.00000     ---------     --------
   1      36.82119      36.82119      1767.08     995.4002
-  2    1361.83409      36.90304      1771.01     999.8301
+  2    1361.83410      36.90304      1771.01     999.8301
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  2.0152   0.5645
@@ -246,7 +246,7 @@ Error: Found imaginary frequency with large weight.
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00533      13.70283       657.61     121.6188
+ -2       0.00533      13.70283       657.61     121.6187
  -1       0.06084      16.43592       788.77     174.9717
   0       1.00000     ---------     --------
   1      26.60469      26.60469      1276.78     458.4547
@@ -302,8 +302,8 @@ Error: Found imaginary frequency with large weight.
  Path Indices:    1  15
  PDOS Poles:
      Freq. (THz)    Weight
-       11.591       0.632513906
-       36.903       0.298292301
+       11.591       0.632513904
+       36.903       0.298292302
        94.965       0.069193793
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -325,7 +325,7 @@ Error: Found imaginary frequency with large weight.
  PDOS Poles:
      Freq. (THz)    Weight
        11.706       0.632775468
-       36.920       0.298089939
+       36.920       0.298089940
        94.959       0.069134592
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -346,7 +346,7 @@ Error: Found imaginary frequency with large weight.
  Path Indices:    1  17
  PDOS Poles:
      Freq. (THz)    Weight
-       11.158       0.624948329
+       11.158       0.624948328
        36.761       0.305880059
        94.958       0.069171613
 
@@ -368,9 +368,9 @@ Error: Found imaginary frequency with large weight.
  Path Indices:    1  18
  PDOS Poles:
      Freq. (THz)    Weight
-       13.561       0.565164138
-       38.436       0.379432941
-       96.234       0.055402921
+       13.561       0.565164137
+       38.436       0.379432942
+       96.234       0.055402922
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -390,7 +390,7 @@ Error: Found imaginary frequency with large weight.
  Path Indices:    1  19
  PDOS Poles:
      Freq. (THz)    Weight
-       13.579       0.565178723
+       13.579       0.565178722
        38.436       0.379422219
        96.234       0.055399059
 
@@ -479,7 +479,7 @@ Error: Found imaginary frequency with large weight.
  PDOS Poles:
      Freq. (THz)    Weight
        13.610       0.565113210
-       38.446       0.379441116
+       38.446       0.379441117
        96.234       0.055445674
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -488,8 +488,8 @@ Error: Found imaginary frequency with large weight.
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00331      17.37257       833.72     195.4826
- -1       0.05197      19.24314       923.49     239.8456
+ -2       0.00331      17.37257       833.72     195.4825
+ -1       0.05197      19.24314       923.49     239.8455
   0       1.00000     ---------     --------
   1      27.61497      27.61497      1325.27     493.9342
   2    1179.00169      34.33659      1647.84     763.6501
@@ -544,7 +544,7 @@ Error: Found imaginary frequency with large weight.
  Path Indices:    1  26
  PDOS Poles:
      Freq. (THz)    Weight
-       13.015       0.068519258
+       13.015       0.068519259
        38.464       0.032063387
        94.993       0.899417355
 
@@ -555,7 +555,7 @@ Error: Found imaginary frequency with large weight.
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00053      43.60801      2092.79     123.4159
- -1       0.01557      64.24037      3082.95     267.8272
+ -1       0.01557      64.24037      3082.95     267.8271
   0       1.00000     ---------     --------
   1      87.56328      87.56328      4202.24     497.6025
   2    8175.06392      90.41606      4339.15     530.5541
@@ -633,7 +633,7 @@ Error: Found imaginary frequency with large weight.
  PDOS Poles:
      Freq. (THz)    Weight
        20.684       0.124746799
-       41.570       0.124537946
+       41.570       0.124537945
        96.230       0.750715256
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -677,7 +677,7 @@ Error: Found imaginary frequency with large weight.
  PDOS Poles:
      Freq. (THz)    Weight
        18.471       0.114009989
-       40.960       0.135580531
+       40.960       0.135580530
        96.269       0.750409481
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -720,8 +720,8 @@ Error: Found imaginary frequency with large weight.
  Path Indices:    1  34
  PDOS Poles:
      Freq. (THz)    Weight
-       20.587       0.123771325
-       41.481       0.125117767
+       20.587       0.123771326
+       41.481       0.125117766
        96.230       0.751110908
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -744,7 +744,7 @@ Error: Found imaginary frequency with large weight.
      Freq. (THz)    Weight
        20.543       0.123504407
        41.477       0.125404953
-       96.231       0.751090640
+       96.231       0.751090639
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -788,7 +788,7 @@ Error: Found imaginary frequency with large weight.
      Freq. (THz)    Weight
        18.379       0.113565969
        40.944       0.135945103
-       96.267       0.750488928
+       96.267       0.750488927
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -808,7 +808,7 @@ Error: Found imaginary frequency with large weight.
  Path Indices:    1  38
  PDOS Poles:
      Freq. (THz)    Weight
-       16.884       0.568784101
+       16.884       0.568784100
        39.405       0.430707095
        82.994       0.000508804
 
@@ -844,7 +844,7 @@ Error: Found imaginary frequency with large weight.
  -1       0.05497      18.19163       873.03     214.3498
   0       1.00000     ---------     --------
   1      28.37340      28.37340      1361.66     521.4381
-  2    1084.32380      32.92907      1580.29     702.3263
+  2    1084.32380      32.92907      1580.29     702.3264
 
  Path Red. Mass (AMU):    9.880325
  Path Length (Ang), s^2 (1e-3 Ang^2):  3.0732   2.8160
@@ -875,7 +875,7 @@ Error: Found imaginary frequency with large weight.
  PDOS Poles:
      Freq. (THz)    Weight
        15.028       0.603884175
-       40.822       0.350238293
+       40.822       0.350238294
       108.185       0.045877531
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -932,7 +932,7 @@ Error: Found imaginary frequency with large weight.
  -1       0.03736      26.76634      1284.54     464.0426
   0       1.00000     ---------     --------
   1      38.94888      38.94888      1869.19     982.5845
-  2    1978.66847      44.48223      2134.74    1281.6015
+  2    1978.66846      44.48223      2134.74    1281.6015
 
  Path Red. Mass (AMU):    9.880325
  Path Length (Ang), s^2 (1e-3 Ang^2):  1.7313   1.9111
@@ -940,8 +940,8 @@ Error: Found imaginary frequency with large weight.
  Path Indices:    1  44
  PDOS Poles:
      Freq. (THz)    Weight
-       16.859       0.702231506
-       32.583       0.003236123
+       16.859       0.702231503
+       32.583       0.003236127
        59.931       0.294532370
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -962,9 +962,9 @@ Error: Found imaginary frequency with large weight.
  Path Indices:    1  45
  PDOS Poles:
      Freq. (THz)    Weight
-       23.162       0.263926314
-       40.356       0.649749234
-       97.560       0.086324452
+       23.162       0.263926315
+       40.356       0.649749233
+       97.560       0.086324453
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -976,7 +976,7 @@ Error: Found imaginary frequency with large weight.
  -1       0.02838      35.23590      1691.00      80.5766
   0       1.00000     ---------     --------
   1      40.75611      40.75611      1955.92     107.8013
-  2    2021.40919      44.96008      2157.67     131.1876
+  2    2021.40920      44.96008      2157.67     131.1876
 
  Path Red. Mass (AMU):    0.989988
  Path Length (Ang), s^2 (1e-3 Ang^2):  3.3217  14.4880
@@ -984,8 +984,8 @@ Error: Found imaginary frequency with large weight.
  Path Indices:    1  46
  PDOS Poles:
      Freq. (THz)    Weight
-       22.213       0.221129677
-       40.594       0.665972375
+       22.213       0.221129679
+       40.594       0.665972374
        97.569       0.112897947
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 

@@ -27,6 +27,10 @@ module m_DMDW
   type :: Lanczos_Info
       integer(kind=i08)           :: IOFlag
       integer(kind=i08)           :: nPoles
+! Projection of the dynamical matrix: 0 none (default), 1 translations and
+! rotations, 2 translations only. Second number on the line of the recursion
+! order in dmdw.inp.
+      integer(kind=i08)           :: Proj = 0
       integer(kind=i08)           :: nT
       integer(kind=i08)           :: E_k_opt
       real(kind=r08)              :: E_k
@@ -105,6 +109,11 @@ module m_DMDW
   character          :: u2Pert_Label(0:2) = (/ 'x', 'y', 'z' /)
 
   integer, parameter :: FName_Len = 300
+
+! Cache of the eigen-decomposition used in exact mode
+  integer(kind=i08), save        :: Eig_n = -1, Eig_Proj = -1
+  real(kind=r08),    save        :: Eig_Key = -1.0_r08
+  real(kind=r08), allocatable, save :: Eig_Val(:), Eig_Vec(:,:)
 
   private
   public :: Lanczos_Info, Paths_Info, dym_Info, Paths
@@ -237,6 +246,9 @@ contains
     real(kind=r08)    :: mu
     real(kind=r08), dimension(:,:,:), allocatable :: rc
     real(kind=r08), dimension(:),     allocatable :: qj0
+! Gradient of R_eff with respect to each atom, accumulated over every
+! position the atom occupies in the path
+    real(kind=r08), dimension(:,:),   allocatable :: gpath
     real(kind=r08), dimension(:),     allocatable :: w_pole,wil
     real(kind=r08), dimension(:),     allocatable :: wil_tmp,w_pole_tmp
     real(kind=r08) :: SPole_EinsteinFreq, W_Scal
@@ -276,8 +288,9 @@ contains
              lpath_p(0:nleg-1),                         &
              rc(0:dym_In%nAt-1,0:dym_In%nAt-1,0:2),     &
              qj0(0:3*dym_In%nAt-1),                     &  
-             w_pole(0:Lanc_In%nPoles),                  &
-             wil(0:Lanc_In%nPoles),                     &
+             gpath(0:dym_In%nAt-1,0:2),                 &
+             w_pole(0:max(Lanc_In%nPoles,3*dym_In%nAt)), &
+             wil(0:max(Lanc_In%nPoles,3*dym_In%nAt)),    &
              w_pole_tmp(0:Lanc_In%nPoles*dym_In%natom), &
              wil_tmp(0:Lanc_In%nPoles*dym_In%natom)       )  !*dym_In%natom or **dym_In%unAt ?     
 
@@ -323,21 +336,28 @@ contains
 
   else
 
-! Calculate the reduced mass for the path
+! The path vector is the gradient of the half path length R_eff with respect
+! to the atomic positions. Position l of the path contributes
+!   g_l = ( r_l,l-1 + r_l,l+1 )/2
+! and an atom that occupies several positions (e.g. 1-3-2-3, or the double
+! bounce 1-2-1-2) gets the SUM of its contributions. qj0 used to be assigned
+! position by position, so a later visit overwrote an earlier one, while the
+! reduced mass was summed over positions. Here the gradient is accumulated
+! per atom first, and both mu and qj0 are built from it:
+!   1/mu = sum_i |g_i|**2/m_i ,   q0_i = sqrt(mu/m_i) g_i
+! With this choice ||q0|| = 1 identically. For paths that do not revisit an
+! atom every sum has one term and this is exactly the previous expression.
+! Because q0 is proportional to sqrt(mu) and sigma^2 to 1/mu, sigma^2 does not
+! depend on the convention for mu as long as q0 is not rescaled afterwards.
+    gpath = 0.0_r08
+    do l=0,nleg-1
+      gpath(lpath(l),:) = gpath(lpath(l),:) + &
+        0.5_r08*(rc(lpath(l),lpath_m(l),:) + rc(lpath(l),lpath_p(l),:))
+    end do
     mu_inv = 0.0_r08
-
-! Debug FDV
-! print *, 'nleg ', nleg
-    do l=0,nleg-1   
-!     print *, 'l         ', l
-!     print *, 'lpath(l)  ', lpath(l)
-!     print *, 'lpath_m(l)', lpath_m(l)
-!     print *, 'lpath_p(l)', lpath_p(l)
-      ! sum of (r_i_i-1 + r_i_i+1)**2
-      mu_inv = mu_inv + &
-               sum((rc(lpath(l),lpath_m(l),:) + &
-               rc(lpath(l),lpath_p(l),:))**2)/(4.0_r08*dym_In%am(lpath(l)+1))
-    end do 
+    do iAt=0,dym_In%nAt-1
+      mu_inv = mu_inv + sum(gpath(iAt,:)**2)/dym_In%am(iAt+1)
+    end do
 
   end if
 
@@ -358,12 +378,13 @@ contains
 
   ! srw:get vector |0> = qj
   If( Lanc_In%RunTyp.Eq.0 ) then!you've elected to calculate sig2 
-    do l=0,nleg-1
-      qj0( (/ lpath(l),                &
-              lpath(l) +   dym_In%nAt, &
-              lpath(l) + 2*dym_In%nAt    /) ) = &
-            0.5_r08*dsqrt(mu/dym_In%am(lpath(l)+1)) * &
-              (rc(lpath(l),lpath_m(l),:) + rc(lpath(l),lpath_p(l),:))
+! q0 from the accumulated gradient (see above)
+    if ( nleg .eq. 1 ) gpath = 0.0_r08
+    do iAt=0,dym_In%nAt-1
+      qj0( (/ iAt,                &
+              iAt +   dym_In%nAt, &
+              iAt + 2*dym_In%nAt    /) ) = &
+            dsqrt(mu/dym_In%am(iAt+1)) * gpath(iAt,:)
     end do
 
 ! TEST CODE: Project out the
@@ -1184,7 +1205,7 @@ END IF
 
 ! Deallocate the arrays
     deallocate(sig,beta,cotarg,cth)
-    deallocate(lpath_m, lpath_p, rc, w_pole, wil, qj0)
+    deallocate(lpath_m, lpath_p, rc, w_pole, wil, qj0, gpath)
 
   end subroutine Calc_DW
 
@@ -1522,7 +1543,15 @@ END IF
     IF(Lanc_In%IOFlag.EQ.-999) STOP
 
 ! Read from standard input
-    read(IO_In,*) Lanc_In%nPoles
+! The second number on the line is optional: the projection of the matrix
+    read(IO_In,fmt=Buffer_Format) Buffer
+    read(Buffer,*) Lanc_In%nPoles
+    read(Buffer,*,iostat=iRStat) Lanc_In%nPoles, Lanc_In%Proj
+    if ( iRStat /= 0 ) Lanc_In%Proj = 0
+    if ( Lanc_In%Proj < 0 .or. Lanc_In%Proj > 2 ) then
+      write(IO_Err,fmt='(a,i6)') ' Error: unknown projection option ', Lanc_In%Proj
+      stop
+    end if
 
 ! NOTE: This code is probably temporary
 ! Used to be able to always have a dmdw.inp file even when the file is empty
@@ -1755,7 +1784,17 @@ END IF
 
 ! Print an output header
 
-    write(IO_Out,fmt='(a,i4)')   '# Lanczos recursion order: ', Lanc_In%nPoles
+    if ( Lanc_In%nPoles <= 0 .or. Lanc_In%nPoles >= 3*dym_In%nAt ) then
+      write(IO_Out,fmt='(a)')    '# Lanczos recursion order: exact diagonalization'
+    else
+      write(IO_Out,fmt='(a,i4)') '# Lanczos recursion order: ', Lanc_In%nPoles
+    end if
+    select case ( Lanc_In%Proj )
+      case ( 1 )
+        write(IO_Out,fmt='(a)') '# Dynamical matrix: translations and rotations projected out'
+      case ( 2 )
+        write(IO_Out,fmt='(a)') '# Dynamical matrix: translations projected out'
+    end select
     if ( Lanc_In%nT == 1 ) then
       write(IO_Out,fmt='(a,f7.2)') '# Temperature: ', Lanc_In%T
     else
@@ -2719,9 +2758,17 @@ End If
 !   end do
 
 ! Normalize non-orthogonal vectors
+! A vector that vanishes (the rotation about the axis of a linear molecule)
+! is set to zero instead of being divided by zero, which turned every seed
+! projected with it into NaN.
     do iCoord=1,6 !nCoord JJK - commented out to avoid divide by zero.
+      if ( sqrt(sum(dym_In%TrfD(:,iCoord)**2)) > &
+           1.0e-8_r08*sqrt(sum(dym_In%am)) ) then
          dym_In%TrfD(:,iCoord) = dym_In%TrfD(:,iCoord) / &
             sqrt(sum(dym_In%TrfD(:,iCoord)*dym_In%TrfD(:,iCoord)))
+      else
+         dym_In%TrfD(:,iCoord) = 0.0_r08
+      end if
     end do
 
 ! Debug
@@ -2862,6 +2909,37 @@ End If
 
       Subroutine Lanczos(Lanc_In,dym_In,lpath,lpath_p,lpath_m,nleg,qj0, &
                          w_pole,wil,mnull,SPole_EinsteinFreq)
+! Poles and weights of the projected phonon density of states of the seed
+! qj0, by Lanczos recursion or by exact diagonalization:
+!  * Full reorthogonalization (two Gram-Schmidt passes per step) against all
+!    previous Lanczos vectors, and termination when the Krylov space is
+!    exhausted (the result is then exact).
+!  * The poles and weights are the eigenvalues of the tridiagonal matrix and
+!    the squared first components of its eigenvectors, obtained with a
+!    Jacobi diagonalization (no polynomial scan, no frequency window).
+!  * nPoles <= 0 or nPoles >= 3*nAt: exact diagonalization of the dynamical
+!    matrix (Jacobi, done once per run and cached). The weights are then the
+!    squared projections of the seed on the normal modes.
+!  * Lanc_In%Proj = 1 (2): translations and rotations (translations only) are
+!    projected out of the dynamical matrix, D -> P D P, before either step,
+!    using the vectors built by Make_TrfD. Proj = 0 leaves D as is. Use 1
+!    for isolated molecules and 2 for solids.
+!  * The dynamical matrix is symmetrized, D -> (D + D^T)/2.
+!  * Poles with |omega| < 1 cm^-1 (zero modes of a projected matrix, or
+!    residual translations/rotations of an unprojected one) are ignored, as
+!    imaginary ones already were. They are returned with a negative
+!    frequency so that every existing caller skips them.
+!
+! This replaces a three-term recursion without reorthogonalization, followed
+! by a scan of the characteristic polynomial of the tridiagonal matrix
+! between -810000 and +810000 ps^-2 to find the poles. Without
+! reorthogonalization the Lanczos vectors lose orthogonality after a number
+! of steps that depends on the seed (in Fe(CN)6 from order 8-14 on), which
+! showed up as a zeroth moment different from 1 and as sigma^2 drifting with
+! the order, and the recursion did not stop when the Krylov space was
+! exhausted. For a seed and order where that recursion kept orthogonality,
+! and a symmetric dynamical matrix, the results coincide to the printed
+! precision.
       implicit none
 
       type(Lanczos_Info),  intent(in)  :: Lanc_In
@@ -2870,327 +2948,312 @@ End If
       integer(kind=i08),   intent(in)  :: lpath_p(0:nleg-1)
       integer(kind=i08),   intent(in)  :: lpath_m(0:nleg-1)
       integer(kind=i08),   intent(in)  :: nleg
+      real(kind=r08), dimension(0:3*dym_In%nAt-1), intent(in) :: qj0
+      real(kind=r08),      intent(out) :: w_pole(0:)
+      real(kind=r08),      intent(out) :: wil(0:)
       integer(kind=i08),   intent(out) :: mnull
-      real(kind=r08),      intent(out) :: w_pole(0:Lanc_In%nPoles)
-      real(kind=r08),      intent(out) :: wil(0:Lanc_In%nPoles)
       real(kind=r08),      intent(out) :: SPole_EinsteinFreq
 
-      integer(kind=i08), parameter :: numxp=100000
+! 1 cm^-1 in rad/ps, and the corresponding eigenvalue threshold in ps^-2
+      real(kind=r08), parameter :: W_Min = 2.0_r08*pi*2.99792458e-2_r08
+      real(kind=r08), parameter :: L_Min = W_Min**2
 
-      integer(kind=i08) :: nCoor1
-      integer(kind=i08) :: inull
+      integer(kind=i08) :: n, nP, m, j, k, iPass, nB
+      real(kind=r08)    :: b, scal, tmp
+      real(kind=r08), allocatable :: D(:,:), B_TR(:,:), q(:), w(:)
+      real(kind=r08), allocatable :: V(:,:), alp(:), bet(:)
+      real(kind=r08), allocatable :: T(:,:), Y(:,:), th(:), p(:)
+      logical :: Exact
 
-      real(kind=r08)    ::    dr(3)
-      real(kind=r08)    ::    mu_inv
-      real(kind=r08)    ::    adm, om2m, xpeps, xpm, pnxm
-      real(kind=r08)    ::    xp, pnx, ratio
+      n  = 3*dym_In%nAt
+      nP = Lanc_In%nPoles
+      Exact = ( nP <= 0 ) .or. ( nP >= n )
+      if ( Exact .and. Lanc_In%RunTyp == 2 ) then
+        write(IO_Err,fmt='(a)') &
+          ' Error: exact diagonalization (DMDW_Order <= 0 or >= 3*nAt) is', &
+          '        not available for the self-energy run type (2).'
+        stop
+      end if
+      if ( size(w_pole) < merge(n, nP, Exact) ) then
+        write(IO_Err,fmt='(a)') ' Internal error in Lanczos: w_pole too small'
+        stop
+      end if
 
-
-      integer(kind=i08) :: m, l
-      integer(kind=i08) :: ni
-
-      integer(kind=i08) :: ip,iq,       iAt,jAt,jq
-
-      integer(kind=i08)                                            :: nn
-      real(kind=r08)                                               :: mu
-      real(kind=r08), dimension(0:dym_In%nAt-1,0:dym_In%nAt-1,0:2) :: rc
-      real(kind=r08), dimension(0:3*dym_In%nAt-1),intent(IN)       :: qj0
-      real(kind=r08), dimension(:),     allocatable                :: qj, qp, qm
-      real(kind=r08), dimension(0:3*dym_In%nAt-1,0:3*dym_In%nAt-1) :: DM_Temp
-      real(kind=r08), dimension(:),     allocatable                :: xnull
-      real(kind=r08), dimension(:),     allocatable                :: anj, bnj
-
-
-     allocate(xnull(0:Lanc_In%nPoles),                    &            
-              anj(0:Lanc_In%nPoles),                      &
-              bnj(0:Lanc_In%nPoles+1),                    &                           
-              qj(0:3*dym_In%nAt-1),                       &
-              qp(0:3*dym_In%nAt-1),                       &
-              qm(0:3*dym_In%nAt-1) )
-
-!intalize DM_Temp
-      DM_Temp=dym_In%dm
-! Number of coordinates minus 1
-    nCoor1 = 3*dym_In%nAt-1
-
-!!
-
-!!
-!      Write(100,*) "lpath",lpath
-!      Write(100,*) "nleg", nleg 
-!      Write(100,*) " "
-!      Write(100,*) "qj0", qj0(:)
-!      Write(100,*) " "
-!      Write(100,*) "lpath_p",lpath_p
-!      Write(100,*) "lpath_m",lpath_m
-!      write(100,*)
-!      write(100,*) "DM_Temp",DM_Temp(:,:)
-!      write(100,*)
-!      write(100,*) ".dym",dym_In%dm
-
-! start correlated DM
-! get sigma for each path
-    qj = qj0
-
-! start Lanczos iteration with n=0
-! a_0 = <0|dm|0> ;  <0| = qj_trans ;  |0> = qj
-    adm = 0.0_r08
-    do m=0,nCoor1
-      adm = adm + qj(m)*sum(dym_In%dm(:,m)*qj)
-    end do
-    anj(0) = adm
-    bnj(0) = 0.0_r08
-!write(100,*) adm,nCoor1
-
-! Debug
-!   write(IO_Err,FMT='(A,I3,2F20.10)') 'anj, bnj: ', 0, anj(0), bnj(0)
-
-! Save the single pole frequency for printing later
-    SPole_EinsteinFreq = sqrt(anj(0))/(2.0D0*pi)
-! Some extra output
-!   if ( Lanc_In%IOFlag .gt. 0 ) then
-!     write(IO_Out,FMT='(A,$)') ' pDOS Einstein Freq (THz): '
-!     write(IO_Out,FMT='(F8.3)') sqrt(anj(0))/(2.0D0*pi)
-!   end if
-
-! get |1> = qp = (dm - a0) * qj
-    do m=0,nCoor1
-      DM_Temp(m,m) = dym_In%dm(m,m) - adm
-      qp(m) = sum(DM_Temp(:,m)*qj)
-    end do
-
-! normalize |1> by b_1
-    bnj(1) = dsqrt(sum(qp**2))
-    qp = qp/bnj(1)
-
-! |1> = qp
-
-    do ni=1,Lanc_In%nPoles
-    
-! iteration step :  |n-1> = |n>  ,   |n> = |n+1>
-      qm = qj
-      qj = qp
-
-! get a_n ; n = 1, ...
-      adm = 0.0_r08
-      do m=0,nCoor1
-        adm = adm + qj(m)*sum(dym_In%dm(:,m)*qj)
-      end do
-      anj(ni) = adm
-
-! Debug
-!     write(IO_Err,FMT='(A,I3,2F20.10)') 'anj, bnj: ', ni, anj(ni), bnj(ni)
-
-! get |n+1> = qp = (dm - a_n) * |n> - b_n * |n-1>
-      do m=0,nCoor1
-        DM_Temp(m,m) = dym_In%dm(m,m) - adm
-        qp(m) = sum(DM_Temp(:,m)*qj) - bnj(ni) * qm(m)
-      end do
-
-! normalize |n+1> by b_n+1
-      bnj(ni+1) = dsqrt(sum(qp**2))
-      qp = qp/bnj(ni+1)
-
-    end do
-
-! Debug
-! Test polynomial derivative
-!   xp = anj(0)
-!   write(IO_Err,*) xp
-!   write(IO_Err,*) PolyD_Y('S',5,xp,anj,bnj)
-!   write(IO_Err,*) ( Poly_Y('S',5,xp+0.5e-04_r08,anj,bnj) - &
-!                     Poly_Y('S',5,xp-0.5e-04_r08,anj,bnj)     ) / 1.0e-04_r08
-!   stop
-
-!   om2m = 3.0_r08 * anj(0)
-!   om2m =1000.0_r08 * anj(0)
-! This number corresponds to a freq of ~5000 cm-1. No system that I know
-! of has a fundamental that is higher.
-    om2m = 810000.0_r08
-
-
-! Debug
-!   write(IO_Err,fmt='(a,f20.10)') 'om2m: ', om2m
-
-! Debug
-!   xpeps = om2m/(Lanc_In%nPoles*numxp)
-    xpeps = 2.0_r08*om2m/(Lanc_In%nPoles*numxp)
-
-! Debug
-!   xp = 0.0_r08
-!   xp = -om2m
-!   xpeps = 2.0_r08*om2m/(Lanc_In%nPoles*numxp)
-!   do ip=-Lanc_In%nPoles*numxp,Lanc_In%nPoles*numxp
-!     xp = xp + xpeps
-!     write(IO_Err,fmt='(2e20.10)') xp, Poly_Y('S',Lanc_In%nPoles,xp,anj,bnj)
-!   end do
-!   stop
-
-! get Pade polynoms
-    inull = 0
-    xpm = 0.0_r08
-    pnxm = 0.0_r08
-! Debug
-!   xp = 0.0_r08
-    xp = -om2m
-    do ip = 1, Lanc_In%nPoles * numxp
-      xp = xp + xpeps
-      pnx = Poly_Y('S',Lanc_In%nPoles,xp,anj,bnj)
-
-! find zero of pnx
-      if (ip > 1) then
-        if (pnx /= 0.0D0) then
-          if (pnx*pnxm < 0.0_r08) then
-            ratio = dabs(pnxm) / (dabs(pnxm) + dabs(pnx))
-            xnull(inull) = ratio * (xp - xpm) + xpm
-! Debug
-!           write(IO_Err,fmt='(a,i5,f20.10)') 'xnull: ', inull, xnull(inull)
-            inull = inull + 1
-          end if
-        else
-          xnull(inull) = xp
-          inull = inull + 1
+! Dynamical matrix, symmetrized and projected if requested. The symmetric
+! part is what defines real normal modes; Make_DM only warns when the matrix
+! read from the dym file is asymmetric (as in some of the examples shipped
+! with DMDW), and both Lanczos and the Jacobi diagonalization assume symmetry.
+      allocate(D(0:n-1,0:n-1), q(0:n-1), w(0:n-1))
+      D = 0.5_r08*(dym_In%dm + transpose(dym_In%dm))
+      nB = 0
+      if ( Lanc_In%Proj > 0 ) then
+        call DMDW_TR_Basis(dym_In, Lanc_In%Proj, B_TR, nB)
+        if ( nB > 0 ) then
+          D = D - matmul(B_TR, matmul(transpose(B_TR), D))
+          D = D - matmul(matmul(D, B_TR), transpose(B_TR))
+          D = 0.5_r08*(D + transpose(D))
         end if
       end if
-      xpm = xp
-      pnxm = pnx
-    end do
-! x loop finished
-! Check that we have the right number of poles
-    if ( inull /= Lanc_In%nPoles ) then
-      write(IO_Err,fmt='(a)') &
-            ' Warning: The number of poles found is not equal', &
-            '          to the number of iterations'
-      write(IO_Err,fmt='(a,i5)') 'nPoles = ', inull
-!     stop
-    end if
 
-    mnull = inull-1
+! Seed (projected the same way, then normalized)
+      q = qj0
+      if ( nB > 0 ) q = q - matmul(B_TR, matmul(transpose(B_TR), q))
+      tmp = sqrt(sum(q**2))
+      if ( tmp <= 1.0e-12_r08 ) then
+        write(IO_Err,fmt='(a)') ' Error in Lanczos: null seed vector'
+        stop
+      end if
+      q = q/tmp
 
+      w = matmul(D, q)
+      SPole_EinsteinFreq = sqrt(abs(sum(q*w)))/(2.0D0*pi)
 
-! for each xnull
-! get p_l-1(xnull), q_l-1(xnull) and p'_l
-    do nn = 0, mnull
+      if ( Exact ) then
 
-      if ( xnull(nn) < 0.0_r08 ) then
-
-!       xnull(nn) =  -xnull(nn)
-        w_pole(nn) = -sqrt(-xnull(nn))
-!       wil(nn) = 0.0_r08
-        wil(nn) = Poly_Y('R',Lanc_In%nPoles,xnull(nn),anj,bnj) / &
-                  PolyD_Y('S',Lanc_In%nPoles,xnull(nn),anj,bnj)
-
-! Print error/warning depending on the "gravity" of the problem
-! Since these problems can be pretty serious, we send to both the error and
-! output streams.
-! NOTE: Please do not remove these warnings, they are here for a reason and
-!       users should be aware of the problems with their calculation.
-        if ( wil(nn) >= 0.05 ) then
-          write(IO_Err,FMT='(A)') &
-            'Error: Found imaginary frequency with large weight.', &
-            '       Will ignore this pole for all properties.',    &
-            '       Results are likely wrong.',                    &
-            '       Please check guide for possible solutions.'
-          write(IO_Err,FMT='(A,I5,2F16.8)') &
-            '       Pole, Frq, Wgt: ', nn, w_pole(nn)/(2.0D0*pi), wil(nn)
-          write(IO_Out,FMT='(A)') &
-            'Error: Found imaginary frequency with large weight.', &
-            '       Will ignore this pole for all properties.',    &
-            '       Results are likely wrong.',                    &
-            '       Please check guide for possible solutions.'
-          write(IO_Out,FMT='(A,I5,2F16.8)') &
-            '       Pole, Frq, Wgt: ', nn, w_pole(nn)/(2.0D0*pi), wil(nn)
-        else if ( (0.01 <= wil(nn)) .and. (wil(nn) <= 0.05) ) then
-          write(IO_Err,FMT='(A)') &
-            'Warning: Found imaginary frequency with small weight.', &
-            '       Will ignore this pole for all properties.',      &
-            '       Results should be carefully checked.',           &
-            '       Please check guide for details.'
-          write(IO_Err,FMT='(A,I5,2F16.8)') &
-            '       Pole, Frq, Wgt: ', nn, w_pole(nn)/(2.0D0*pi), wil(nn)
-          write(IO_Out,FMT='(A)') &
-            'Warning: Found imaginary frequency with small weight.', &
-            '       Will ignore this pole for all properties.',      &
-            '       Results should be carefully checked.',           &
-            '       Please check guide for details.'
-          write(IO_Out,FMT='(A,I5,2F16.8)') &
-            '       Pole, Frq, Wgt: ', nn, w_pole(nn)/(2.0D0*pi), wil(nn)
-        end if
+! Exact: eigen-decomposition of D (cached for the whole run)
+        call DMDW_Eigen_Cached(D, n, Lanc_In%Proj)
+        m = n
+        allocate(th(0:m-1), p(0:m-1))
+        th = Eig_Val
+        p  = matmul(transpose(Eig_Vec), q)**2
 
       else
 
-        w_pole(nn) = sqrt(xnull(nn))
-        wil(nn) = Poly_Y('R',Lanc_In%nPoles,xnull(nn),anj,bnj) / &
-                  PolyD_Y('S',Lanc_In%nPoles,xnull(nn),anj,bnj)
+! Lanczos with full reorthogonalization
+        allocate(V(0:n-1,0:nP-1), alp(0:nP-1), bet(0:nP))
+        bet = 0.0_r08
+        m = nP
+        do j = 0, nP-1
+          V(:,j) = q
+          w = matmul(D, q)
+          alp(j) = sum(q*w)
+          w = w - alp(j)*q
+          if ( j > 0 ) w = w - bet(j)*V(:,j-1)
+          do iPass = 1, 2
+            do k = 0, j
+              w = w - sum(V(:,k)*w)*V(:,k)
+            end do
+          end do
+          if ( j == nP-1 ) exit
+          b = sqrt(sum(w**2))
+          scal = maxval(abs(alp(0:j)))
+          if ( b <= 1.0e-10_r08*max(scal, 1.0_r08) ) then
+! Krylov space exhausted: the tridiagonal matrix so far is exact
+            m = j+1
+            exit
+          end if
+          bet(j+1) = b
+          q = w/b
+        end do
+
+        allocate(T(0:m-1,0:m-1), Y(0:m-1,0:m-1), th(0:m-1), p(0:m-1))
+        T = 0.0_r08
+        do j = 0, m-1
+          T(j,j) = alp(j)
+          if ( j > 0 ) then
+            T(j,j-1) = bet(j)
+            T(j-1,j) = bet(j)
+          end if
+        end do
+        call DMDW_Jacobi(m, T, th, Y)
+        p = Y(0,:)**2
 
       end if
 
-!     write(IO_Err,FMT='(A,I3,2F20.10)') ' Pol:', &
-!           nn, Poly_Y('R',Lanc_In%nPoles,xnull(nn),anj,bnj), &
-!               PolyD_Y('S',Lanc_In%nPoles,xnull(nn),anj,bnj)
-!     write(IO_Err,FMT='(A,2F20.10)') ' w:', &
-!           sqrt(xnull(nn))/(2.0D0*pi), wil(nn)
+! Sort the poles by increasing eigenvalue, the order in which they have
+! always been printed
+      do j = 1, m-1
+        tmp = th(j)
+        b   = p(j)
+        k   = j-1
+        do while ( k >= 0 )
+          if ( th(k) <= tmp ) exit
+          th(k+1) = th(k)
+          p(k+1)  = p(k)
+          k = k-1
+        end do
+        th(k+1) = tmp
+        p(k+1)  = b
+      end do
 
-    end do
-
-! Debug
-!   do nn =0,mnull
-!     write(6,fmt='(i5,2f20.10)') nn, xnull(nn), wil(nn)
-!   end do
-
-!srw now poles and weights have been determined
-! Debug
-! Scale the low frequency pole
-!   if ( q0_opt .and. .not. temp_opt ) then
-!     wil(0) = wil(1)/xnull(1)*xnull(0)
-! Renormalize (in case we want to)
-!     wils = 0.0D0
-!     do nn=0,mnull
-!       wils = wils + wil(nn,Lanc_In%nPoles)
-!     end do
-!     do nn=0,mnull
-!       wil(nn) = wil(nn)/wils
-!       write(IO_Err,FMT='(A,2F20.10)') ' w:', xnull(nn), wil(nn)
-!     end do
-!   end if
-
-! Debug
-! Calculate PDOS moments
-!   wmm2 = 0.0D0
-!   wmm1 = 0.0D0
-!   wm0  = 0.0D0
-!   wmp1 = 0.0D0
-!   wmp2 = 0.0D0
-!   do nn=0,mnull
-!     wmm2 = wmm2 + sqrt(xnull(nn))**(-2)*wil(nn)
-!     wmm1 = wmm1 + sqrt(xnull(nn))**(-1)*wil(nn)
-!     wm0  = wm0  + sqrt(xnull(nn))**( 0)*wil(nn)
-!     wmp1 = wmp1 + sqrt(xnull(nn))**(+1)*wil(nn)
-!     wmp2 = wmp2 + sqrt(xnull(nn))**(+2)*wil(nn)
-!   end do
-!   write(IO_Err,FMT='(A,I3,5F12.6)') &
-!         ' nPoles, moms:', Lanc_In%nPoles, wmm2, wmm1, wm0, wmp1, wmp2
-!
-!
-! Debug
-! Print out the low and high temp limits
-!     if ( q0_opt ) then
-!       write(IO_Err,FMT='(A,I3,5F12.6)') ' nPoles, sig(0):', &
-!             Lanc_In%nPoles, hbarc*caps/(two*am(1)*amu)*wmm1
-!       write(IO_Err,FMT='(A,I3,5F12.6)') ' nPoles, sig(700):', &
-!             Lanc_In%nPoles, hbarc/hbar*caps*8.617385D-5* &
-!                 700.0D0/(am(1)*amu)*wmm2
-!     else
-!       write(IO_Err,FMT='(A,I3,5F12.6)') ' nPoles, sig(0):',
-!    &        Lanc_In%nPoles, hbarc*caps/(two*mu*amu)*wmm1
-!       write(IO_Err,FMT='(A,I3,5F12.6)') ' nPoles, sig(700):',
-!    &        Lanc_In%nPoles, hbarc/hbar*caps*8.617385D-5*
-!    &            700.0D0/(mu*amu)*wmm2
-!     end if
-!#######################################################################
+! Poles and weights
+      do k = 0, m-1
+        wil(k) = p(k)
+        if ( th(k) > L_Min ) then
+          w_pole(k) = sqrt(th(k))
+        else if ( th(k) < -L_Min ) then
+          w_pole(k) = -sqrt(-th(k))
+          if ( wil(k) >= 0.05_r08 ) then
+            write(IO_Err,FMT='(A)') &
+              'Error: Found imaginary frequency with large weight.', &
+              '       Will ignore this pole for all properties.',    &
+              '       Results are likely wrong.',                    &
+              '       Please check guide for possible solutions.'
+            write(IO_Err,FMT='(A,I5,2F16.8)') &
+              '       Pole, Frq, Wgt: ', k, w_pole(k)/(2.0D0*pi), wil(k)
+            write(IO_Out,FMT='(A)') &
+              'Error: Found imaginary frequency with large weight.', &
+              '       Will ignore this pole for all properties.',    &
+              '       Results are likely wrong.',                    &
+              '       Please check guide for possible solutions.'
+            write(IO_Out,FMT='(A,I5,2F16.8)') &
+              '       Pole, Frq, Wgt: ', k, w_pole(k)/(2.0D0*pi), wil(k)
+          else if ( wil(k) >= 0.01_r08 ) then
+            write(IO_Err,FMT='(A)') &
+              'Warning: Found imaginary frequency with small weight.', &
+              '       Will ignore this pole for all properties.',      &
+              '       Results should be carefully checked.',           &
+              '       Please check guide for details.'
+            write(IO_Err,FMT='(A,I5,2F16.8)') &
+              '       Pole, Frq, Wgt: ', k, w_pole(k)/(2.0D0*pi), wil(k)
+            write(IO_Out,FMT='(A)') &
+              'Warning: Found imaginary frequency with small weight.', &
+              '       Will ignore this pole for all properties.',      &
+              '       Results should be carefully checked.',           &
+              '       Please check guide for details.'
+            write(IO_Out,FMT='(A,I5,2F16.8)') &
+              '       Pole, Frq, Wgt: ', k, w_pole(k)/(2.0D0*pi), wil(k)
+          end if
+        else
+! Zero mode: ignored (negative frequency so that callers skip it)
+          w_pole(k) = -W_Min
+          if ( wil(k) >= 0.01_r08 ) then
+            write(IO_Err,FMT='(A)') &
+              'Warning: Seed has weight on a zero-frequency mode (|w| < 1 cm-1).', &
+              '       Will ignore this pole for all properties.', &
+              '       If the dym file is of an isolated molecule, consider', &
+              '       projecting translations and rotations out of it.'
+            write(IO_Err,FMT='(A,I5,F16.8)') '       Pole, Wgt: ', k, wil(k)
+            write(IO_Out,FMT='(A)') &
+              'Warning: Seed has weight on a zero-frequency mode (|w| < 1 cm-1).', &
+              '       Will ignore this pole for all properties.', &
+              '       If the dym file is of an isolated molecule, consider', &
+              '       projecting translations and rotations out of it.'
+            write(IO_Out,FMT='(A,I5,F16.8)') '       Pole, Wgt: ', k, wil(k)
+          end if
+        end if
+      end do
+      mnull = m-1
 
       return
-      End Subroutine
+      End Subroutine Lanczos
+
+  subroutine DMDW_TR_Basis(dym_In, Proj, B, nB)
+! Orthonormal basis of the translation (Proj = 2) or
+! translation + rotation (Proj = 1) vectors in mass-weighted coordinates,
+! taken from dym_In%TrfD (built by Make_TrfD). Vectors that vanish (the
+! rotation about the axis of a linear molecule) are dropped.
+    implicit none
+    type(dym_Info),    intent(in)  :: dym_In
+    integer(kind=i08), intent(in)  :: Proj
+    real(kind=r08), allocatable, intent(out) :: B(:,:)
+    integer(kind=i08), intent(out) :: nB
+    integer(kind=i08) :: n, nV, iV, k
+    real(kind=r08)    :: v(3*dym_In%nAt), nrm
+    real(kind=r08), allocatable :: Tmp(:,:)
+    n = 3*dym_In%nAt
+    nV = merge(3_i08, 6_i08, Proj == 2)
+    allocate(B(0:n-1,nV))
+    nB = 0
+    if ( .not. allocated(dym_In%TrfD) ) then
+      write(IO_Err,fmt='(a)') &
+        ' Error: projection requested but Make_TrfD was not called'
+      stop
+    end if
+    do iV = 1, nV
+      v = dym_In%TrfD(:,iV)
+      do k = 1, nB
+        v = v - sum(B(:,k)*v)*B(:,k)
+      end do
+      do k = 1, nB
+        v = v - sum(B(:,k)*v)*B(:,k)
+      end do
+      nrm = sqrt(sum(v**2))
+      if ( nrm > 1.0e-6_r08 ) then
+        nB = nB + 1
+        B(:,nB) = v/nrm
+      end if
+    end do
+    if ( nB < nV ) then
+      allocate(Tmp(0:n-1,nB))
+      Tmp = B(:,1:nB)
+      call move_alloc(Tmp, B)
+    end if
+  end subroutine DMDW_TR_Basis
+
+  subroutine DMDW_Eigen_Cached(D, n, Proj)
+! Eigen-decomposition of the (projected) dynamical matrix,
+! computed once and reused by every path of the run.
+    implicit none
+    integer(kind=i08), intent(in) :: n, Proj
+    real(kind=r08),    intent(in) :: D(0:n-1,0:n-1)
+    real(kind=r08), allocatable   :: A(:,:)
+    real(kind=r08) :: Key
+    Key = sum(abs(D))
+    if ( allocated(Eig_Val) ) then
+      if ( Eig_n == n .and. Eig_Proj == Proj .and. Eig_Key == Key ) return
+      deallocate(Eig_Val, Eig_Vec)
+    end if
+    allocate(Eig_Val(0:n-1), Eig_Vec(0:n-1,0:n-1), A(0:n-1,0:n-1))
+    A = D
+    call DMDW_Jacobi(n, A, Eig_Val, Eig_Vec)
+    Eig_n = n; Eig_Proj = Proj; Eig_Key = Key
+    deallocate(A)
+  end subroutine DMDW_Eigen_Cached
+
+  subroutine DMDW_Jacobi(n, A, d, V)
+! Cyclic Jacobi diagonalization of a real symmetric matrix.
+! A is destroyed; d returns the eigenvalues and the columns of V the
+! eigenvectors. Accurate eigenvectors, O(n^3) per sweep, a handful of sweeps.
+    implicit none
+    integer(kind=i08), intent(in)    :: n
+    real(kind=r08),    intent(inout) :: A(n,n)
+    real(kind=r08),    intent(out)   :: d(n), V(n,n)
+    integer(kind=i08) :: ip, iq, k, iSweep
+    real(kind=r08)    :: off, tot, th, t, c, s, x, y
+    V = 0.0_r08
+    do k = 1, n
+      V(k,k) = 1.0_r08
+    end do
+    do iSweep = 1, 100
+      off = 0.0_r08
+      tot = 0.0_r08
+      do iq = 1, n
+        do ip = 1, n
+          if ( ip /= iq ) off = off + A(ip,iq)**2
+          tot = tot + A(ip,iq)**2
+        end do
+      end do
+      if ( off <= 1.0e-30_r08*max(tot, tiny(1.0_r08)) ) exit
+      do ip = 1, n-1
+        do iq = ip+1, n
+          if ( abs(A(ip,iq)) <= 1.0e-300_r08 ) cycle
+          th = (A(iq,iq) - A(ip,ip))/(2.0_r08*A(ip,iq))
+          t  = sign(1.0_r08, th)/(abs(th) + sqrt(th*th + 1.0_r08))
+          c  = 1.0_r08/sqrt(t*t + 1.0_r08)
+          s  = t*c
+          do k = 1, n
+            x = A(k,ip); y = A(k,iq)
+            A(k,ip) = c*x - s*y
+            A(k,iq) = s*x + c*y
+          end do
+          do k = 1, n
+            x = A(ip,k); y = A(iq,k)
+            A(ip,k) = c*x - s*y
+            A(iq,k) = s*x + c*y
+          end do
+          do k = 1, n
+            x = V(k,ip); y = V(k,iq)
+            V(k,ip) = c*x - s*y
+            V(k,iq) = s*x + c*y
+          end do
+        end do
+      end do
+    end do
+    do k = 1, n
+      d(k) = A(k,k)
+    end do
+  end subroutine DMDW_Jacobi
 
     
 !!*** 
