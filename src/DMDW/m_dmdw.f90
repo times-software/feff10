@@ -2731,9 +2731,17 @@ End If
 !   end do
 
 ! Normalize non-orthogonal vectors
+! A vector that vanishes (the rotation about the axis of a linear molecule)
+! is set to zero instead of being divided by zero, which turned every seed
+! projected with it into NaN.
     do iCoord=1,6 !nCoord JJK - commented out to avoid divide by zero.
+      if ( sqrt(sum(dym_In%TrfD(:,iCoord)**2)) > &
+           1.0e-8_r08*sqrt(sum(dym_In%am)) ) then
          dym_In%TrfD(:,iCoord) = dym_In%TrfD(:,iCoord) / &
             sqrt(sum(dym_In%TrfD(:,iCoord)*dym_In%TrfD(:,iCoord)))
+      else
+         dym_In%TrfD(:,iCoord) = 0.0_r08
+      end if
     end do
 
 ! Debug
