@@ -237,6 +237,9 @@ contains
     real(kind=r08)    :: mu
     real(kind=r08), dimension(:,:,:), allocatable :: rc
     real(kind=r08), dimension(:),     allocatable :: qj0
+! Gradient of R_eff with respect to each atom, accumulated over every
+! position the atom occupies in the path
+    real(kind=r08), dimension(:,:),   allocatable :: gpath
     real(kind=r08), dimension(:),     allocatable :: w_pole,wil
     real(kind=r08), dimension(:),     allocatable :: wil_tmp,w_pole_tmp
     real(kind=r08) :: SPole_EinsteinFreq, W_Scal
@@ -276,6 +279,7 @@ contains
              lpath_p(0:nleg-1),                         &
              rc(0:dym_In%nAt-1,0:dym_In%nAt-1,0:2),     &
              qj0(0:3*dym_In%nAt-1),                     &  
+             gpath(0:dym_In%nAt-1,0:2),                 &
              w_pole(0:Lanc_In%nPoles),                  &
              wil(0:Lanc_In%nPoles),                     &
              w_pole_tmp(0:Lanc_In%nPoles*dym_In%natom), &
@@ -323,21 +327,28 @@ contains
 
   else
 
-! Calculate the reduced mass for the path
+! The path vector is the gradient of the half path length R_eff with respect
+! to the atomic positions. Position l of the path contributes
+!   g_l = ( r_l,l-1 + r_l,l+1 )/2
+! and an atom that occupies several positions (e.g. 1-3-2-3, or the double
+! bounce 1-2-1-2) gets the SUM of its contributions. qj0 used to be assigned
+! position by position, so a later visit overwrote an earlier one, while the
+! reduced mass was summed over positions. Here the gradient is accumulated
+! per atom first, and both mu and qj0 are built from it:
+!   1/mu = sum_i |g_i|**2/m_i ,   q0_i = sqrt(mu/m_i) g_i
+! With this choice ||q0|| = 1 identically. For paths that do not revisit an
+! atom every sum has one term and this is exactly the previous expression.
+! Because q0 is proportional to sqrt(mu) and sigma^2 to 1/mu, sigma^2 does not
+! depend on the convention for mu as long as q0 is not rescaled afterwards.
+    gpath = 0.0_r08
+    do l=0,nleg-1
+      gpath(lpath(l),:) = gpath(lpath(l),:) + &
+        0.5_r08*(rc(lpath(l),lpath_m(l),:) + rc(lpath(l),lpath_p(l),:))
+    end do
     mu_inv = 0.0_r08
-
-! Debug FDV
-! print *, 'nleg ', nleg
-    do l=0,nleg-1   
-!     print *, 'l         ', l
-!     print *, 'lpath(l)  ', lpath(l)
-!     print *, 'lpath_m(l)', lpath_m(l)
-!     print *, 'lpath_p(l)', lpath_p(l)
-      ! sum of (r_i_i-1 + r_i_i+1)**2
-      mu_inv = mu_inv + &
-               sum((rc(lpath(l),lpath_m(l),:) + &
-               rc(lpath(l),lpath_p(l),:))**2)/(4.0_r08*dym_In%am(lpath(l)+1))
-    end do 
+    do iAt=0,dym_In%nAt-1
+      mu_inv = mu_inv + sum(gpath(iAt,:)**2)/dym_In%am(iAt+1)
+    end do
 
   end if
 
@@ -358,12 +369,13 @@ contains
 
   ! srw:get vector |0> = qj
   If( Lanc_In%RunTyp.Eq.0 ) then!you've elected to calculate sig2 
-    do l=0,nleg-1
-      qj0( (/ lpath(l),                &
-              lpath(l) +   dym_In%nAt, &
-              lpath(l) + 2*dym_In%nAt    /) ) = &
-            0.5_r08*dsqrt(mu/dym_In%am(lpath(l)+1)) * &
-              (rc(lpath(l),lpath_m(l),:) + rc(lpath(l),lpath_p(l),:))
+! q0 from the accumulated gradient (see above)
+    if ( nleg .eq. 1 ) gpath = 0.0_r08
+    do iAt=0,dym_In%nAt-1
+      qj0( (/ iAt,                &
+              iAt +   dym_In%nAt, &
+              iAt + 2*dym_In%nAt    /) ) = &
+            dsqrt(mu/dym_In%am(iAt+1)) * gpath(iAt,:)
     end do
 
 ! TEST CODE: Project out the
@@ -1184,7 +1196,7 @@ END IF
 
 ! Deallocate the arrays
     deallocate(sig,beta,cotarg,cth)
-    deallocate(lpath_m, lpath_p, rc, w_pole, wil, qj0)
+    deallocate(lpath_m, lpath_p, rc, w_pole, wil, qj0, gpath)
 
   end subroutine Calc_DW
 
