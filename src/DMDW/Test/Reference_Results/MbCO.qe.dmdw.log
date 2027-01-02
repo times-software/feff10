@@ -5,304 +5,271 @@ Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0    -69.95991894      0.01101184
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -66.83988212      0.01550937
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -66.83988212      0.01550937
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -61.93061560      0.01847516
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -56.48519273      0.02342951
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -63.91574772      0.01423684
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -63.91574772      0.01423684
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -56.48519273      0.02342951
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -61.93061560      0.01847516
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -97.07928100      0.01175428
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -97.07928100      0.01175428
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -92.54875197      0.01331736
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -92.54875197      0.01331736
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -81.36984053      0.02557694
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -81.36984053      0.02557694
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -80.79398687      0.02553228
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -79.46679512      0.02786242
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -80.40211835      0.02866234
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -80.40211835      0.02866234
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -79.46679512      0.02786242
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0    -80.79398687      0.02553228
- Warning: The number of poles found is not equal
-          to the number of iterations
-nPoles =     3
-Warning: Found imaginary frequency with small weight.
-       Will ignore this pole for all properties.
-       Results should be carefully checked.
-       Please check guide for details.
-       Pole, Frq, Wgt:     0   -131.83000925      0.02132495
+       Pole, Frq, Wgt:     0    -85.48345413      0.03607854
 Error: Found imaginary frequency with large weight.
        Will ignore this pole for all properties.
        Results are likely wrong.
        Please check guide for possible solutions.
-       Pole, Frq, Wgt:     1    -82.74301035      0.26465904
- Warning: The number of poles found is not equal
-          to the number of iterations
-nPoles =     3
+       Pole, Frq, Wgt:     1    -14.01751581      0.78558767
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0   -131.83000925      0.02132495
-Error: Found imaginary frequency with large weight.
-       Will ignore this pole for all properties.
-       Results are likely wrong.
-       Please check guide for possible solutions.
-       Pole, Frq, Wgt:     1    -82.74301035      0.26465904
+       Pole, Frq, Wgt:     0    -79.25224884      0.03892490
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0   -127.10662960      0.02072746
+       Pole, Frq, Wgt:     0    -76.72647831      0.02990350
 Error: Found imaginary frequency with large weight.
        Will ignore this pole for all properties.
        Results are likely wrong.
        Please check guide for possible solutions.
-       Pole, Frq, Wgt:     1    -80.02657276      0.24743957
+       Pole, Frq, Wgt:     1     -7.05106377      0.80257486
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0   -127.10662960      0.02072746
-Error: Found imaginary frequency with large weight.
-       Will ignore this pole for all properties.
-       Results are likely wrong.
-       Please check guide for possible solutions.
-       Pole, Frq, Wgt:     1    -80.02657276      0.24743957
+       Pole, Frq, Wgt:     0    -79.25225162      0.03892490
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0   -110.84494903      0.02938782
-Error: Found imaginary frequency with large weight.
-       Will ignore this pole for all properties.
-       Results are likely wrong.
-       Please check guide for possible solutions.
-       Pole, Frq, Wgt:     1    -70.47661764      0.21688540
+       Pole, Frq, Wgt:     0    -96.04104915      0.04684125
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0   -110.84494903      0.02938782
-Error: Found imaginary frequency with large weight.
-       Will ignore this pole for all properties.
-       Results are likely wrong.
-       Please check guide for possible solutions.
-       Pole, Frq, Wgt:     1    -70.47661764      0.21688540
+       Pole, Frq, Wgt:     0    -96.04104915      0.04684125
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0   -114.70080626      0.02604976
-Error: Found imaginary frequency with large weight.
-       Will ignore this pole for all properties.
-       Results are likely wrong.
-       Please check guide for possible solutions.
-       Pole, Frq, Wgt:     1    -73.08627244      0.22913427
+       Pole, Frq, Wgt:     0    -93.55595831      0.04495936
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0   -111.72644691      0.02836304
-Error: Found imaginary frequency with large weight.
-       Will ignore this pole for all properties.
-       Results are likely wrong.
-       Please check guide for possible solutions.
-       Pole, Frq, Wgt:     1    -70.87631398      0.22059486
+       Pole, Frq, Wgt:     0    -93.65208605      0.04107790
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0   -113.05459017      0.02920222
-Error: Found imaginary frequency with large weight.
-       Will ignore this pole for all properties.
-       Results are likely wrong.
-       Please check guide for possible solutions.
-       Pole, Frq, Wgt:     1    -72.37482174      0.22073678
+       Pole, Frq, Wgt:     0    -96.28742057      0.03360911
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0   -113.05459017      0.02920222
-Error: Found imaginary frequency with large weight.
-       Will ignore this pole for all properties.
-       Results are likely wrong.
-       Please check guide for possible solutions.
-       Pole, Frq, Wgt:     1    -72.37482174      0.22073678
+       Pole, Frq, Wgt:     0    -96.28742057      0.03360911
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0   -111.72644691      0.02836304
-Error: Found imaginary frequency with large weight.
-       Will ignore this pole for all properties.
-       Results are likely wrong.
-       Please check guide for possible solutions.
-       Pole, Frq, Wgt:     1    -70.87631398      0.22059486
+       Pole, Frq, Wgt:     0    -93.65208605      0.04107790
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0   -114.70080626      0.02604976
+       Pole, Frq, Wgt:     0    -93.55595831      0.04495936
 Error: Found imaginary frequency with large weight.
        Will ignore this pole for all properties.
        Results are likely wrong.
        Please check guide for possible solutions.
-       Pole, Frq, Wgt:     1    -73.08627244      0.22913427
+       Pole, Frq, Wgt:     0    -96.20050525      0.07585070
 Error: Found imaginary frequency with large weight.
        Will ignore this pole for all properties.
        Results are likely wrong.
        Please check guide for possible solutions.
-       Pole, Frq, Wgt:     0    -16.80348499      0.34805338
+       Pole, Frq, Wgt:     0    -96.20050525      0.07585070
 Error: Found imaginary frequency with large weight.
        Will ignore this pole for all properties.
        Results are likely wrong.
        Please check guide for possible solutions.
-       Pole, Frq, Wgt:     0    -55.04939675      0.06964172
- Warning: The number of poles found is not equal
-          to the number of iterations
-nPoles =     3
+       Pole, Frq, Wgt:     0    -96.13225805      0.06810369
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -96.13225805      0.06810369
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -97.44357347      0.08290080
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -97.44357347      0.08290080
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -94.90775557      0.08768445
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -94.91225166      0.08651780
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -97.55102674      0.08007661
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -97.55102674      0.08007661
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -94.91225166      0.08651780
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -94.90775557      0.08768445
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -96.44793058      0.10385350
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -96.44793058      0.10385350
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -96.32075771      0.09193445
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -96.32075771      0.09193445
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -96.37302898      0.06794698
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     1    -13.31161172      0.25684849
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -96.37302898      0.06794698
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     1    -13.31161172      0.25684849
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -95.15868625      0.07599608
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     1    -12.52163815      0.25730460
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -95.46120376      0.07117154
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -96.81585396      0.07360013
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -96.81585396      0.07360013
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -95.46120376      0.07117154
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -95.15868625      0.07599608
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     1    -12.52163815      0.25730460
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -77.58224553      0.06490949
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -65.47846454      0.09032308
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0    -68.11372630      0.03104328
- Warning: The number of poles found is not equal
-          to the number of iterations
-nPoles =     3
+       Pole, Frq, Wgt:     0    -86.52686493      0.04502784
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     1    -17.32576633      0.72308200
+Error: Found imaginary frequency with large weight.
+       Will ignore this pole for all properties.
+       Results are likely wrong.
+       Please check guide for possible solutions.
+       Pole, Frq, Wgt:     0    -67.22532372      0.06869019
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0    -75.71077876      0.02531265
+       Pole, Frq, Wgt:     0    -78.90817967      0.03634249
 Error: Found imaginary frequency with large weight.
        Will ignore this pole for all properties.
        Results are likely wrong.
        Please check guide for possible solutions.
-       Pole, Frq, Wgt:     0    -34.16347064      0.23446978
+       Pole, Frq, Wgt:     0    -65.13346138      0.10539504
 Error: Found imaginary frequency with large weight.
        Will ignore this pole for all properties.
        Results are likely wrong.
        Please check guide for possible solutions.
-       Pole, Frq, Wgt:     0    -34.33943756      0.05014354
+       Pole, Frq, Wgt:     0    -49.56671763      0.24558997
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0   -122.33005576      0.03125729
-Error: Found imaginary frequency with large weight.
-       Will ignore this pole for all properties.
-       Results are likely wrong.
-       Please check guide for possible solutions.
-       Pole, Frq, Wgt:     1    -69.58158295      0.30924109
-Error: Found imaginary frequency with large weight.
-       Will ignore this pole for all properties.
-       Results are likely wrong.
-       Please check guide for possible solutions.
-       Pole, Frq, Wgt:     0    -78.05294168      0.05977854
- Warning: The number of poles found is not equal
-          to the number of iterations
-nPoles =     3
-Error: Found imaginary frequency with large weight.
-       Will ignore this pole for all properties.
-       Results are likely wrong.
-       Please check guide for possible solutions.
-       Pole, Frq, Wgt:     0    -84.11161791      0.05361415
- Warning: The number of poles found is not equal
-          to the number of iterations
-nPoles =     3
+       Pole, Frq, Wgt:     0    -86.37546212      0.03675422
 Warning: Found imaginary frequency with small weight.
        Will ignore this pole for all properties.
        Results should be carefully checked.
        Please check guide for details.
-       Pole, Frq, Wgt:     0    -94.10450126      0.03821527
+       Pole, Frq, Wgt:     0    -75.80508224      0.01176600
+Warning: Found imaginary frequency with small weight.
+       Will ignore this pole for all properties.
+       Results should be carefully checked.
+       Please check guide for details.
+       Pole, Frq, Wgt:     0    -56.58856202      0.02865362
 Error: Found imaginary frequency with large weight.
        Will ignore this pole for all properties.
        Results are likely wrong.
        Please check guide for possible solutions.
-       Pole, Frq, Wgt:     1    -21.12768182      0.25051667
+       Pole, Frq, Wgt:     0    -41.47587654      0.07298890
 Done with module: Debye-Waller factors (DMDW).
 

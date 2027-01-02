@@ -6,7 +6,7 @@
  Path Indices:    1   2
  PDOS Poles:
      Freq. (THz)    Weight
-        8.931       0.542355735
+        8.931       0.542355734
        36.815       0.002790151
        60.008       0.454854115
 
@@ -28,7 +28,7 @@
  Path Indices:    1   3
  PDOS Poles:
      Freq. (THz)    Weight
-        8.931       0.542355735
+        8.931       0.542355734
        36.815       0.002790151
        60.008       0.454854115
 
@@ -50,7 +50,7 @@
  Path Indices:    1   4
  PDOS Poles:
      Freq. (THz)    Weight
-        8.931       0.542355735
+        8.931       0.542355734
        36.815       0.002790151
        60.008       0.454854115
 
@@ -72,7 +72,7 @@
  Path Indices:    1   5
  PDOS Poles:
      Freq. (THz)    Weight
-        8.931       0.542355735
+        8.931       0.542355734
        36.815       0.002790151
        60.008       0.454854115
 
@@ -94,7 +94,7 @@
  Path Indices:    1   6
  PDOS Poles:
      Freq. (THz)    Weight
-        8.931       0.542355735
+        8.931       0.542355734
        36.815       0.002790151
        60.008       0.454854115
 
@@ -116,7 +116,7 @@
  Path Indices:    1   7
  PDOS Poles:
      Freq. (THz)    Weight
-        8.931       0.542355735
+        8.931       0.542355734
        36.815       0.002790151
        60.008       0.454854115
 
@@ -138,8 +138,8 @@
  Path Indices:    1   8
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -149,10 +149,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  3.2370   5.6121
@@ -160,8 +160,8 @@
  Path Indices:    1   9
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -171,10 +171,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  3.2370   5.6121
@@ -182,8 +182,8 @@
  Path Indices:    1  10
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -193,10 +193,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  3.2370   5.6121
@@ -204,8 +204,8 @@
  Path Indices:    1  11
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -215,10 +215,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  3.2370   5.6121
@@ -226,7 +226,7 @@
  Path Indices:    1  12
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
+        8.863       0.639639847
        33.300       0.003517907
        60.010       0.356842246
 
@@ -237,10 +237,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  3.2370   5.6121
@@ -248,8 +248,8 @@
  Path Indices:    1  13
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -259,10 +259,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  3.2370   5.6121
@@ -272,8 +272,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         7.628       0.447188062
-       59.914       0.361518456
-       60.640       0.191293464
+       59.914       0.361518391
+       60.640       0.191293547
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -285,7 +285,7 @@
  -1       0.06781      14.74683       707.71      85.5376
   0       1.00000     ---------     --------
   1      36.67124      36.67124      1759.88     528.9458
-  2    2027.17763      45.02419      2160.75     797.3551
+  2    2027.17770      45.02419      2160.75     797.3552
 
  Path Red. Mass (AMU):    6.000000
  Path Length (Ang), s^2 (1e-3 Ang^2):  6.0846   9.8470
@@ -293,9 +293,9 @@
  Path Indices:    1   2   4
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -315,9 +315,9 @@
  Path Indices:    1   2   5
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -337,9 +337,9 @@
  Path Indices:    1   2   6
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -359,9 +359,9 @@
  Path Indices:    1   2   7
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -381,8 +381,8 @@
  Path Indices:    1   2   8
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -392,10 +392,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  3.2370   5.6121
@@ -403,9 +403,9 @@
  Path Indices:    1   2   9
  PDOS Poles:
      Freq. (THz)    Weight
-        7.629       0.495916243
-       58.699       0.000927050
-       59.826       0.503156773
+        7.629       0.495916242
+       58.699       0.000927121
+       59.826       0.503156637
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -416,8 +416,8 @@
  -2       0.00866      10.74460       515.64      48.9068
  -1       0.07343      13.61800       653.54      78.5625
   0       1.00000     ---------     --------
-  1      33.93948      33.93948      1628.79     487.9767
-  2    1832.92678      42.81269      2054.62     776.4863
+  1      33.93948      33.93948      1628.79     487.9766
+  2    1832.92655      42.81269      2054.62     776.4862
 
  Path Red. Mass (AMU):    6.462193
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.2934   9.9999
@@ -425,8 +425,8 @@
  Path Indices:    1   2  10
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034984
-       14.603       0.062460503
+        7.687       0.547034971
+       14.603       0.062460529
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -439,7 +439,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -447,30 +447,8 @@
  Path Indices:    1   2  11
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034985
-       14.603       0.062460501
-       59.872       0.390504501
-
- PDOS Einstein freq (single pole), associated temp and eff. force constant: 
- Freq (THz)   Temp (K)   Eff. FC (N/m)
-  38.019      1824.58     683.2235
-
- pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
-  n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00966      10.17440       488.28      48.9297
- -1       0.08197      12.20025       585.50      70.3546
-  0       1.00000     ---------     --------
-  1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
-
- Path Red. Mass (AMU):    7.210181
- Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
---------------------------------------------------------------
- Path Indices:    1   2  12
- PDOS Poles:
-     Freq. (THz)    Weight
-        7.687       0.547034984
-       14.603       0.062460503
+        7.687       0.547034972
+       14.603       0.062460527
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -483,17 +461,17 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
 --------------------------------------------------------------
- Path Indices:    1   2  13
+ Path Indices:    1   2  12
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034986
-       14.603       0.062460501
-       59.872       0.390504501
+        7.687       0.547034971
+       14.603       0.062460529
+       59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -505,7 +483,29 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
+
+ Path Red. Mass (AMU):    7.210181
+ Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
+--------------------------------------------------------------
+ Path Indices:    1   2  13
+ PDOS Poles:
+     Freq. (THz)    Weight
+        7.687       0.547034973
+       14.603       0.062460527
+       59.872       0.390504500
+
+ PDOS Einstein freq (single pole), associated temp and eff. force constant: 
+ Freq (THz)   Temp (K)   Eff. FC (N/m)
+  38.019      1824.58     683.2235
+
+ pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
+  n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
+ -2       0.00966      10.17440       488.28      48.9297
+ -1       0.08197      12.20025       585.50      70.3546
+  0       1.00000     ---------     --------
+  1      28.49733      28.49733      1367.61     383.8514
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -514,8 +514,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         7.628       0.447188062
-       59.914       0.361518456
-       60.640       0.191293464
+       59.914       0.361518391
+       60.640       0.191293547
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -527,7 +527,7 @@
  -1       0.06781      14.74683       707.71      85.5376
   0       1.00000     ---------     --------
   1      36.67124      36.67124      1759.88     528.9458
-  2    2027.17763      45.02419      2160.75     797.3551
+  2    2027.17770      45.02419      2160.75     797.3552
 
  Path Red. Mass (AMU):    6.000000
  Path Length (Ang), s^2 (1e-3 Ang^2):  6.0846   9.8470
@@ -535,9 +535,9 @@
  Path Indices:    1   3   4
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -557,9 +557,9 @@
  Path Indices:    1   3   5
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -579,9 +579,9 @@
  Path Indices:    1   3   6
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -593,7 +593,7 @@
  -1       0.06878      14.54002       697.79      91.6628
   0       1.00000     ---------     --------
   1      31.77041      31.77041      1524.69     437.6318
-  2    1652.52315      40.65124      1950.89     716.4909
+  2    1652.52314      40.65124      1950.89     716.4909
 
  Path Red. Mass (AMU):    6.613850
  Path Length (Ang), s^2 (1e-3 Ang^2):  4.8965   8.1482
@@ -601,9 +601,9 @@
  Path Indices:    1   3   7
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -623,9 +623,9 @@
  Path Indices:    1   3   8
  PDOS Poles:
      Freq. (THz)    Weight
-        7.629       0.495916243
-       58.699       0.000927051
-       59.826       0.503156772
+        7.629       0.495916242
+       58.699       0.000927122
+       59.826       0.503156636
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -636,8 +636,8 @@
  -2       0.00866      10.74460       515.64      48.9068
  -1       0.07343      13.61800       653.54      78.5625
   0       1.00000     ---------     --------
-  1      33.93948      33.93948      1628.79     487.9767
-  2    1832.92678      42.81269      2054.62     776.4863
+  1      33.93948      33.93948      1628.79     487.9766
+  2    1832.92655      42.81269      2054.62     776.4862
 
  Path Red. Mass (AMU):    6.462193
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.2934   9.9999
@@ -645,8 +645,8 @@
  Path Indices:    1   3   9
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -656,10 +656,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  3.2370   5.6121
@@ -667,9 +667,9 @@
  Path Indices:    1   3  10
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034985
-       14.603       0.062460502
-       59.872       0.390504501
+        7.687       0.547034972
+       14.603       0.062460527
+       59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -681,7 +681,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -689,8 +689,8 @@
  Path Indices:    1   3  11
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034984
-       14.603       0.062460503
+        7.687       0.547034971
+       14.603       0.062460529
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -703,7 +703,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -711,8 +711,8 @@
  Path Indices:    1   3  12
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034985
-       14.603       0.062460502
+        7.687       0.547034972
+       14.603       0.062460528
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -725,7 +725,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -733,8 +733,8 @@
  Path Indices:    1   3  13
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034984
-       14.603       0.062460502
+        7.687       0.547034972
+       14.603       0.062460528
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -747,7 +747,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -755,9 +755,9 @@
  Path Indices:    1   4   2
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -777,9 +777,9 @@
  Path Indices:    1   4   3
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -800,8 +800,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         7.628       0.447188062
-       59.914       0.361518460
-       60.640       0.191293461
+       59.914       0.361518394
+       60.640       0.191293544
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -813,7 +813,7 @@
  -1       0.06781      14.74683       707.71      85.5376
   0       1.00000     ---------     --------
   1      36.67124      36.67124      1759.88     528.9458
-  2    2027.17763      45.02419      2160.75     797.3551
+  2    2027.17770      45.02419      2160.75     797.3552
 
  Path Red. Mass (AMU):    6.000000
  Path Length (Ang), s^2 (1e-3 Ang^2):  6.0846   9.8470
@@ -821,7 +821,7 @@
  Path Indices:    1   4   6
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
        60.140       0.443036523
 
@@ -835,7 +835,7 @@
  -1       0.06878      14.54002       697.79      91.6628
   0       1.00000     ---------     --------
   1      31.77041      31.77041      1524.69     437.6318
-  2    1652.52315      40.65124      1950.89     716.4909
+  2    1652.52314      40.65124      1950.89     716.4909
 
  Path Red. Mass (AMU):    6.613850
  Path Length (Ang), s^2 (1e-3 Ang^2):  4.8965   8.1482
@@ -843,9 +843,9 @@
  Path Indices:    1   4   7
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -865,30 +865,8 @@
  Path Indices:    1   4   8
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034985
-       14.603       0.062460502
-       59.872       0.390504501
-
- PDOS Einstein freq (single pole), associated temp and eff. force constant: 
- Freq (THz)   Temp (K)   Eff. FC (N/m)
-  38.019      1824.58     683.2235
-
- pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
-  n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00966      10.17440       488.28      48.9297
- -1       0.08197      12.20025       585.50      70.3546
-  0       1.00000     ---------     --------
-  1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
-
- Path Red. Mass (AMU):    7.210181
- Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
---------------------------------------------------------------
- Path Indices:    1   4   9
- PDOS Poles:
-     Freq. (THz)    Weight
-        7.687       0.547034984
-       14.603       0.062460503
+        7.687       0.547034972
+       14.603       0.062460527
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -901,7 +879,29 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
+
+ Path Red. Mass (AMU):    7.210181
+ Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
+--------------------------------------------------------------
+ Path Indices:    1   4   9
+ PDOS Poles:
+     Freq. (THz)    Weight
+        7.687       0.547034971
+       14.603       0.062460528
+       59.872       0.390504500
+
+ PDOS Einstein freq (single pole), associated temp and eff. force constant: 
+ Freq (THz)   Temp (K)   Eff. FC (N/m)
+  38.019      1824.58     683.2235
+
+ pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
+  n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
+ -2       0.00966      10.17440       488.28      48.9297
+ -1       0.08197      12.20025       585.50      70.3546
+  0       1.00000     ---------     --------
+  1      28.49733      28.49733      1367.61     383.8514
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -909,8 +909,8 @@
  Path Indices:    1   4  10
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -920,10 +920,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  3.2370   5.6121
@@ -931,9 +931,9 @@
  Path Indices:    1   4  11
  PDOS Poles:
      Freq. (THz)    Weight
-        7.629       0.495916243
-       58.699       0.000927052
-       59.826       0.503156771
+        7.629       0.495916242
+       58.699       0.000927123
+       59.826       0.503156634
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -944,8 +944,8 @@
  -2       0.00866      10.74460       515.64      48.9068
  -1       0.07343      13.61800       653.54      78.5625
   0       1.00000     ---------     --------
-  1      33.93948      33.93948      1628.79     487.9767
-  2    1832.92678      42.81269      2054.62     776.4863
+  1      33.93948      33.93948      1628.79     487.9766
+  2    1832.92655      42.81269      2054.62     776.4862
 
  Path Red. Mass (AMU):    6.462193
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.2934   9.9999
@@ -953,8 +953,8 @@
  Path Indices:    1   4  12
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034979
-       14.603       0.062460508
+        7.687       0.547034966
+       14.603       0.062460534
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -967,7 +967,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -975,9 +975,9 @@
  Path Indices:    1   4  13
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034980
-       14.603       0.062460506
-       59.872       0.390504501
+        7.687       0.547034967
+       14.603       0.062460532
+       59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -989,7 +989,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -997,9 +997,9 @@
  Path Indices:    1   5   2
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1019,9 +1019,9 @@
  Path Indices:    1   5   3
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1042,8 +1042,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         7.628       0.447188062
-       59.914       0.361518460
-       60.640       0.191293461
+       59.914       0.361518394
+       60.640       0.191293544
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1055,7 +1055,7 @@
  -1       0.06781      14.74683       707.71      85.5376
   0       1.00000     ---------     --------
   1      36.67124      36.67124      1759.88     528.9458
-  2    2027.17763      45.02419      2160.75     797.3551
+  2    2027.17770      45.02419      2160.75     797.3552
 
  Path Red. Mass (AMU):    6.000000
  Path Length (Ang), s^2 (1e-3 Ang^2):  6.0846   9.8470
@@ -1063,7 +1063,7 @@
  Path Indices:    1   5   6
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
        60.140       0.443036523
 
@@ -1077,7 +1077,7 @@
  -1       0.06878      14.54002       697.79      91.6628
   0       1.00000     ---------     --------
   1      31.77041      31.77041      1524.69     437.6318
-  2    1652.52315      40.65124      1950.89     716.4909
+  2    1652.52314      40.65124      1950.89     716.4909
 
  Path Red. Mass (AMU):    6.613850
  Path Length (Ang), s^2 (1e-3 Ang^2):  4.8965   8.1482
@@ -1085,7 +1085,7 @@
  Path Indices:    1   5   7
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
        60.140       0.443036523
 
@@ -1099,7 +1099,7 @@
  -1       0.06878      14.54002       697.79      91.6628
   0       1.00000     ---------     --------
   1      31.77041      31.77041      1524.69     437.6318
-  2    1652.52315      40.65124      1950.89     716.4909
+  2    1652.52314      40.65124      1950.89     716.4909
 
  Path Red. Mass (AMU):    6.613850
  Path Length (Ang), s^2 (1e-3 Ang^2):  4.8965   8.1482
@@ -1107,8 +1107,8 @@
  Path Indices:    1   5   8
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034984
-       14.603       0.062460503
+        7.687       0.547034971
+       14.603       0.062460529
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -1121,7 +1121,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -1129,9 +1129,9 @@
  Path Indices:    1   5   9
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034985
-       14.603       0.062460501
-       59.872       0.390504501
+        7.687       0.547034973
+       14.603       0.062460527
+       59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1143,7 +1143,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -1151,9 +1151,9 @@
  Path Indices:    1   5  10
  PDOS Poles:
      Freq. (THz)    Weight
-        7.629       0.495916243
-       58.699       0.000927053
-       59.826       0.503156769
+        7.629       0.495916242
+       58.699       0.000927125
+       59.826       0.503156633
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1164,8 +1164,8 @@
  -2       0.00866      10.74460       515.64      48.9068
  -1       0.07343      13.61800       653.54      78.5625
   0       1.00000     ---------     --------
-  1      33.93948      33.93948      1628.79     487.9767
-  2    1832.92677      42.81269      2054.62     776.4863
+  1      33.93948      33.93948      1628.79     487.9766
+  2    1832.92655      42.81269      2054.62     776.4862
 
  Path Red. Mass (AMU):    6.462193
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.2934   9.9999
@@ -1173,8 +1173,8 @@
  Path Indices:    1   5  11
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -1184,10 +1184,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  3.2370   5.6121
@@ -1195,8 +1195,8 @@
  Path Indices:    1   5  12
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034978
-       14.603       0.062460508
+        7.687       0.547034966
+       14.603       0.062460534
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -1209,7 +1209,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -1217,8 +1217,8 @@
  Path Indices:    1   5  13
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034978
-       14.603       0.062460509
+        7.687       0.547034965
+       14.603       0.062460534
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -1231,7 +1231,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -1239,9 +1239,9 @@
  Path Indices:    1   6   2
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1261,9 +1261,9 @@
  Path Indices:    1   6   3
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1275,7 +1275,7 @@
  -1       0.06878      14.54002       697.79      91.6628
   0       1.00000     ---------     --------
   1      31.77041      31.77041      1524.69     437.6318
-  2    1652.52315      40.65124      1950.89     716.4909
+  2    1652.52314      40.65124      1950.89     716.4909
 
  Path Red. Mass (AMU):    6.613850
  Path Length (Ang), s^2 (1e-3 Ang^2):  4.8965   8.1482
@@ -1283,7 +1283,7 @@
  Path Indices:    1   6   4
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
        60.140       0.443036523
 
@@ -1297,7 +1297,7 @@
  -1       0.06878      14.54002       697.79      91.6628
   0       1.00000     ---------     --------
   1      31.77041      31.77041      1524.69     437.6318
-  2    1652.52315      40.65124      1950.89     716.4909
+  2    1652.52314      40.65124      1950.89     716.4909
 
  Path Red. Mass (AMU):    6.613850
  Path Length (Ang), s^2 (1e-3 Ang^2):  4.8965   8.1482
@@ -1305,7 +1305,7 @@
  Path Indices:    1   6   5
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
        60.140       0.443036523
 
@@ -1319,7 +1319,7 @@
  -1       0.06878      14.54002       697.79      91.6628
   0       1.00000     ---------     --------
   1      31.77041      31.77041      1524.69     437.6318
-  2    1652.52315      40.65124      1950.89     716.4909
+  2    1652.52314      40.65124      1950.89     716.4909
 
  Path Red. Mass (AMU):    6.613850
  Path Length (Ang), s^2 (1e-3 Ang^2):  4.8965   8.1482
@@ -1328,8 +1328,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         7.628       0.447188062
-       59.914       0.361518460
-       60.640       0.191293461
+       59.914       0.361518394
+       60.640       0.191293544
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1341,7 +1341,7 @@
  -1       0.06781      14.74683       707.71      85.5376
   0       1.00000     ---------     --------
   1      36.67124      36.67124      1759.88     528.9458
-  2    2027.17763      45.02419      2160.75     797.3551
+  2    2027.17770      45.02419      2160.75     797.3552
 
  Path Red. Mass (AMU):    6.000000
  Path Length (Ang), s^2 (1e-3 Ang^2):  6.0846   9.8470
@@ -1349,9 +1349,9 @@
  Path Indices:    1   6   8
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034985
-       14.603       0.062460502
-       59.872       0.390504501
+        7.687       0.547034972
+       14.603       0.062460527
+       59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1363,7 +1363,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -1371,8 +1371,8 @@
  Path Indices:    1   6   9
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034984
-       14.603       0.062460503
+        7.687       0.547034971
+       14.603       0.062460529
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -1385,7 +1385,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -1393,8 +1393,8 @@
  Path Indices:    1   6  10
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034980
-       14.603       0.062460507
+        7.687       0.547034967
+       14.603       0.062460533
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -1407,7 +1407,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -1415,9 +1415,9 @@
  Path Indices:    1   6  11
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034980
-       14.603       0.062460506
-       59.872       0.390504501
+        7.687       0.547034968
+       14.603       0.062460532
+       59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1429,7 +1429,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -1437,7 +1437,7 @@
  Path Indices:    1   6  12
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
+        8.863       0.639639847
        33.300       0.003517907
        60.010       0.356842246
 
@@ -1448,10 +1448,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  3.2370   5.6121
@@ -1459,9 +1459,9 @@
  Path Indices:    1   6  13
  PDOS Poles:
      Freq. (THz)    Weight
-        7.629       0.495916243
-       58.699       0.000927054
-       59.826       0.503156769
+        7.629       0.495916242
+       58.699       0.000927125
+       59.826       0.503156633
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1472,8 +1472,8 @@
  -2       0.00866      10.74460       515.64      48.9068
  -1       0.07343      13.61800       653.54      78.5625
   0       1.00000     ---------     --------
-  1      33.93948      33.93948      1628.79     487.9767
-  2    1832.92677      42.81269      2054.62     776.4863
+  1      33.93948      33.93948      1628.79     487.9766
+  2    1832.92655      42.81269      2054.62     776.4862
 
  Path Red. Mass (AMU):    6.462193
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.2934   9.9999
@@ -1481,9 +1481,9 @@
  Path Indices:    1   7   2
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1503,9 +1503,9 @@
  Path Indices:    1   7   3
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1525,9 +1525,9 @@
  Path Indices:    1   7   4
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
-       60.140       0.443036523
+       60.140       0.443036522
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1547,7 +1547,7 @@
  Path Indices:    1   7   5
  PDOS Poles:
      Freq. (THz)    Weight
-        9.030       0.553823185
+        9.030       0.553823184
        39.840       0.003140294
        60.140       0.443036523
 
@@ -1561,7 +1561,7 @@
  -1       0.06878      14.54002       697.79      91.6628
   0       1.00000     ---------     --------
   1      31.77041      31.77041      1524.69     437.6318
-  2    1652.52315      40.65124      1950.89     716.4909
+  2    1652.52314      40.65124      1950.89     716.4909
 
  Path Red. Mass (AMU):    6.613850
  Path Length (Ang), s^2 (1e-3 Ang^2):  4.8965   8.1482
@@ -1570,8 +1570,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         7.628       0.447188062
-       59.914       0.361518460
-       60.640       0.191293461
+       59.914       0.361518394
+       60.640       0.191293544
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1583,7 +1583,7 @@
  -1       0.06781      14.74683       707.71      85.5376
   0       1.00000     ---------     --------
   1      36.67124      36.67124      1759.88     528.9458
-  2    2027.17763      45.02419      2160.75     797.3551
+  2    2027.17770      45.02419      2160.75     797.3552
 
  Path Red. Mass (AMU):    6.000000
  Path Length (Ang), s^2 (1e-3 Ang^2):  6.0846   9.8470
@@ -1591,8 +1591,8 @@
  Path Indices:    1   7   8
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034983
-       14.603       0.062460504
+        7.687       0.547034970
+       14.603       0.062460529
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -1605,7 +1605,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -1613,8 +1613,8 @@
  Path Indices:    1   7   9
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034983
-       14.603       0.062460503
+        7.687       0.547034971
+       14.603       0.062460529
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -1627,7 +1627,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -1635,8 +1635,8 @@
  Path Indices:    1   7  10
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034980
-       14.603       0.062460507
+        7.687       0.547034967
+       14.603       0.062460533
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -1649,7 +1649,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -1657,9 +1657,9 @@
  Path Indices:    1   7  11
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034980
-       14.603       0.062460507
-       59.872       0.390504501
+        7.687       0.547034967
+       14.603       0.062460533
+       59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1671,7 +1671,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.8481   9.9318
@@ -1679,9 +1679,9 @@
  Path Indices:    1   7  12
  PDOS Poles:
      Freq. (THz)    Weight
-        7.629       0.495916243
-       58.699       0.000927052
-       59.826       0.503156771
+        7.629       0.495916242
+       58.699       0.000927123
+       59.826       0.503156635
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1692,8 +1692,8 @@
  -2       0.00866      10.74460       515.64      48.9068
  -1       0.07343      13.61800       653.54      78.5625
   0       1.00000     ---------     --------
-  1      33.93948      33.93948      1628.79     487.9767
-  2    1832.92678      42.81269      2054.62     776.4863
+  1      33.93948      33.93948      1628.79     487.9766
+  2    1832.92655      42.81269      2054.62     776.4862
 
  Path Red. Mass (AMU):    6.462193
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.2934   9.9999
@@ -1701,8 +1701,8 @@
  Path Indices:    1   7  13
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -1712,10 +1712,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  3.2370   5.6121
@@ -1723,8 +1723,8 @@
  Path Indices:    1   8   2
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -1734,10 +1734,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  4.4458   5.6121
@@ -1745,9 +1745,9 @@
  Path Indices:    1   8   3
  PDOS Poles:
      Freq. (THz)    Weight
-        7.629       0.495916243
-       58.699       0.000927051
-       59.826       0.503156772
+        7.629       0.495916242
+       58.699       0.000927122
+       59.826       0.503156636
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1758,8 +1758,8 @@
  -2       0.00866      10.74460       515.64      48.9068
  -1       0.07343      13.61800       653.54      78.5625
   0       1.00000     ---------     --------
-  1      33.93948      33.93948      1628.79     487.9767
-  2    1832.92678      42.81269      2054.62     776.4863
+  1      33.93948      33.93948      1628.79     487.9766
+  2    1832.92655      42.81269      2054.62     776.4862
 
  Path Red. Mass (AMU):    6.462193
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.5022   9.9999
@@ -1767,9 +1767,9 @@
  Path Indices:    1   8   4
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034985
-       14.603       0.062460502
-       59.872       0.390504501
+        7.687       0.547034972
+       14.603       0.062460527
+       59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1781,7 +1781,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -1789,8 +1789,8 @@
  Path Indices:    1   8   5
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034984
-       14.603       0.062460503
+        7.687       0.547034971
+       14.603       0.062460529
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -1803,7 +1803,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -1811,30 +1811,8 @@
  Path Indices:    1   8   6
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034985
-       14.603       0.062460502
-       59.872       0.390504501
-
- PDOS Einstein freq (single pole), associated temp and eff. force constant: 
- Freq (THz)   Temp (K)   Eff. FC (N/m)
-  38.019      1824.58     683.2235
-
- pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
-  n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00966      10.17440       488.28      48.9297
- -1       0.08197      12.20025       585.50      70.3546
-  0       1.00000     ---------     --------
-  1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
-
- Path Red. Mass (AMU):    7.210181
- Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
---------------------------------------------------------------
- Path Indices:    1   8   7
- PDOS Poles:
-     Freq. (THz)    Weight
-        7.687       0.547034983
-       14.603       0.062460504
+        7.687       0.547034972
+       14.603       0.062460527
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -1847,7 +1825,29 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
+
+ Path Red. Mass (AMU):    7.210181
+ Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
+--------------------------------------------------------------
+ Path Indices:    1   8   7
+ PDOS Poles:
+     Freq. (THz)    Weight
+        7.687       0.547034970
+       14.603       0.062460529
+       59.872       0.390504500
+
+ PDOS Einstein freq (single pole), associated temp and eff. force constant: 
+ Freq (THz)   Temp (K)   Eff. FC (N/m)
+  38.019      1824.58     683.2235
+
+ pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
+  n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
+ -2       0.00966      10.17440       488.28      48.9297
+ -1       0.08197      12.20025       585.50      70.3546
+  0       1.00000     ---------     --------
+  1      28.49733      28.49733      1367.61     383.8514
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -1856,8 +1856,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         7.629       0.552810613
-       59.909       0.287327787
-       60.633       0.159861596
+       59.909       0.287327728
+       60.633       0.159861659
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1869,7 +1869,7 @@
  -1       0.07989      12.51644       600.67      71.9058
   0       1.00000     ---------     --------
   1      31.12380      31.12380      1493.66     444.6182
-  2    1651.13110      40.63411      1950.07     757.8508
+  2    1651.13112      40.63411      1950.07     757.8508
 
  Path Red. Mass (AMU):    7.001537
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.7110  10.1465
@@ -1877,9 +1877,9 @@
  Path Indices:    1   8  10
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281136
-       35.306       0.003999034
-       60.141       0.355719831
+        7.715       0.640281135
+       35.306       0.003999035
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1899,9 +1899,9 @@
  Path Indices:    1   8  11
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281136
-       35.306       0.003999034
-       60.141       0.355719831
+        7.715       0.640281135
+       35.306       0.003999035
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1921,9 +1921,9 @@
  Path Indices:    1   8  12
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281137
+        7.715       0.640281135
        35.306       0.003999034
-       60.141       0.355719831
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1943,9 +1943,9 @@
  Path Indices:    1   8  13
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281136
+        7.715       0.640281135
        35.306       0.003999034
-       60.141       0.355719831
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1965,9 +1965,9 @@
  Path Indices:    1   9   2
  PDOS Poles:
      Freq. (THz)    Weight
-        7.629       0.495916243
-       58.699       0.000927050
-       59.826       0.503156773
+        7.629       0.495916242
+       58.699       0.000927121
+       59.826       0.503156637
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -1978,8 +1978,8 @@
  -2       0.00866      10.74460       515.64      48.9068
  -1       0.07343      13.61800       653.54      78.5625
   0       1.00000     ---------     --------
-  1      33.93948      33.93948      1628.79     487.9767
-  2    1832.92678      42.81269      2054.62     776.4863
+  1      33.93948      33.93948      1628.79     487.9766
+  2    1832.92655      42.81269      2054.62     776.4862
 
  Path Red. Mass (AMU):    6.462193
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.5022   9.9999
@@ -1987,8 +1987,8 @@
  Path Indices:    1   9   3
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -1998,10 +1998,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  4.4458   5.6121
@@ -2009,8 +2009,8 @@
  Path Indices:    1   9   4
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034984
-       14.603       0.062460503
+        7.687       0.547034971
+       14.603       0.062460528
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -2023,7 +2023,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2031,9 +2031,9 @@
  Path Indices:    1   9   5
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034985
-       14.603       0.062460501
-       59.872       0.390504501
+        7.687       0.547034973
+       14.603       0.062460527
+       59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2045,7 +2045,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2053,8 +2053,8 @@
  Path Indices:    1   9   6
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034984
-       14.603       0.062460503
+        7.687       0.547034971
+       14.603       0.062460529
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -2067,7 +2067,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2075,8 +2075,8 @@
  Path Indices:    1   9   7
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034983
-       14.603       0.062460503
+        7.687       0.547034971
+       14.603       0.062460529
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -2089,7 +2089,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2098,8 +2098,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         7.629       0.552810613
-       59.909       0.287327787
-       60.633       0.159861596
+       59.909       0.287327728
+       60.633       0.159861659
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2111,7 +2111,7 @@
  -1       0.07989      12.51644       600.67      71.9058
   0       1.00000     ---------     --------
   1      31.12380      31.12380      1493.66     444.6182
-  2    1651.13110      40.63411      1950.07     757.8508
+  2    1651.13112      40.63411      1950.07     757.8508
 
  Path Red. Mass (AMU):    7.001537
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.7110  10.1465
@@ -2119,9 +2119,9 @@
  Path Indices:    1   9  10
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281136
-       35.306       0.003999034
-       60.141       0.355719831
+        7.715       0.640281135
+       35.306       0.003999035
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2141,9 +2141,9 @@
  Path Indices:    1   9  11
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281136
+        7.715       0.640281135
        35.306       0.003999034
-       60.141       0.355719831
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2163,9 +2163,9 @@
  Path Indices:    1   9  12
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281137
+        7.715       0.640281135
        35.306       0.003999034
-       60.141       0.355719831
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2185,9 +2185,9 @@
  Path Indices:    1   9  13
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281137
+        7.715       0.640281135
        35.306       0.003999034
-       60.141       0.355719831
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2207,8 +2207,8 @@
  Path Indices:    1  10   2
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034984
-       14.603       0.062460503
+        7.687       0.547034971
+       14.603       0.062460529
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -2221,7 +2221,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2229,9 +2229,9 @@
  Path Indices:    1  10   3
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034985
-       14.603       0.062460502
-       59.872       0.390504501
+        7.687       0.547034972
+       14.603       0.062460527
+       59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2243,7 +2243,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2251,8 +2251,8 @@
  Path Indices:    1  10   4
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -2262,10 +2262,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  4.4458   5.6121
@@ -2273,9 +2273,9 @@
  Path Indices:    1  10   5
  PDOS Poles:
      Freq. (THz)    Weight
-        7.629       0.495916243
-       58.699       0.000927053
-       59.826       0.503156769
+        7.629       0.495916242
+       58.699       0.000927125
+       59.826       0.503156633
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2286,8 +2286,8 @@
  -2       0.00866      10.74460       515.64      48.9068
  -1       0.07343      13.61800       653.54      78.5625
   0       1.00000     ---------     --------
-  1      33.93948      33.93948      1628.79     487.9767
-  2    1832.92677      42.81269      2054.62     776.4863
+  1      33.93948      33.93948      1628.79     487.9766
+  2    1832.92655      42.81269      2054.62     776.4862
 
  Path Red. Mass (AMU):    6.462193
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.5022   9.9999
@@ -2295,8 +2295,8 @@
  Path Indices:    1  10   6
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034980
-       14.603       0.062460507
+        7.687       0.547034967
+       14.603       0.062460533
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -2309,7 +2309,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2317,8 +2317,8 @@
  Path Indices:    1  10   7
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034980
-       14.603       0.062460507
+        7.687       0.547034967
+       14.603       0.062460533
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -2331,7 +2331,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2339,9 +2339,9 @@
  Path Indices:    1  10   8
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281136
-       35.306       0.003999034
-       60.141       0.355719831
+        7.715       0.640281135
+       35.306       0.003999035
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2361,9 +2361,9 @@
  Path Indices:    1  10   9
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281136
-       35.306       0.003999034
-       60.141       0.355719831
+        7.715       0.640281135
+       35.306       0.003999035
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2384,8 +2384,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         7.629       0.552810613
-       59.909       0.287327794
-       60.633       0.159861589
+       59.909       0.287327735
+       60.633       0.159861653
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2397,7 +2397,7 @@
  -1       0.07989      12.51644       600.67      71.9058
   0       1.00000     ---------     --------
   1      31.12380      31.12380      1493.66     444.6182
-  2    1651.13110      40.63411      1950.07     757.8508
+  2    1651.13112      40.63411      1950.07     757.8508
 
  Path Red. Mass (AMU):    7.001537
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.7110  10.1465
@@ -2405,9 +2405,9 @@
  Path Indices:    1  10  12
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281136
+        7.715       0.640281135
        35.306       0.003999034
-       60.141       0.355719831
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2427,9 +2427,9 @@
  Path Indices:    1  10  13
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281136
+        7.715       0.640281135
        35.306       0.003999034
-       60.141       0.355719831
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2449,30 +2449,8 @@
  Path Indices:    1  11   2
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034985
-       14.603       0.062460501
-       59.872       0.390504501
-
- PDOS Einstein freq (single pole), associated temp and eff. force constant: 
- Freq (THz)   Temp (K)   Eff. FC (N/m)
-  38.019      1824.58     683.2235
-
- pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
-  n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00966      10.17440       488.28      48.9297
- -1       0.08197      12.20025       585.50      70.3546
-  0       1.00000     ---------     --------
-  1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
-
- Path Red. Mass (AMU):    7.210181
- Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
---------------------------------------------------------------
- Path Indices:    1  11   3
- PDOS Poles:
-     Freq. (THz)    Weight
-        7.687       0.547034984
-       14.603       0.062460503
+        7.687       0.547034972
+       14.603       0.062460527
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -2485,7 +2463,29 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
+
+ Path Red. Mass (AMU):    7.210181
+ Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
+--------------------------------------------------------------
+ Path Indices:    1  11   3
+ PDOS Poles:
+     Freq. (THz)    Weight
+        7.687       0.547034971
+       14.603       0.062460529
+       59.872       0.390504500
+
+ PDOS Einstein freq (single pole), associated temp and eff. force constant: 
+ Freq (THz)   Temp (K)   Eff. FC (N/m)
+  38.019      1824.58     683.2235
+
+ pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
+  n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
+ -2       0.00966      10.17440       488.28      48.9297
+ -1       0.08197      12.20025       585.50      70.3546
+  0       1.00000     ---------     --------
+  1      28.49733      28.49733      1367.61     383.8514
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2493,9 +2493,9 @@
  Path Indices:    1  11   4
  PDOS Poles:
      Freq. (THz)    Weight
-        7.629       0.495916243
-       58.699       0.000927052
-       59.826       0.503156771
+        7.629       0.495916242
+       58.699       0.000927123
+       59.826       0.503156634
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2506,8 +2506,8 @@
  -2       0.00866      10.74460       515.64      48.9068
  -1       0.07343      13.61800       653.54      78.5625
   0       1.00000     ---------     --------
-  1      33.93948      33.93948      1628.79     487.9767
-  2    1832.92678      42.81269      2054.62     776.4863
+  1      33.93948      33.93948      1628.79     487.9766
+  2    1832.92655      42.81269      2054.62     776.4862
 
  Path Red. Mass (AMU):    6.462193
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.5022   9.9999
@@ -2515,8 +2515,8 @@
  Path Indices:    1  11   5
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -2526,10 +2526,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  4.4458   5.6121
@@ -2537,9 +2537,9 @@
  Path Indices:    1  11   6
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034980
-       14.603       0.062460506
-       59.872       0.390504501
+        7.687       0.547034968
+       14.603       0.062460532
+       59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2551,7 +2551,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2559,9 +2559,9 @@
  Path Indices:    1  11   7
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034980
-       14.603       0.062460507
-       59.872       0.390504501
+        7.687       0.547034967
+       14.603       0.062460533
+       59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2573,7 +2573,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2581,9 +2581,9 @@
  Path Indices:    1  11   8
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281136
-       35.306       0.003999034
-       60.141       0.355719831
+        7.715       0.640281135
+       35.306       0.003999035
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2603,9 +2603,9 @@
  Path Indices:    1  11   9
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281136
+        7.715       0.640281135
        35.306       0.003999034
-       60.141       0.355719831
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2626,8 +2626,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         7.629       0.552810613
-       59.909       0.287327794
-       60.633       0.159861589
+       59.909       0.287327735
+       60.633       0.159861653
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2639,7 +2639,7 @@
  -1       0.07989      12.51644       600.67      71.9058
   0       1.00000     ---------     --------
   1      31.12380      31.12380      1493.66     444.6182
-  2    1651.13110      40.63411      1950.07     757.8508
+  2    1651.13112      40.63411      1950.07     757.8508
 
  Path Red. Mass (AMU):    7.001537
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.7110  10.1465
@@ -2647,7 +2647,7 @@
  Path Indices:    1  11  12
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281137
+        7.715       0.640281135
        35.306       0.003999034
        60.141       0.355719830
 
@@ -2669,7 +2669,7 @@
  Path Indices:    1  11  13
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281137
+        7.715       0.640281135
        35.306       0.003999034
        60.141       0.355719830
 
@@ -2691,8 +2691,8 @@
  Path Indices:    1  12   2
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034984
-       14.603       0.062460503
+        7.687       0.547034971
+       14.603       0.062460529
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -2705,7 +2705,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2713,8 +2713,8 @@
  Path Indices:    1  12   3
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034985
-       14.603       0.062460502
+        7.687       0.547034972
+       14.603       0.062460528
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -2727,7 +2727,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2735,8 +2735,8 @@
  Path Indices:    1  12   4
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034979
-       14.603       0.062460508
+        7.687       0.547034966
+       14.603       0.062460534
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -2749,7 +2749,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2757,8 +2757,8 @@
  Path Indices:    1  12   5
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034978
-       14.603       0.062460508
+        7.687       0.547034966
+       14.603       0.062460534
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -2771,7 +2771,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2779,7 +2779,7 @@
  Path Indices:    1  12   6
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
+        8.863       0.639639847
        33.300       0.003517907
        60.010       0.356842246
 
@@ -2790,10 +2790,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  4.4458   5.6121
@@ -2801,9 +2801,9 @@
  Path Indices:    1  12   7
  PDOS Poles:
      Freq. (THz)    Weight
-        7.629       0.495916243
-       58.699       0.000927052
-       59.826       0.503156771
+        7.629       0.495916242
+       58.699       0.000927123
+       59.826       0.503156635
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2814,8 +2814,8 @@
  -2       0.00866      10.74460       515.64      48.9068
  -1       0.07343      13.61800       653.54      78.5625
   0       1.00000     ---------     --------
-  1      33.93948      33.93948      1628.79     487.9767
-  2    1832.92678      42.81269      2054.62     776.4863
+  1      33.93948      33.93948      1628.79     487.9766
+  2    1832.92655      42.81269      2054.62     776.4862
 
  Path Red. Mass (AMU):    6.462193
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.5022   9.9999
@@ -2823,9 +2823,9 @@
  Path Indices:    1  12   8
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281137
+        7.715       0.640281135
        35.306       0.003999034
-       60.141       0.355719831
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2845,9 +2845,9 @@
  Path Indices:    1  12   9
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281137
+        7.715       0.640281135
        35.306       0.003999034
-       60.141       0.355719831
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2867,9 +2867,9 @@
  Path Indices:    1  12  10
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281136
+        7.715       0.640281135
        35.306       0.003999034
-       60.141       0.355719831
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2889,7 +2889,7 @@
  Path Indices:    1  12  11
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281137
+        7.715       0.640281135
        35.306       0.003999034
        60.141       0.355719830
 
@@ -2912,8 +2912,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         7.629       0.552810613
-       59.909       0.287327794
-       60.633       0.159861589
+       59.909       0.287327735
+       60.633       0.159861653
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2925,7 +2925,7 @@
  -1       0.07989      12.51644       600.67      71.9058
   0       1.00000     ---------     --------
   1      31.12380      31.12380      1493.66     444.6182
-  2    1651.13110      40.63411      1950.07     757.8508
+  2    1651.13112      40.63411      1950.07     757.8508
 
  Path Red. Mass (AMU):    7.001537
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.7110  10.1465
@@ -2933,9 +2933,9 @@
  Path Indices:    1  13   2
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034986
-       14.603       0.062460501
-       59.872       0.390504501
+        7.687       0.547034973
+       14.603       0.062460527
+       59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -2947,7 +2947,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2955,8 +2955,8 @@
  Path Indices:    1  13   3
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034984
-       14.603       0.062460502
+        7.687       0.547034972
+       14.603       0.062460528
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -2969,7 +2969,7 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -2977,30 +2977,8 @@
  Path Indices:    1  13   4
  PDOS Poles:
      Freq. (THz)    Weight
-        7.687       0.547034980
-       14.603       0.062460506
-       59.872       0.390504501
-
- PDOS Einstein freq (single pole), associated temp and eff. force constant: 
- Freq (THz)   Temp (K)   Eff. FC (N/m)
-  38.019      1824.58     683.2235
-
- pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
-  n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00966      10.17440       488.28      48.9297
- -1       0.08197      12.20025       585.50      70.3546
-  0       1.00000     ---------     --------
-  1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
-
- Path Red. Mass (AMU):    7.210181
- Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
---------------------------------------------------------------
- Path Indices:    1  13   5
- PDOS Poles:
-     Freq. (THz)    Weight
-        7.687       0.547034978
-       14.603       0.062460509
+        7.687       0.547034967
+       14.603       0.062460532
        59.872       0.390504500
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3013,7 +2991,29 @@
  -1       0.08197      12.20025       585.50      70.3546
   0       1.00000     ---------     --------
   1      28.49733      28.49733      1367.61     383.8514
-  2    1445.46589      38.01928      1824.58     683.2234
+  2    1445.46590      38.01928      1824.58     683.2234
+
+ Path Red. Mass (AMU):    7.210181
+ Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
+--------------------------------------------------------------
+ Path Indices:    1  13   5
+ PDOS Poles:
+     Freq. (THz)    Weight
+        7.687       0.547034965
+       14.603       0.062460534
+       59.872       0.390504500
+
+ PDOS Einstein freq (single pole), associated temp and eff. force constant: 
+ Freq (THz)   Temp (K)   Eff. FC (N/m)
+  38.019      1824.58     683.2235
+
+ pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
+  n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
+ -2       0.00966      10.17440       488.28      48.9297
+ -1       0.08197      12.20025       585.50      70.3546
+  0       1.00000     ---------     --------
+  1      28.49733      28.49733      1367.61     383.8514
+  2    1445.46590      38.01928      1824.58     683.2234
 
  Path Red. Mass (AMU):    7.210181
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.0569   9.9318
@@ -3021,9 +3021,9 @@
  Path Indices:    1  13   6
  PDOS Poles:
      Freq. (THz)    Weight
-        7.629       0.495916243
-       58.699       0.000927054
-       59.826       0.503156769
+        7.629       0.495916242
+       58.699       0.000927125
+       59.826       0.503156633
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -3034,8 +3034,8 @@
  -2       0.00866      10.74460       515.64      48.9068
  -1       0.07343      13.61800       653.54      78.5625
   0       1.00000     ---------     --------
-  1      33.93948      33.93948      1628.79     487.9767
-  2    1832.92677      42.81269      2054.62     776.4863
+  1      33.93948      33.93948      1628.79     487.9766
+  2    1832.92655      42.81269      2054.62     776.4862
 
  Path Red. Mass (AMU):    6.462193
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.5022   9.9999
@@ -3043,8 +3043,8 @@
  Path Indices:    1  13   7
  PDOS Poles:
      Freq. (THz)    Weight
-        8.863       0.639639850
-       33.300       0.003517907
+        8.863       0.639639847
+       33.300       0.003517908
        60.010       0.356842246
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3054,10 +3054,10 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00824      11.01302       528.52      89.0460
- -1       0.07822      12.78427       613.53     119.9923
+ -1       0.07822      12.78426       613.53     119.9923
   0       1.00000     ---------     --------
   1      27.20029      27.20029      1305.37     543.1868
-  2    1339.19204      36.59497      1756.22     983.2068
+  2    1339.19203      36.59497      1756.22     983.2068
 
  Path Red. Mass (AMU):   11.199362
  Path Length (Ang), s^2 (1e-3 Ang^2):  4.4458   5.6121
@@ -3065,9 +3065,9 @@
  Path Indices:    1  13   8
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281136
+        7.715       0.640281135
        35.306       0.003999034
-       60.141       0.355719831
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -3087,9 +3087,9 @@
  Path Indices:    1  13   9
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281137
+        7.715       0.640281135
        35.306       0.003999034
-       60.141       0.355719831
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -3109,9 +3109,9 @@
  Path Indices:    1  13  10
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281136
+        7.715       0.640281135
        35.306       0.003999034
-       60.141       0.355719831
+       60.141       0.355719830
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -3131,7 +3131,7 @@
  Path Indices:    1  13  11
  PDOS Poles:
      Freq. (THz)    Weight
-        7.715       0.640281137
+        7.715       0.640281135
        35.306       0.003999034
        60.141       0.355719830
 
@@ -3154,8 +3154,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         7.629       0.552810613
-       59.909       0.287327794
-       60.633       0.159861589
+       59.909       0.287327735
+       60.633       0.159861653
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -3167,7 +3167,7 @@
  -1       0.07989      12.51644       600.67      71.9058
   0       1.00000     ---------     --------
   1      31.12380      31.12380      1493.66     444.6182
-  2    1651.13110      40.63411      1950.07     757.8508
+  2    1651.13112      40.63411      1950.07     757.8508
 
  Path Red. Mass (AMU):    7.001537
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.7110  10.1465
@@ -3198,7 +3198,7 @@
  Path Indices:    1   3   2   4
  PDOS Poles:
      Freq. (THz)    Weight
-        8.866       0.515692634
+        8.866       0.515692632
        39.647       0.003408024
        60.294       0.480899344
 
@@ -3208,7 +3208,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00669      12.22157       586.52      41.7505
+ -2       0.00669      12.22156       586.52      41.7505
  -1       0.06623      15.09957       724.64      63.7291
   0       1.00000     ---------     --------
   1      33.70282      33.70282      1617.43     317.4977
@@ -3220,7 +3220,7 @@
  Path Indices:    1   3   2   5
  PDOS Poles:
      Freq. (THz)    Weight
-        8.866       0.515692633
+        8.866       0.515692632
        39.647       0.003408024
        60.294       0.480899344
 
@@ -3230,7 +3230,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00669      12.22157       586.52      41.7505
+ -2       0.00669      12.22156       586.52      41.7505
  -1       0.06623      15.09957       724.64      63.7291
   0       1.00000     ---------     --------
   1      33.70282      33.70282      1617.43     317.4977
@@ -3242,7 +3242,7 @@
  Path Indices:    1   3   2   6
  PDOS Poles:
      Freq. (THz)    Weight
-        8.866       0.515692634
+        8.866       0.515692632
        39.647       0.003408024
        60.294       0.480899344
 
@@ -3252,7 +3252,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00669      12.22157       586.52      41.7505
+ -2       0.00669      12.22156       586.52      41.7505
  -1       0.06623      15.09957       724.64      63.7291
   0       1.00000     ---------     --------
   1      33.70282      33.70282      1617.43     317.4977
@@ -3264,7 +3264,7 @@
  Path Indices:    1   3   2   7
  PDOS Poles:
      Freq. (THz)    Weight
-        8.866       0.515692633
+        8.866       0.515692632
        39.647       0.003408024
        60.294       0.480899344
 
@@ -3274,7 +3274,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00669      12.22157       586.52      41.7505
+ -2       0.00669      12.22156       586.52      41.7505
  -1       0.06623      15.09957       724.64      63.7291
   0       1.00000     ---------     --------
   1      33.70282      33.70282      1617.43     317.4977
@@ -3286,9 +3286,9 @@
  Path Indices:    1   3   2   8
  PDOS Poles:
      Freq. (THz)    Weight
-        7.629       0.495916243
-       58.699       0.000927051
-       59.826       0.503156772
+        7.629       0.495916242
+       58.699       0.000927122
+       59.826       0.503156636
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -3299,8 +3299,8 @@
  -2       0.00866      10.74460       515.64      48.9068
  -1       0.07343      13.61800       653.54      78.5625
   0       1.00000     ---------     --------
-  1      33.93948      33.93948      1628.79     487.9767
-  2    1832.92678      42.81269      2054.62     776.4863
+  1      33.93948      33.93948      1628.79     487.9766
+  2    1832.92655      42.81269      2054.62     776.4862
 
  Path Red. Mass (AMU):    6.462193
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.2934   9.9999
@@ -3308,9 +3308,9 @@
  Path Indices:    1   3   2   9
  PDOS Poles:
      Freq. (THz)    Weight
-        7.985       0.814156112
+        7.985       0.814156111
        37.228       0.001243306
-       60.066       0.184600583
+       60.066       0.184600584
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -3330,9 +3330,9 @@
  Path Indices:    1   3   2  10
  PDOS Poles:
      Freq. (THz)    Weight
-        8.064       0.547425445
+        8.064       0.547425443
        35.702       0.001364238
-       59.969       0.451210320
+       59.969       0.451210319
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -3344,7 +3344,7 @@
  -1       0.07545      13.25436       636.09      51.8707
   0       1.00000     ---------     --------
   1      31.52173      31.52173      1512.76     293.3761
-  2    1660.00666      40.74318      1955.30     490.1337
+  2    1660.00665      40.74318      1955.30     490.1337
 
  Path Red. Mass (AMU):    4.503975
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.9045  14.2521
@@ -3352,7 +3352,7 @@
  Path Indices:    1   3   2  11
  PDOS Poles:
      Freq. (THz)    Weight
-        8.064       0.547425445
+        8.064       0.547425442
        35.702       0.001364238
        59.969       0.451210320
 
@@ -3366,7 +3366,7 @@
  -1       0.07545      13.25436       636.09      51.8707
   0       1.00000     ---------     --------
   1      31.52173      31.52173      1512.76     293.3761
-  2    1660.00666      40.74318      1955.30     490.1337
+  2    1660.00665      40.74318      1955.30     490.1337
 
  Path Red. Mass (AMU):    4.503975
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.9045  14.2521
@@ -3374,9 +3374,9 @@
  Path Indices:    1   3   2  12
  PDOS Poles:
      Freq. (THz)    Weight
-        8.064       0.547425445
+        8.064       0.547425442
        35.702       0.001364238
-       59.969       0.451210320
+       59.969       0.451210319
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -3388,7 +3388,7 @@
  -1       0.07545      13.25436       636.09      51.8707
   0       1.00000     ---------     --------
   1      31.52173      31.52173      1512.76     293.3761
-  2    1660.00666      40.74318      1955.30     490.1337
+  2    1660.00665      40.74318      1955.30     490.1337
 
  Path Red. Mass (AMU):    4.503975
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.9045  14.2521
@@ -3396,7 +3396,7 @@
  Path Indices:    1   3   2  13
  PDOS Poles:
      Freq. (THz)    Weight
-        8.064       0.547425445
+        8.064       0.547425442
        35.702       0.001364238
        59.969       0.451210320
 
@@ -3410,7 +3410,7 @@
  -1       0.07545      13.25436       636.09      51.8707
   0       1.00000     ---------     --------
   1      31.52173      31.52173      1512.76     293.3761
-  2    1660.00666      40.74318      1955.30     490.1337
+  2    1660.00665      40.74318      1955.30     490.1337
 
  Path Red. Mass (AMU):    4.503975
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.9045  14.2521
@@ -3418,7 +3418,7 @@
  Path Indices:    1   4   2   3
  PDOS Poles:
      Freq. (THz)    Weight
-        8.866       0.515692634
+        8.866       0.515692632
        39.647       0.003408024
        60.294       0.480899344
 
@@ -3428,7 +3428,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00669      12.22157       586.52      41.7505
+ -2       0.00669      12.22156       586.52      41.7505
  -1       0.06623      15.09957       724.64      63.7291
   0       1.00000     ---------     --------
   1      33.70282      33.70282      1617.43     317.4977
@@ -3440,8 +3440,8 @@
  Path Indices:    1   4   2   4
  PDOS Poles:
      Freq. (THz)    Weight
-        9.578       0.586322707
-       32.600       0.006304297
+        9.578       0.586322704
+       32.600       0.006304298
        60.100       0.407372998
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3464,7 +3464,7 @@
      Freq. (THz)    Weight
         8.737       0.508072078
        39.991       0.003308787
-       60.296       0.488619136
+       60.296       0.488619135
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -3484,7 +3484,7 @@
  Path Indices:    1   4   2   6
  PDOS Poles:
      Freq. (THz)    Weight
-        9.464       0.573913853
+        9.464       0.573913852
        35.519       0.005482816
        60.262       0.420603332
 
@@ -3506,8 +3506,8 @@
  Path Indices:    1   4   2   7
  PDOS Poles:
      Freq. (THz)    Weight
-        9.464       0.573913854
-       35.519       0.005482815
+        9.464       0.573913852
+       35.519       0.005482816
        60.262       0.420603332
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3520,7 +3520,7 @@
  -1       0.06778      14.75463       708.09      66.7829
   0       1.00000     ---------     --------
   1      30.97260      30.97260      1486.40     294.2821
-  2    1585.73419      39.82128      1911.06     486.4509
+  2    1585.73418      39.82128      1911.06     486.4509
 
  Path Red. Mass (AMU):    4.679504
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.7648  11.0150
@@ -3528,8 +3528,8 @@
  Path Indices:    1   4   2   8
  PDOS Poles:
      Freq. (THz)    Weight
-        8.230       0.473575612
-       15.580       0.051645812
+        8.230       0.473575562
+       15.580       0.051645869
        59.873       0.474778569
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3538,7 +3538,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00734      11.67521       560.30      54.5920
+ -2       0.00734      11.67521       560.30      54.5919
  -1       0.06878      14.53830       697.71      84.6499
   0       1.00000     ---------     --------
   1      33.12895      33.12895      1589.89     439.5564
@@ -3550,7 +3550,7 @@
  Path Indices:    1   4   2   9
  PDOS Poles:
      Freq. (THz)    Weight
-        8.679       0.547581939
+        8.679       0.547581931
        25.960       0.007588238
        59.887       0.444829830
 
@@ -3563,7 +3563,7 @@
  -2       0.00741      11.62064       557.68      39.7670
  -1       0.07081      14.12140       677.70      58.7244
   0       1.00000     ---------     --------
-  1      31.58888      31.58888      1515.98     293.8535
+  1      31.58887      31.58887      1515.98     293.8535
   2    1641.72176      40.51817      1944.50     483.4618
 
  Path Red. Mass (AMU):    4.492146
@@ -3572,8 +3572,8 @@
  Path Indices:    1   4   2  10
  PDOS Poles:
      Freq. (THz)    Weight
-        8.294       0.879576952
-       18.170       0.044933061
+        8.294       0.879576922
+       18.170       0.044933105
        60.040       0.075489973
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3582,11 +3582,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.01294       8.78936       421.81      21.3462
+ -2       0.01294       8.78935       421.81      21.3462
  -1       0.10978       9.10873       437.14      22.9256
   0       1.00000     ---------     --------
   1      12.64375      12.64375       606.78      44.1731
-  2     347.46365      18.64038       894.57      96.0097
+  2     347.46366      18.64038       894.57      96.0097
 
  Path Red. Mass (AMU):    4.214993
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.7164  22.3830
@@ -3594,9 +3594,9 @@
  Path Indices:    1   4   2  11
  PDOS Poles:
      Freq. (THz)    Weight
-        7.834       0.535701799
-       31.959       0.001872500
-       59.873       0.462425704
+        7.834       0.535701796
+       31.959       0.001872501
+       59.873       0.462425703
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -3608,7 +3608,7 @@
  -1       0.07616      13.12985       630.11      66.6992
   0       1.00000     ---------     --------
   1      31.94335      31.94335      1532.99     394.7863
-  2    1692.47414      41.13969      1974.33     654.8218
+  2    1692.47413      41.13969      1974.33     654.8218
 
  Path Red. Mass (AMU):    5.901906
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.7164  11.2032
@@ -3616,8 +3616,8 @@
  Path Indices:    1   4   2  12
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988564
-       22.056       0.014644843
+        8.617       0.599988557
+       22.056       0.014644856
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3638,8 +3638,8 @@
  Path Indices:    1   4   2  13
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988568
-       22.056       0.014644840
+        8.617       0.599988561
+       22.056       0.014644852
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3660,7 +3660,7 @@
  Path Indices:    1   5   2   3
  PDOS Poles:
      Freq. (THz)    Weight
-        8.866       0.515692633
+        8.866       0.515692632
        39.647       0.003408024
        60.294       0.480899344
 
@@ -3670,7 +3670,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00669      12.22157       586.52      41.7505
+ -2       0.00669      12.22156       586.52      41.7505
  -1       0.06623      15.09957       724.64      63.7291
   0       1.00000     ---------     --------
   1      33.70282      33.70282      1617.43     317.4977
@@ -3684,7 +3684,7 @@
      Freq. (THz)    Weight
         8.737       0.508072078
        39.991       0.003308787
-       60.296       0.488619136
+       60.296       0.488619135
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -3704,8 +3704,8 @@
  Path Indices:    1   5   2   5
  PDOS Poles:
      Freq. (THz)    Weight
-        9.578       0.586322707
-       32.600       0.006304297
+        9.578       0.586322704
+       32.600       0.006304298
        60.100       0.407372998
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3726,8 +3726,8 @@
  Path Indices:    1   5   2   6
  PDOS Poles:
      Freq. (THz)    Weight
-        9.464       0.573913854
-       35.519       0.005482815
+        9.464       0.573913852
+       35.519       0.005482816
        60.262       0.420603332
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3748,7 +3748,7 @@
  Path Indices:    1   5   2   7
  PDOS Poles:
      Freq. (THz)    Weight
-        9.464       0.573913853
+        9.464       0.573913851
        35.519       0.005482816
        60.262       0.420603332
 
@@ -3770,8 +3770,8 @@
  Path Indices:    1   5   2   8
  PDOS Poles:
      Freq. (THz)    Weight
-        8.230       0.473575609
-       15.580       0.051645815
+        8.230       0.473575559
+       15.580       0.051645872
        59.873       0.474778568
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3780,7 +3780,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00734      11.67521       560.30      54.5920
+ -2       0.00734      11.67521       560.30      54.5919
  -1       0.06878      14.53830       697.71      84.6499
   0       1.00000     ---------     --------
   1      33.12895      33.12895      1589.89     439.5564
@@ -3792,7 +3792,7 @@
  Path Indices:    1   5   2   9
  PDOS Poles:
      Freq. (THz)    Weight
-        8.679       0.547581939
+        8.679       0.547581932
        25.960       0.007588238
        59.887       0.444829830
 
@@ -3805,7 +3805,7 @@
  -2       0.00741      11.62064       557.68      39.7670
  -1       0.07081      14.12140       677.70      58.7244
   0       1.00000     ---------     --------
-  1      31.58888      31.58888      1515.98     293.8535
+  1      31.58887      31.58887      1515.98     293.8535
   2    1641.72176      40.51817      1944.50     483.4618
 
  Path Red. Mass (AMU):    4.492146
@@ -3814,8 +3814,8 @@
  Path Indices:    1   5   2  10
  PDOS Poles:
      Freq. (THz)    Weight
-        7.834       0.535701799
-       31.959       0.001872500
+        7.834       0.535701796
+       31.959       0.001872501
        59.873       0.462425704
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3828,7 +3828,7 @@
  -1       0.07616      13.12985       630.11      66.6992
   0       1.00000     ---------     --------
   1      31.94335      31.94335      1532.99     394.7863
-  2    1692.47414      41.13969      1974.33     654.8218
+  2    1692.47413      41.13969      1974.33     654.8218
 
  Path Red. Mass (AMU):    5.901906
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.7164  11.2032
@@ -3836,8 +3836,8 @@
  Path Indices:    1   5   2  11
  PDOS Poles:
      Freq. (THz)    Weight
-        8.294       0.879576952
-       18.170       0.044933060
+        8.294       0.879576922
+       18.170       0.044933105
        60.040       0.075489973
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3846,11 +3846,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.01294       8.78936       421.81      21.3462
+ -2       0.01294       8.78935       421.81      21.3462
  -1       0.10978       9.10873       437.14      22.9256
   0       1.00000     ---------     --------
   1      12.64375      12.64375       606.78      44.1731
-  2     347.46365      18.64038       894.57      96.0097
+  2     347.46366      18.64038       894.57      96.0097
 
  Path Red. Mass (AMU):    4.214993
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.7164  22.3830
@@ -3858,8 +3858,8 @@
  Path Indices:    1   5   2  12
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988569
-       22.056       0.014644838
+        8.617       0.599988562
+       22.056       0.014644851
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3880,8 +3880,8 @@
  Path Indices:    1   5   2  13
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988566
-       22.056       0.014644841
+        8.617       0.599988559
+       22.056       0.014644854
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3902,7 +3902,7 @@
  Path Indices:    1   6   2   3
  PDOS Poles:
      Freq. (THz)    Weight
-        8.866       0.515692634
+        8.866       0.515692632
        39.647       0.003408024
        60.294       0.480899344
 
@@ -3912,7 +3912,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00669      12.22157       586.52      41.7505
+ -2       0.00669      12.22156       586.52      41.7505
  -1       0.06623      15.09957       724.64      63.7291
   0       1.00000     ---------     --------
   1      33.70282      33.70282      1617.43     317.4977
@@ -3924,7 +3924,7 @@
  Path Indices:    1   6   2   4
  PDOS Poles:
      Freq. (THz)    Weight
-        9.464       0.573913853
+        9.464       0.573913852
        35.519       0.005482816
        60.262       0.420603332
 
@@ -3946,8 +3946,8 @@
  Path Indices:    1   6   2   5
  PDOS Poles:
      Freq. (THz)    Weight
-        9.464       0.573913854
-       35.519       0.005482815
+        9.464       0.573913852
+       35.519       0.005482816
        60.262       0.420603332
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3968,8 +3968,8 @@
  Path Indices:    1   6   2   6
  PDOS Poles:
      Freq. (THz)    Weight
-        9.578       0.586322707
-       32.600       0.006304297
+        9.578       0.586322704
+       32.600       0.006304298
        60.100       0.407372998
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -3979,7 +3979,7 @@
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
  -2       0.00651      12.39448       594.82      26.1086
- -1       0.06818      14.66608       703.84      36.5556
+ -1       0.06818      14.66607       703.84      36.5556
   0       1.00000     ---------     --------
   1      30.30480      30.30480      1454.35     156.0807
   2    1531.94237      39.14004      1878.36     260.3567
@@ -3992,7 +3992,7 @@
      Freq. (THz)    Weight
         8.737       0.508072078
        39.991       0.003308787
-       60.296       0.488619136
+       60.296       0.488619135
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4012,8 +4012,8 @@
  Path Indices:    1   6   2   8
  PDOS Poles:
      Freq. (THz)    Weight
-        8.230       0.473575611
-       15.580       0.051645812
+        8.230       0.473575562
+       15.580       0.051645870
        59.873       0.474778569
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4022,7 +4022,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00734      11.67521       560.30      54.5920
+ -2       0.00734      11.67521       560.30      54.5919
  -1       0.06878      14.53830       697.71      84.6499
   0       1.00000     ---------     --------
   1      33.12895      33.12895      1589.89     439.5564
@@ -4034,7 +4034,7 @@
  Path Indices:    1   6   2   9
  PDOS Poles:
      Freq. (THz)    Weight
-        8.679       0.547581940
+        8.679       0.547581932
        25.960       0.007588238
        59.887       0.444829830
 
@@ -4047,7 +4047,7 @@
  -2       0.00741      11.62064       557.68      39.7670
  -1       0.07081      14.12140       677.70      58.7244
   0       1.00000     ---------     --------
-  1      31.58888      31.58888      1515.98     293.8535
+  1      31.58887      31.58887      1515.98     293.8535
   2    1641.72176      40.51817      1944.50     483.4618
 
  Path Red. Mass (AMU):    4.492146
@@ -4056,8 +4056,8 @@
  Path Indices:    1   6   2  10
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988565
-       22.056       0.014644842
+        8.617       0.599988558
+       22.056       0.014644855
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4078,8 +4078,8 @@
  Path Indices:    1   6   2  11
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988568
-       22.056       0.014644839
+        8.617       0.599988561
+       22.056       0.014644852
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4100,8 +4100,8 @@
  Path Indices:    1   6   2  12
  PDOS Poles:
      Freq. (THz)    Weight
-        8.294       0.879576953
-       18.170       0.044933059
+        8.294       0.879576923
+       18.170       0.044933104
        60.040       0.075489973
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4110,11 +4110,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.01294       8.78936       421.81      21.3462
+ -2       0.01294       8.78935       421.81      21.3462
  -1       0.10978       9.10873       437.14      22.9256
   0       1.00000     ---------     --------
   1      12.64375      12.64375       606.78      44.1731
-  2     347.46365      18.64038       894.57      96.0097
+  2     347.46366      18.64038       894.57      96.0097
 
  Path Red. Mass (AMU):    4.214993
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.7164  22.3830
@@ -4122,9 +4122,9 @@
  Path Indices:    1   6   2  13
  PDOS Poles:
      Freq. (THz)    Weight
-        7.834       0.535701799
-       31.959       0.001872500
-       59.873       0.462425704
+        7.834       0.535701796
+       31.959       0.001872501
+       59.873       0.462425703
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4136,7 +4136,7 @@
  -1       0.07616      13.12985       630.11      66.6992
   0       1.00000     ---------     --------
   1      31.94335      31.94335      1532.99     394.7863
-  2    1692.47414      41.13969      1974.33     654.8218
+  2    1692.47413      41.13969      1974.33     654.8218
 
  Path Red. Mass (AMU):    5.901906
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.7164  11.2032
@@ -4144,7 +4144,7 @@
  Path Indices:    1   7   2   3
  PDOS Poles:
      Freq. (THz)    Weight
-        8.866       0.515692633
+        8.866       0.515692632
        39.647       0.003408024
        60.294       0.480899344
 
@@ -4154,7 +4154,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00669      12.22157       586.52      41.7505
+ -2       0.00669      12.22156       586.52      41.7505
  -1       0.06623      15.09957       724.64      63.7291
   0       1.00000     ---------     --------
   1      33.70282      33.70282      1617.43     317.4977
@@ -4166,8 +4166,8 @@
  Path Indices:    1   7   2   4
  PDOS Poles:
      Freq. (THz)    Weight
-        9.464       0.573913854
-       35.519       0.005482815
+        9.464       0.573913852
+       35.519       0.005482816
        60.262       0.420603332
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4180,7 +4180,7 @@
  -1       0.06778      14.75463       708.09      66.7829
   0       1.00000     ---------     --------
   1      30.97260      30.97260      1486.40     294.2821
-  2    1585.73419      39.82128      1911.06     486.4509
+  2    1585.73418      39.82128      1911.06     486.4509
 
  Path Red. Mass (AMU):    4.679504
  Path Length (Ang), s^2 (1e-3 Ang^2):  7.7648  11.0150
@@ -4188,7 +4188,7 @@
  Path Indices:    1   7   2   5
  PDOS Poles:
      Freq. (THz)    Weight
-        9.464       0.573913853
+        9.464       0.573913851
        35.519       0.005482816
        60.262       0.420603332
 
@@ -4212,7 +4212,7 @@
      Freq. (THz)    Weight
         8.737       0.508072078
        39.991       0.003308787
-       60.296       0.488619136
+       60.296       0.488619135
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4232,8 +4232,8 @@
  Path Indices:    1   7   2   7
  PDOS Poles:
      Freq. (THz)    Weight
-        9.578       0.586322708
-       32.600       0.006304297
+        9.578       0.586322704
+       32.600       0.006304298
        60.100       0.407372998
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4254,8 +4254,8 @@
  Path Indices:    1   7   2   8
  PDOS Poles:
      Freq. (THz)    Weight
-        8.230       0.473575611
-       15.580       0.051645813
+        8.230       0.473575561
+       15.580       0.051645870
        59.873       0.474778568
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4264,7 +4264,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00734      11.67521       560.30      54.5920
+ -2       0.00734      11.67521       560.30      54.5919
  -1       0.06878      14.53830       697.71      84.6499
   0       1.00000     ---------     --------
   1      33.12895      33.12895      1589.89     439.5564
@@ -4276,7 +4276,7 @@
  Path Indices:    1   7   2   9
  PDOS Poles:
      Freq. (THz)    Weight
-        8.679       0.547581940
+        8.679       0.547581932
        25.960       0.007588238
        59.887       0.444829830
 
@@ -4298,8 +4298,8 @@
  Path Indices:    1   7   2  10
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988569
-       22.056       0.014644839
+        8.617       0.599988562
+       22.056       0.014644852
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4320,8 +4320,8 @@
  Path Indices:    1   7   2  11
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988565
-       22.056       0.014644842
+        8.617       0.599988558
+       22.056       0.014644855
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4334,7 +4334,7 @@
  -1       0.07672      13.03414       625.52      54.7703
   0       1.00000     ---------     --------
   1      28.58111      28.58111      1371.63     263.3533
-  2    1434.89458      37.88000      1817.89     462.5945
+  2    1434.89459      37.88000      1817.89     462.5945
 
  Path Red. Mass (AMU):    4.917810
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.7164  12.7083
@@ -4342,9 +4342,9 @@
  Path Indices:    1   7   2  12
  PDOS Poles:
      Freq. (THz)    Weight
-        7.834       0.535701799
-       31.959       0.001872500
-       59.873       0.462425704
+        7.834       0.535701796
+       31.959       0.001872501
+       59.873       0.462425703
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4356,7 +4356,7 @@
  -1       0.07616      13.12985       630.11      66.6992
   0       1.00000     ---------     --------
   1      31.94335      31.94335      1532.99     394.7863
-  2    1692.47414      41.13969      1974.33     654.8218
+  2    1692.47413      41.13969      1974.33     654.8218
 
  Path Red. Mass (AMU):    5.901906
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.7164  11.2032
@@ -4364,8 +4364,8 @@
  Path Indices:    1   7   2  13
  PDOS Poles:
      Freq. (THz)    Weight
-        8.294       0.879576954
-       18.170       0.044933059
+        8.294       0.879576924
+       18.170       0.044933103
        60.040       0.075489973
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4374,11 +4374,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.01294       8.78936       421.81      21.3462
+ -2       0.01294       8.78935       421.81      21.3462
  -1       0.10978       9.10873       437.14      22.9256
   0       1.00000     ---------     --------
   1      12.64375      12.64375       606.78      44.1731
-  2     347.46365      18.64038       894.57      96.0097
+  2     347.46366      18.64038       894.57      96.0097
 
  Path Red. Mass (AMU):    4.214993
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.7164  22.3830
@@ -4386,9 +4386,9 @@
  Path Indices:    1   8   2   3
  PDOS Poles:
      Freq. (THz)    Weight
-        7.629       0.495916243
-       58.699       0.000927051
-       59.826       0.503156772
+        7.629       0.495916242
+       58.699       0.000927122
+       59.826       0.503156636
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4399,8 +4399,8 @@
  -2       0.00866      10.74460       515.64      48.9068
  -1       0.07343      13.61800       653.54      78.5625
   0       1.00000     ---------     --------
-  1      33.93948      33.93948      1628.79     487.9767
-  2    1832.92678      42.81269      2054.62     776.4863
+  1      33.93948      33.93948      1628.79     487.9766
+  2    1832.92655      42.81269      2054.62     776.4862
 
  Path Red. Mass (AMU):    6.462193
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.5022   9.9999
@@ -4408,8 +4408,8 @@
  Path Indices:    1   8   2   4
  PDOS Poles:
      Freq. (THz)    Weight
-        8.230       0.473575612
-       15.580       0.051645812
+        8.230       0.473575562
+       15.580       0.051645869
        59.873       0.474778569
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4418,7 +4418,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00734      11.67521       560.30      54.5920
+ -2       0.00734      11.67521       560.30      54.5919
  -1       0.06878      14.53830       697.71      84.6499
   0       1.00000     ---------     --------
   1      33.12895      33.12895      1589.89     439.5564
@@ -4430,8 +4430,8 @@
  Path Indices:    1   8   2   5
  PDOS Poles:
      Freq. (THz)    Weight
-        8.230       0.473575609
-       15.580       0.051645815
+        8.230       0.473575559
+       15.580       0.051645872
        59.873       0.474778568
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4440,7 +4440,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00734      11.67521       560.30      54.5920
+ -2       0.00734      11.67521       560.30      54.5919
  -1       0.06878      14.53830       697.71      84.6499
   0       1.00000     ---------     --------
   1      33.12895      33.12895      1589.89     439.5564
@@ -4452,8 +4452,8 @@
  Path Indices:    1   8   2   6
  PDOS Poles:
      Freq. (THz)    Weight
-        8.230       0.473575611
-       15.580       0.051645812
+        8.230       0.473575562
+       15.580       0.051645870
        59.873       0.474778569
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4462,7 +4462,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00734      11.67521       560.30      54.5920
+ -2       0.00734      11.67521       560.30      54.5919
  -1       0.06878      14.53830       697.71      84.6499
   0       1.00000     ---------     --------
   1      33.12895      33.12895      1589.89     439.5564
@@ -4474,8 +4474,8 @@
  Path Indices:    1   8   2   7
  PDOS Poles:
      Freq. (THz)    Weight
-        8.230       0.473575611
-       15.580       0.051645813
+        8.230       0.473575561
+       15.580       0.051645870
        59.873       0.474778568
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4484,7 +4484,7 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00734      11.67521       560.30      54.5920
+ -2       0.00734      11.67521       560.30      54.5919
  -1       0.06878      14.53830       697.71      84.6499
   0       1.00000     ---------     --------
   1      33.12895      33.12895      1589.89     439.5564
@@ -4497,8 +4497,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         8.889       0.154090556
-       53.955       0.004721255
-       60.021       0.841188192
+       53.955       0.004721261
+       60.021       0.841188182
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4510,7 +4510,7 @@
  -1       0.03144      31.80981      1526.58     171.4644
   0       1.00000     ---------     --------
   1      52.11339      52.11339      2500.97     460.2039
-  2    3056.31078      55.28391      2653.12     517.9040
+  2    3056.31077      55.28391      2653.12     517.9040
 
  Path Red. Mass (AMU):    2.584896
  Path Length (Ang), s^2 (1e-3 Ang^2):  5.6546   8.3016
@@ -4519,8 +4519,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         7.629       0.552810613
-       59.909       0.287327787
-       60.633       0.159861596
+       59.909       0.287327728
+       60.633       0.159861659
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4532,7 +4532,7 @@
  -1       0.07989      12.51644       600.67      71.9058
   0       1.00000     ---------     --------
   1      31.12380      31.12380      1493.66     444.6182
-  2    1651.13110      40.63411      1950.07     757.8508
+  2    1651.13112      40.63411      1950.07     757.8508
 
  Path Red. Mass (AMU):    7.001537
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.7110  10.1465
@@ -4540,9 +4540,9 @@
  Path Indices:    1   8   2  10
  PDOS Poles:
      Freq. (THz)    Weight
-        8.469       0.517839527
+        8.469       0.517839526
        43.700       0.002615608
-       60.138       0.479544866
+       60.138       0.479544865
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4554,7 +4554,7 @@
  -1       0.06918      14.45480       693.70      82.5832
   0       1.00000     ---------     --------
   1      33.33842      33.33842      1599.94     439.2968
-  2    1776.42252      42.14763      2022.70     702.1246
+  2    1776.42251      42.14763      2022.70     702.1246
 
  Path Red. Mass (AMU):    6.029193
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.2658   9.3636
@@ -4562,9 +4562,9 @@
  Path Indices:    1   8   2  11
  PDOS Poles:
      Freq. (THz)    Weight
-        8.469       0.517839527
+        8.469       0.517839526
        43.700       0.002615608
-       60.138       0.479544866
+       60.138       0.479544865
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4576,7 +4576,7 @@
  -1       0.06918      14.45480       693.70      82.5832
   0       1.00000     ---------     --------
   1      33.33842      33.33842      1599.94     439.2968
-  2    1776.42252      42.14763      2022.70     702.1246
+  2    1776.42251      42.14763      2022.70     702.1246
 
  Path Red. Mass (AMU):    6.029193
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.2658   9.3636
@@ -4584,9 +4584,9 @@
  Path Indices:    1   8   2  12
  PDOS Poles:
      Freq. (THz)    Weight
-        8.469       0.517839527
+        8.469       0.517839526
        43.700       0.002615608
-       60.138       0.479544866
+       60.138       0.479544865
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4598,7 +4598,7 @@
  -1       0.06918      14.45480       693.70      82.5832
   0       1.00000     ---------     --------
   1      33.33842      33.33842      1599.94     439.2968
-  2    1776.42252      42.14763      2022.70     702.1246
+  2    1776.42251      42.14763      2022.70     702.1246
 
  Path Red. Mass (AMU):    6.029193
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.2658   9.3636
@@ -4606,9 +4606,9 @@
  Path Indices:    1   8   2  13
  PDOS Poles:
      Freq. (THz)    Weight
-        8.469       0.517839527
+        8.469       0.517839526
        43.700       0.002615608
-       60.138       0.479544866
+       60.138       0.479544865
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4628,9 +4628,9 @@
  Path Indices:    1   9   2   3
  PDOS Poles:
      Freq. (THz)    Weight
-        7.985       0.814156112
+        7.985       0.814156111
        37.228       0.001243306
-       60.066       0.184600583
+       60.066       0.184600584
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4650,7 +4650,7 @@
  Path Indices:    1   9   2   4
  PDOS Poles:
      Freq. (THz)    Weight
-        8.679       0.547581939
+        8.679       0.547581931
        25.960       0.007588238
        59.887       0.444829830
 
@@ -4663,7 +4663,7 @@
  -2       0.00741      11.62064       557.68      39.7670
  -1       0.07081      14.12140       677.70      58.7244
   0       1.00000     ---------     --------
-  1      31.58888      31.58888      1515.98     293.8535
+  1      31.58887      31.58887      1515.98     293.8535
   2    1641.72176      40.51817      1944.50     483.4618
 
  Path Red. Mass (AMU):    4.492146
@@ -4672,7 +4672,7 @@
  Path Indices:    1   9   2   5
  PDOS Poles:
      Freq. (THz)    Weight
-        8.679       0.547581939
+        8.679       0.547581932
        25.960       0.007588238
        59.887       0.444829830
 
@@ -4685,7 +4685,7 @@
  -2       0.00741      11.62064       557.68      39.7670
  -1       0.07081      14.12140       677.70      58.7244
   0       1.00000     ---------     --------
-  1      31.58888      31.58888      1515.98     293.8535
+  1      31.58887      31.58887      1515.98     293.8535
   2    1641.72176      40.51817      1944.50     483.4618
 
  Path Red. Mass (AMU):    4.492146
@@ -4694,7 +4694,7 @@
  Path Indices:    1   9   2   6
  PDOS Poles:
      Freq. (THz)    Weight
-        8.679       0.547581940
+        8.679       0.547581932
        25.960       0.007588238
        59.887       0.444829830
 
@@ -4707,7 +4707,7 @@
  -2       0.00741      11.62064       557.68      39.7670
  -1       0.07081      14.12140       677.70      58.7244
   0       1.00000     ---------     --------
-  1      31.58888      31.58888      1515.98     293.8535
+  1      31.58887      31.58887      1515.98     293.8535
   2    1641.72176      40.51817      1944.50     483.4618
 
  Path Red. Mass (AMU):    4.492146
@@ -4716,7 +4716,7 @@
  Path Indices:    1   9   2   7
  PDOS Poles:
      Freq. (THz)    Weight
-        8.679       0.547581940
+        8.679       0.547581932
        25.960       0.007588238
        59.887       0.444829830
 
@@ -4739,8 +4739,8 @@
  PDOS Poles:
      Freq. (THz)    Weight
         7.629       0.552810613
-       59.909       0.287327787
-       60.633       0.159861596
+       59.909       0.287327728
+       60.633       0.159861659
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4752,7 +4752,7 @@
  -1       0.07989      12.51644       600.67      71.9058
   0       1.00000     ---------     --------
   1      31.12380      31.12380      1493.66     444.6182
-  2    1651.13110      40.63411      1950.07     757.8508
+  2    1651.13112      40.63411      1950.07     757.8508
 
  Path Red. Mass (AMU):    7.001537
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.7110  10.1465
@@ -4760,8 +4760,8 @@
  Path Indices:    1   9   2   9
  PDOS Poles:
      Freq. (THz)    Weight
-        7.963       0.549970756
-       30.576       0.001076794
+        7.963       0.549970752
+       30.576       0.001076795
        59.844       0.448952453
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4782,8 +4782,8 @@
  Path Indices:    1   9   2  10
  PDOS Poles:
      Freq. (THz)    Weight
-        8.056       0.588880243
-       34.476       0.001491196
+        8.056       0.588880240
+       34.476       0.001491197
        59.891       0.409628563
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4792,11 +4792,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00919      10.43153       500.62      33.9521
- -1       0.07998      12.50261       600.01      48.7722
+ -2       0.00919      10.43152       500.62      33.9521
+ -1       0.07998      12.50260       600.01      48.7722
   0       1.00000     ---------     --------
   1      29.32827      29.32827      1407.49     268.3761
-  2    1509.28771      38.84955      1864.42     470.9155
+  2    1509.28770      38.84955      1864.42     470.9155
 
  Path Red. Mass (AMU):    4.759510
  Path Length (Ang), s^2 (1e-3 Ang^2): 12.3222  14.4002
@@ -4804,8 +4804,8 @@
  Path Indices:    1   9   2  11
  PDOS Poles:
      Freq. (THz)    Weight
-        8.056       0.588880243
-       34.476       0.001491196
+        8.056       0.588880240
+       34.476       0.001491197
        59.891       0.409628563
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4814,11 +4814,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00919      10.43153       500.62      33.9521
- -1       0.07998      12.50261       600.01      48.7722
+ -2       0.00919      10.43152       500.62      33.9521
+ -1       0.07998      12.50260       600.01      48.7722
   0       1.00000     ---------     --------
   1      29.32827      29.32827      1407.49     268.3761
-  2    1509.28771      38.84955      1864.42     470.9155
+  2    1509.28770      38.84955      1864.42     470.9155
 
  Path Red. Mass (AMU):    4.759510
  Path Length (Ang), s^2 (1e-3 Ang^2): 12.3222  14.4002
@@ -4826,8 +4826,8 @@
  Path Indices:    1   9   2  12
  PDOS Poles:
      Freq. (THz)    Weight
-        8.056       0.588880243
-       34.476       0.001491196
+        8.056       0.588880240
+       34.476       0.001491197
        59.891       0.409628563
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4836,11 +4836,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00919      10.43153       500.62      33.9521
- -1       0.07998      12.50261       600.01      48.7722
+ -2       0.00919      10.43152       500.62      33.9521
+ -1       0.07998      12.50260       600.01      48.7722
   0       1.00000     ---------     --------
   1      29.32827      29.32827      1407.49     268.3761
-  2    1509.28771      38.84955      1864.42     470.9155
+  2    1509.28770      38.84955      1864.42     470.9155
 
  Path Red. Mass (AMU):    4.759510
  Path Length (Ang), s^2 (1e-3 Ang^2): 12.3222  14.4002
@@ -4848,8 +4848,8 @@
  Path Indices:    1   9   2  13
  PDOS Poles:
      Freq. (THz)    Weight
-        8.056       0.588880243
-       34.476       0.001491196
+        8.056       0.588880240
+       34.476       0.001491197
        59.891       0.409628563
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4858,11 +4858,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00919      10.43153       500.62      33.9521
- -1       0.07998      12.50261       600.01      48.7722
+ -2       0.00919      10.43152       500.62      33.9521
+ -1       0.07998      12.50260       600.01      48.7722
   0       1.00000     ---------     --------
   1      29.32827      29.32827      1407.49     268.3761
-  2    1509.28771      38.84955      1864.42     470.9155
+  2    1509.28770      38.84955      1864.42     470.9155
 
  Path Red. Mass (AMU):    4.759510
  Path Length (Ang), s^2 (1e-3 Ang^2): 12.3222  14.4002
@@ -4870,9 +4870,9 @@
  Path Indices:    1  10   2   3
  PDOS Poles:
      Freq. (THz)    Weight
-        8.064       0.547425445
+        8.064       0.547425443
        35.702       0.001364238
-       59.969       0.451210320
+       59.969       0.451210319
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4884,7 +4884,7 @@
  -1       0.07545      13.25436       636.09      51.8707
   0       1.00000     ---------     --------
   1      31.52173      31.52173      1512.76     293.3761
-  2    1660.00666      40.74318      1955.30     490.1337
+  2    1660.00665      40.74318      1955.30     490.1337
 
  Path Red. Mass (AMU):    4.503975
  Path Length (Ang), s^2 (1e-3 Ang^2): 11.1133  14.2521
@@ -4892,8 +4892,8 @@
  Path Indices:    1  10   2   4
  PDOS Poles:
      Freq. (THz)    Weight
-        8.294       0.879576952
-       18.170       0.044933061
+        8.294       0.879576922
+       18.170       0.044933105
        60.040       0.075489973
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4902,11 +4902,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.01294       8.78936       421.81      21.3462
+ -2       0.01294       8.78935       421.81      21.3462
  -1       0.10978       9.10873       437.14      22.9256
   0       1.00000     ---------     --------
   1      12.64375      12.64375       606.78      44.1731
-  2     347.46365      18.64038       894.57      96.0097
+  2     347.46366      18.64038       894.57      96.0097
 
  Path Red. Mass (AMU):    4.214993
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.9253  22.3830
@@ -4914,8 +4914,8 @@
  Path Indices:    1  10   2   5
  PDOS Poles:
      Freq. (THz)    Weight
-        7.834       0.535701799
-       31.959       0.001872500
+        7.834       0.535701796
+       31.959       0.001872501
        59.873       0.462425704
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4928,7 +4928,7 @@
  -1       0.07616      13.12985       630.11      66.6992
   0       1.00000     ---------     --------
   1      31.94335      31.94335      1532.99     394.7863
-  2    1692.47414      41.13969      1974.33     654.8218
+  2    1692.47413      41.13969      1974.33     654.8218
 
  Path Red. Mass (AMU):    5.901906
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.9253  11.2032
@@ -4936,8 +4936,8 @@
  Path Indices:    1  10   2   6
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988565
-       22.056       0.014644842
+        8.617       0.599988558
+       22.056       0.014644855
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4958,8 +4958,8 @@
  Path Indices:    1  10   2   7
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988569
-       22.056       0.014644839
+        8.617       0.599988562
+       22.056       0.014644852
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -4980,9 +4980,9 @@
  Path Indices:    1  10   2   8
  PDOS Poles:
      Freq. (THz)    Weight
-        8.469       0.517839527
+        8.469       0.517839526
        43.700       0.002615608
-       60.138       0.479544866
+       60.138       0.479544865
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -4994,7 +4994,7 @@
  -1       0.06918      14.45480       693.70      82.5832
   0       1.00000     ---------     --------
   1      33.33842      33.33842      1599.94     439.2968
-  2    1776.42252      42.14763      2022.70     702.1246
+  2    1776.42251      42.14763      2022.70     702.1246
 
  Path Red. Mass (AMU):    6.029193
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.2658   9.3636
@@ -5002,8 +5002,8 @@
  Path Indices:    1  10   2   9
  PDOS Poles:
      Freq. (THz)    Weight
-        8.056       0.588880243
-       34.476       0.001491196
+        8.056       0.588880240
+       34.476       0.001491197
        59.891       0.409628563
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5012,11 +5012,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00919      10.43153       500.62      33.9521
- -1       0.07998      12.50261       600.01      48.7722
+ -2       0.00919      10.43152       500.62      33.9521
+ -1       0.07998      12.50260       600.01      48.7722
   0       1.00000     ---------     --------
   1      29.32827      29.32827      1407.49     268.3761
-  2    1509.28771      38.84955      1864.42     470.9155
+  2    1509.28770      38.84955      1864.42     470.9155
 
  Path Red. Mass (AMU):    4.759510
  Path Length (Ang), s^2 (1e-3 Ang^2): 12.3222  14.4002
@@ -5024,8 +5024,8 @@
  Path Indices:    1  10   2  10
  PDOS Poles:
      Freq. (THz)    Weight
-        8.266       0.660336060
-       25.129       0.006490044
+        8.266       0.660336048
+       25.129       0.006490050
        59.925       0.333173902
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5038,7 +5038,7 @@
  -1       0.08571      11.66746       559.93      24.4449
   0       1.00000     ---------     --------
   1      25.58672      25.58672      1227.93     117.5613
-  2    1245.66035      35.29391      1693.79     223.6839
+  2    1245.66034      35.29391      1693.79     223.6839
 
  Path Red. Mass (AMU):    2.739217
  Path Length (Ang), s^2 (1e-3 Ang^2): 10.8769  26.5276
@@ -5046,9 +5046,9 @@
  Path Indices:    1  10   2  11
  PDOS Poles:
      Freq. (THz)    Weight
-        7.241       0.565757123
+        7.241       0.565757122
        45.212       0.000915696
-       60.009       0.433327183
+       60.009       0.433327182
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -5068,8 +5068,8 @@
  Path Indices:    1  10   2  12
  PDOS Poles:
      Freq. (THz)    Weight
-        8.249       0.649670905
-       30.436       0.003719406
+        8.249       0.649670899
+       30.436       0.003719407
        59.968       0.346609693
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5090,8 +5090,8 @@
  Path Indices:    1  10   2  13
  PDOS Poles:
      Freq. (THz)    Weight
-        8.249       0.649670905
-       30.436       0.003719405
+        8.249       0.649670899
+       30.436       0.003719407
        59.968       0.346609694
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5104,7 +5104,7 @@
  -1       0.08466      11.81206       566.87      47.0795
   0       1.00000     ---------     --------
   1      26.25797      26.25797      1260.14     232.6497
-  2    1294.13117      35.97403      1726.43     436.6752
+  2    1294.13116      35.97403      1726.43     436.6752
 
  Path Red. Mass (AMU):    5.147205
  Path Length (Ang), s^2 (1e-3 Ang^2): 10.8769  13.9529
@@ -5112,7 +5112,7 @@
  Path Indices:    1  11   2   3
  PDOS Poles:
      Freq. (THz)    Weight
-        8.064       0.547425445
+        8.064       0.547425442
        35.702       0.001364238
        59.969       0.451210320
 
@@ -5126,7 +5126,7 @@
  -1       0.07545      13.25436       636.09      51.8707
   0       1.00000     ---------     --------
   1      31.52173      31.52173      1512.76     293.3761
-  2    1660.00666      40.74318      1955.30     490.1337
+  2    1660.00665      40.74318      1955.30     490.1337
 
  Path Red. Mass (AMU):    4.503975
  Path Length (Ang), s^2 (1e-3 Ang^2): 11.1133  14.2521
@@ -5134,9 +5134,9 @@
  Path Indices:    1  11   2   4
  PDOS Poles:
      Freq. (THz)    Weight
-        7.834       0.535701799
-       31.959       0.001872500
-       59.873       0.462425704
+        7.834       0.535701796
+       31.959       0.001872501
+       59.873       0.462425703
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -5148,7 +5148,7 @@
  -1       0.07616      13.12985       630.11      66.6992
   0       1.00000     ---------     --------
   1      31.94335      31.94335      1532.99     394.7863
-  2    1692.47414      41.13969      1974.33     654.8218
+  2    1692.47413      41.13969      1974.33     654.8218
 
  Path Red. Mass (AMU):    5.901906
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.9253  11.2032
@@ -5156,8 +5156,8 @@
  Path Indices:    1  11   2   5
  PDOS Poles:
      Freq. (THz)    Weight
-        8.294       0.879576952
-       18.170       0.044933060
+        8.294       0.879576922
+       18.170       0.044933105
        60.040       0.075489973
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5166,11 +5166,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.01294       8.78936       421.81      21.3462
+ -2       0.01294       8.78935       421.81      21.3462
  -1       0.10978       9.10873       437.14      22.9256
   0       1.00000     ---------     --------
   1      12.64375      12.64375       606.78      44.1731
-  2     347.46365      18.64038       894.57      96.0097
+  2     347.46366      18.64038       894.57      96.0097
 
  Path Red. Mass (AMU):    4.214993
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.9253  22.3830
@@ -5178,8 +5178,8 @@
  Path Indices:    1  11   2   6
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988568
-       22.056       0.014644839
+        8.617       0.599988561
+       22.056       0.014644852
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5200,8 +5200,8 @@
  Path Indices:    1  11   2   7
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988565
-       22.056       0.014644842
+        8.617       0.599988558
+       22.056       0.014644855
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5214,7 +5214,7 @@
  -1       0.07672      13.03414       625.52      54.7703
   0       1.00000     ---------     --------
   1      28.58111      28.58111      1371.63     263.3533
-  2    1434.89458      37.88000      1817.89     462.5945
+  2    1434.89459      37.88000      1817.89     462.5945
 
  Path Red. Mass (AMU):    4.917810
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.9253  12.7083
@@ -5222,9 +5222,9 @@
  Path Indices:    1  11   2   8
  PDOS Poles:
      Freq. (THz)    Weight
-        8.469       0.517839527
+        8.469       0.517839526
        43.700       0.002615608
-       60.138       0.479544866
+       60.138       0.479544865
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -5236,7 +5236,7 @@
  -1       0.06918      14.45480       693.70      82.5832
   0       1.00000     ---------     --------
   1      33.33842      33.33842      1599.94     439.2968
-  2    1776.42252      42.14763      2022.70     702.1246
+  2    1776.42251      42.14763      2022.70     702.1246
 
  Path Red. Mass (AMU):    6.029193
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.2658   9.3636
@@ -5244,8 +5244,8 @@
  Path Indices:    1  11   2   9
  PDOS Poles:
      Freq. (THz)    Weight
-        8.056       0.588880243
-       34.476       0.001491196
+        8.056       0.588880240
+       34.476       0.001491197
        59.891       0.409628563
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5254,11 +5254,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00919      10.43153       500.62      33.9521
- -1       0.07998      12.50261       600.01      48.7722
+ -2       0.00919      10.43152       500.62      33.9521
+ -1       0.07998      12.50260       600.01      48.7722
   0       1.00000     ---------     --------
   1      29.32827      29.32827      1407.49     268.3761
-  2    1509.28771      38.84955      1864.42     470.9155
+  2    1509.28770      38.84955      1864.42     470.9155
 
  Path Red. Mass (AMU):    4.759510
  Path Length (Ang), s^2 (1e-3 Ang^2): 12.3222  14.4002
@@ -5266,9 +5266,9 @@
  Path Indices:    1  11   2  10
  PDOS Poles:
      Freq. (THz)    Weight
-        7.241       0.565757123
+        7.241       0.565757122
        45.212       0.000915696
-       60.009       0.433327183
+       60.009       0.433327182
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -5288,8 +5288,8 @@
  Path Indices:    1  11   2  11
  PDOS Poles:
      Freq. (THz)    Weight
-        8.266       0.660336060
-       25.129       0.006490043
+        8.266       0.660336048
+       25.129       0.006490050
        59.925       0.333173902
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5310,8 +5310,8 @@
  Path Indices:    1  11   2  12
  PDOS Poles:
      Freq. (THz)    Weight
-        8.249       0.649670905
-       30.436       0.003719405
+        8.249       0.649670900
+       30.436       0.003719406
        59.968       0.346609694
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5324,7 +5324,7 @@
  -1       0.08466      11.81206       566.87      47.0795
   0       1.00000     ---------     --------
   1      26.25797      26.25797      1260.14     232.6497
-  2    1294.13117      35.97403      1726.43     436.6752
+  2    1294.13116      35.97403      1726.43     436.6752
 
  Path Red. Mass (AMU):    5.147205
  Path Length (Ang), s^2 (1e-3 Ang^2): 10.8769  13.9529
@@ -5332,8 +5332,8 @@
  Path Indices:    1  11   2  13
  PDOS Poles:
      Freq. (THz)    Weight
-        8.249       0.649670905
-       30.436       0.003719405
+        8.249       0.649670900
+       30.436       0.003719407
        59.968       0.346609693
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5354,9 +5354,9 @@
  Path Indices:    1  12   2   3
  PDOS Poles:
      Freq. (THz)    Weight
-        8.064       0.547425445
+        8.064       0.547425442
        35.702       0.001364238
-       59.969       0.451210320
+       59.969       0.451210319
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -5368,7 +5368,7 @@
  -1       0.07545      13.25436       636.09      51.8707
   0       1.00000     ---------     --------
   1      31.52173      31.52173      1512.76     293.3761
-  2    1660.00666      40.74318      1955.30     490.1337
+  2    1660.00665      40.74318      1955.30     490.1337
 
  Path Red. Mass (AMU):    4.503975
  Path Length (Ang), s^2 (1e-3 Ang^2): 11.1133  14.2521
@@ -5376,8 +5376,8 @@
  Path Indices:    1  12   2   4
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988564
-       22.056       0.014644843
+        8.617       0.599988557
+       22.056       0.014644856
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5398,8 +5398,8 @@
  Path Indices:    1  12   2   5
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988569
-       22.056       0.014644838
+        8.617       0.599988562
+       22.056       0.014644851
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5420,8 +5420,8 @@
  Path Indices:    1  12   2   6
  PDOS Poles:
      Freq. (THz)    Weight
-        8.294       0.879576953
-       18.170       0.044933059
+        8.294       0.879576923
+       18.170       0.044933104
        60.040       0.075489973
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5430,11 +5430,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.01294       8.78936       421.81      21.3462
+ -2       0.01294       8.78935       421.81      21.3462
  -1       0.10978       9.10873       437.14      22.9256
   0       1.00000     ---------     --------
   1      12.64375      12.64375       606.78      44.1731
-  2     347.46365      18.64038       894.57      96.0097
+  2     347.46366      18.64038       894.57      96.0097
 
  Path Red. Mass (AMU):    4.214993
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.9253  22.3830
@@ -5442,9 +5442,9 @@
  Path Indices:    1  12   2   7
  PDOS Poles:
      Freq. (THz)    Weight
-        7.834       0.535701799
-       31.959       0.001872500
-       59.873       0.462425704
+        7.834       0.535701796
+       31.959       0.001872501
+       59.873       0.462425703
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -5456,7 +5456,7 @@
  -1       0.07616      13.12985       630.11      66.6992
   0       1.00000     ---------     --------
   1      31.94335      31.94335      1532.99     394.7863
-  2    1692.47414      41.13969      1974.33     654.8218
+  2    1692.47413      41.13969      1974.33     654.8218
 
  Path Red. Mass (AMU):    5.901906
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.9253  11.2032
@@ -5464,9 +5464,9 @@
  Path Indices:    1  12   2   8
  PDOS Poles:
      Freq. (THz)    Weight
-        8.469       0.517839527
+        8.469       0.517839526
        43.700       0.002615608
-       60.138       0.479544866
+       60.138       0.479544865
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -5478,7 +5478,7 @@
  -1       0.06918      14.45480       693.70      82.5832
   0       1.00000     ---------     --------
   1      33.33842      33.33842      1599.94     439.2968
-  2    1776.42252      42.14763      2022.70     702.1246
+  2    1776.42251      42.14763      2022.70     702.1246
 
  Path Red. Mass (AMU):    6.029193
  Path Length (Ang), s^2 (1e-3 Ang^2):  8.2658   9.3636
@@ -5486,8 +5486,8 @@
  Path Indices:    1  12   2   9
  PDOS Poles:
      Freq. (THz)    Weight
-        8.056       0.588880243
-       34.476       0.001491196
+        8.056       0.588880240
+       34.476       0.001491197
        59.891       0.409628563
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5496,11 +5496,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00919      10.43153       500.62      33.9521
- -1       0.07998      12.50261       600.01      48.7722
+ -2       0.00919      10.43152       500.62      33.9521
+ -1       0.07998      12.50260       600.01      48.7722
   0       1.00000     ---------     --------
   1      29.32827      29.32827      1407.49     268.3761
-  2    1509.28771      38.84955      1864.42     470.9155
+  2    1509.28770      38.84955      1864.42     470.9155
 
  Path Red. Mass (AMU):    4.759510
  Path Length (Ang), s^2 (1e-3 Ang^2): 12.3222  14.4002
@@ -5508,8 +5508,8 @@
  Path Indices:    1  12   2  10
  PDOS Poles:
      Freq. (THz)    Weight
-        8.249       0.649670905
-       30.436       0.003719406
+        8.249       0.649670899
+       30.436       0.003719407
        59.968       0.346609693
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5530,8 +5530,8 @@
  Path Indices:    1  12   2  11
  PDOS Poles:
      Freq. (THz)    Weight
-        8.249       0.649670905
-       30.436       0.003719405
+        8.249       0.649670900
+       30.436       0.003719406
        59.968       0.346609694
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5544,7 +5544,7 @@
  -1       0.08466      11.81206       566.87      47.0795
   0       1.00000     ---------     --------
   1      26.25797      26.25797      1260.14     232.6497
-  2    1294.13117      35.97403      1726.43     436.6752
+  2    1294.13116      35.97403      1726.43     436.6752
 
  Path Red. Mass (AMU):    5.147205
  Path Length (Ang), s^2 (1e-3 Ang^2): 10.8769  13.9529
@@ -5552,8 +5552,8 @@
  Path Indices:    1  12   2  12
  PDOS Poles:
      Freq. (THz)    Weight
-        8.266       0.660336060
-       25.129       0.006490043
+        8.266       0.660336048
+       25.129       0.006490050
        59.925       0.333173902
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5574,9 +5574,9 @@
  Path Indices:    1  12   2  13
  PDOS Poles:
      Freq. (THz)    Weight
-        7.241       0.565757123
+        7.241       0.565757122
        45.212       0.000915696
-       60.009       0.433327183
+       60.009       0.433327182
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -5596,7 +5596,7 @@
  Path Indices:    1  13   2   3
  PDOS Poles:
      Freq. (THz)    Weight
-        8.064       0.547425445
+        8.064       0.547425442
        35.702       0.001364238
        59.969       0.451210320
 
@@ -5610,7 +5610,7 @@
  -1       0.07545      13.25436       636.09      51.8707
   0       1.00000     ---------     --------
   1      31.52173      31.52173      1512.76     293.3761
-  2    1660.00666      40.74318      1955.30     490.1337
+  2    1660.00665      40.74318      1955.30     490.1337
 
  Path Red. Mass (AMU):    4.503975
  Path Length (Ang), s^2 (1e-3 Ang^2): 11.1133  14.2521
@@ -5618,8 +5618,8 @@
  Path Indices:    1  13   2   4
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988568
-       22.056       0.014644840
+        8.617       0.599988561
+       22.056       0.014644852
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5640,8 +5640,8 @@
  Path Indices:    1  13   2   5
  PDOS Poles:
      Freq. (THz)    Weight
-        8.617       0.599988566
-       22.056       0.014644841
+        8.617       0.599988559
+       22.056       0.014644854
        59.911       0.385366587
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5662,9 +5662,9 @@
  Path Indices:    1  13   2   6
  PDOS Poles:
      Freq. (THz)    Weight
-        7.834       0.535701799
-       31.959       0.001872500
-       59.873       0.462425704
+        7.834       0.535701796
+       31.959       0.001872501
+       59.873       0.462425703
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -5676,7 +5676,7 @@
  -1       0.07616      13.12985       630.11      66.6992
   0       1.00000     ---------     --------
   1      31.94335      31.94335      1532.99     394.7863
-  2    1692.47414      41.13969      1974.33     654.8218
+  2    1692.47413      41.13969      1974.33     654.8218
 
  Path Red. Mass (AMU):    5.901906
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.9253  11.2032
@@ -5684,8 +5684,8 @@
  Path Indices:    1  13   2   7
  PDOS Poles:
      Freq. (THz)    Weight
-        8.294       0.879576954
-       18.170       0.044933059
+        8.294       0.879576924
+       18.170       0.044933103
        60.040       0.075489973
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5694,11 +5694,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.01294       8.78936       421.81      21.3462
+ -2       0.01294       8.78935       421.81      21.3462
  -1       0.10978       9.10873       437.14      22.9256
   0       1.00000     ---------     --------
   1      12.64375      12.64375       606.78      44.1731
-  2     347.46365      18.64038       894.57      96.0097
+  2     347.46366      18.64038       894.57      96.0097
 
  Path Red. Mass (AMU):    4.214993
  Path Length (Ang), s^2 (1e-3 Ang^2):  9.9253  22.3830
@@ -5706,9 +5706,9 @@
  Path Indices:    1  13   2   8
  PDOS Poles:
      Freq. (THz)    Weight
-        8.469       0.517839527
+        8.469       0.517839526
        43.700       0.002615608
-       60.138       0.479544866
+       60.138       0.479544865
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -5728,8 +5728,8 @@
  Path Indices:    1  13   2   9
  PDOS Poles:
      Freq. (THz)    Weight
-        8.056       0.588880243
-       34.476       0.001491196
+        8.056       0.588880240
+       34.476       0.001491197
        59.891       0.409628563
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5738,11 +5738,11 @@
 
  pDOS n Moments, associated Einstein freqs, temps and eff. force constants:
   n     Mom (THz^n)   Freq (THz)     Temp (K)    Eff. FC (N/m)
- -2       0.00919      10.43153       500.62      33.9521
- -1       0.07998      12.50261       600.01      48.7722
+ -2       0.00919      10.43152       500.62      33.9521
+ -1       0.07998      12.50260       600.01      48.7722
   0       1.00000     ---------     --------
   1      29.32827      29.32827      1407.49     268.3761
-  2    1509.28771      38.84955      1864.42     470.9155
+  2    1509.28770      38.84955      1864.42     470.9155
 
  Path Red. Mass (AMU):    4.759510
  Path Length (Ang), s^2 (1e-3 Ang^2): 12.3222  14.4002
@@ -5750,8 +5750,8 @@
  Path Indices:    1  13   2  10
  PDOS Poles:
      Freq. (THz)    Weight
-        8.249       0.649670905
-       30.436       0.003719405
+        8.249       0.649670899
+       30.436       0.003719407
        59.968       0.346609694
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5764,7 +5764,7 @@
  -1       0.08466      11.81206       566.87      47.0795
   0       1.00000     ---------     --------
   1      26.25797      26.25797      1260.14     232.6497
-  2    1294.13117      35.97403      1726.43     436.6752
+  2    1294.13116      35.97403      1726.43     436.6752
 
  Path Red. Mass (AMU):    5.147205
  Path Length (Ang), s^2 (1e-3 Ang^2): 10.8769  13.9529
@@ -5772,8 +5772,8 @@
  Path Indices:    1  13   2  11
  PDOS Poles:
      Freq. (THz)    Weight
-        8.249       0.649670905
-       30.436       0.003719405
+        8.249       0.649670900
+       30.436       0.003719407
        59.968       0.346609693
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
@@ -5794,9 +5794,9 @@
  Path Indices:    1  13   2  12
  PDOS Poles:
      Freq. (THz)    Weight
-        7.241       0.565757123
+        7.241       0.565757122
        45.212       0.000915696
-       60.009       0.433327183
+       60.009       0.433327182
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
  Freq (THz)   Temp (K)   Eff. FC (N/m)
@@ -5816,8 +5816,8 @@
  Path Indices:    1  13   2  13
  PDOS Poles:
      Freq. (THz)    Weight
-        8.266       0.660336060
-       25.129       0.006490043
+        8.266       0.660336048
+       25.129       0.006490050
        59.925       0.333173902
 
  PDOS Einstein freq (single pole), associated temp and eff. force constant: 
